@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-19T08:49:14+00:00",
+  "updatedAt": "2026-11-24T08:45:08+00:00",
   "sources": {
     "domain:nownews.com": {
       "confirmed": 20,
@@ -2230,44 +2230,44 @@
       ]
     },
     "domain:famitsu.com": {
-      "confirmed": 1,
+      "confirmed": 2,
       "rejected": 3,
       "uncertain": 0,
-      "crossChecked": 4,
-      "score": 32,
+      "crossChecked": 5,
+      "score": 41,
       "label": "famitsu.com",
       "kind": "news",
       "host": "famitsu.com",
       "handle": "",
       "firstSeen": "2026-07-04",
-      "lastReviewed": "2026-10-23",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate official po-463672 Miare goods 10/29; also mistranslates Z-A as Arceus.",
+      "lastReviewed": "2026-11-24",
+      "lastOutcome": "confirmed",
+      "notes": "Official Pokemon goods page 261120_go01 confirms November 28 physical sales and both ceramic pairs. Corrected mistranslated Wooloo/Eevee, unsupported Christmas title and Tokyo-only city; promoted source URL to official.",
       "byBrand": {
         "pokemon": {
-          "confirmed": 1,
+          "confirmed": 2,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 4,
-          "score": 32
+          "crossChecked": 5,
+          "score": 41
         }
       },
       "byType": {
         "new_product": {
-          "confirmed": 1,
+          "confirmed": 2,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 4,
-          "score": 32
+          "crossChecked": 5,
+          "score": 41
         }
       },
       "byCountry": {
         "jp": {
-          "confirmed": 1,
+          "confirmed": 2,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 4,
-          "score": 32
+          "crossChecked": 5,
+          "score": 41
         }
       },
       "history": [
@@ -2310,6 +2310,16 @@
           "eventId": "po-8505de",
           "evidenceCount": 1,
           "notes": "Duplicate official po-463672 Miare goods 10/29; also mistranslates Z-A as Arceus."
+        },
+        {
+          "date": "2026-11-24",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "JP",
+          "eventId": "po-bb191c",
+          "evidenceCount": 1,
+          "notes": "Official Pokemon goods page 261120_go01 confirms November 28 physical sales and both ceramic pairs. Corrected mistranslated Wooloo/Eevee, unsupported Christmas title and Tokyo-only city; promoted source URL to official."
         }
       ]
     },

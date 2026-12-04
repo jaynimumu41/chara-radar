@@ -2049,15 +2049,15 @@
   {
     "brand": "pokemon",
     "title": "ポケモン ウールーに寄り添うピカチュウの陶飾りがかわいい。ダルマッカたちも金屏風付きでお正月にぴったり。ポケセンで11月28日発売",
-    "titleZh": "寶可夢聖誕裝飾與新年擺飾",
+    "titleZh": "寶可夢藥師窯皮卡丘與毛辮羊、火紅不倒翁陶瓷擺飾",
     "type": "new_product",
     "country": "JP",
-    "city": "Tokyo",
+    "city": "",
     "locationName": "ポケモンセンター",
-    "locationNameZh": "寶可夢中心",
+    "locationNameZh": "日本寶可夢中心各門市",
     "startDate": "2026-11-28",
     "endDate": "",
-    "summaryZh": "寶可夢中心將於11月28日發售新款陶飾，包含皮卡丘與伊布依偎的擺飾，以及帶有金屏風的達摩娃娃擺飾，適合新年裝飾。",
+    "summaryZh": "日本寶可夢中心自2026年11月28日起販售藥師窯陶瓷擺飾，包含皮卡丘與毛辮羊、火紅不倒翁與伽勒爾火紅不倒翁兩款，均附金屏風；每款3,080日圓。橫濱衛星店是否販售尚未確定。",
     "needReservation": false,
     "hasLimitedGoods": true,
     "tags": [
@@ -2067,10 +2067,10 @@
       "新年"
     ],
     "id": "po-bb191c",
-    "sourceTitle": "『ポケモン』ウールーに寄り添うピカチュウの陶飾りがかわいい。ダルマッカたちも金屏風付きでお正月にぴったり。ポケセンで11月28日発売 - ファミ通",
-    "sourceType": "media",
+    "sourceTitle": "ピカチュウとウールー、ダルマッカとガラルダルマッカの「陶飾り」が、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
+    "sourceType": "official_site",
     "createdAt": "2026-11-24",
-    "sourceUrl": "https://www.famitsu.com/article/202611/94632",
-    "displaySourceHash": "93829a7cac8e42f03cff"
+    "sourceUrl": "https://www.pokemon.co.jp/goods/2026/11/261120_go01.html",
+    "displaySourceHash": "a2aabf428780b3b0793d"
   }
 ]

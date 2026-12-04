@@ -44,6 +44,12 @@ STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
         "summaryZh": "吉伊卡哇快閃店於水戶 EXCEL 本館期間限定登場，販售限定周邊商品。",
         "tags": ["吉伊卡哇", "快閃店", "日本", "限定周邊"],
     },
+    "1c3eec51ffe04c23edbd": {
+        "titleZh": "吉伊卡哇快閃店 水戶 EXCEL 本館",
+        "locationNameZh": "水戶 EXCEL 本館 3 樓特設會場",
+        "summaryZh": "吉伊卡哇快閃店於水戶 EXCEL 本館期間限定登場，販售限定周邊商品。",
+        "tags": ["吉伊卡哇", "快閃店", "日本", "限定周邊"],
+    },
     # 2026-11-22 Kiddy Land official miffy style product pages.
     "d6b173ac7cd927949c67": {
         "titleZh": "miffy style 生肖羊系列限定商品",
@@ -63,7 +69,76 @@ STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
         ),
         "tags": ["米飛兔", "miffy style", "京都限定", "小布偶", "日本"],
     },
+    # Dick Bruna's 2026 winter MIIA announcement lists three venue periods.
+    "365074b579fabea1f4ed": {
+        "titleZh": "米飛兔 × MIIA 快閃店｜名古屋",
+        "locationNameZh": "JR 名古屋高島屋 8 樓",
+        "summaryZh": (
+            "米飛兔與 MIIA 在 JR 名古屋高島屋推出冬季聯名快閃店，販售快閃限定吊飾。"
+            "12 月 9 日至 15 日單筆消費含稅滿 3,960 日圓贈立體磁鐵，送完為止。"
+        ),
+        "tags": ["米飛兔", "MIIA", "快閃店", "日本"],
+    },
+    "04c8f100c53260911131": {
+        "titleZh": "米飛兔 × MIIA 快閃店｜橫濱",
+        "locationNameZh": "橫濱 JOINUS 3 樓",
+        "summaryZh": (
+            "米飛兔與 MIIA 在橫濱 JOINUS 推出冬季聯名快閃店，販售快閃限定吊飾。"
+            "單筆消費含稅滿 3,960 日圓贈立體磁鐵，送完為止。"
+        ),
+        "tags": ["米飛兔", "MIIA", "快閃店", "日本"],
+    },
+    "c5be8310929c281da8f9": {
+        "titleZh": "米飛兔 × MIIA 快閃店｜原宿",
+        "locationNameZh": "Laforet 原宿 4 樓",
+        "summaryZh": (
+            "米飛兔與 MIIA 在 Laforet 原宿推出冬季聯名快閃店，販售快閃限定吊飾。"
+            "單筆消費含稅滿 3,960 日圓贈立體磁鐵，送完為止。"
+            "12 月 4 日 18:00–21:00 僅限受邀顧客入場。"
+        ),
+        "tags": ["米飛兔", "MIIA", "快閃店", "日本"],
+    },
 }
+
+# The official POP UP listing and its image-only detail pages report the same
+# schedules. The listing includes the floor/address in the raw venue, while
+# the detail-page fallback uses the shorter venue name from its heading.
+_CHIIKAWA_DECEMBER_VENUES = (
+    (("6c99379cd6a76ec0ca7c", "5323734ee9c16c3dd80c"),
+     "新利府 AEON MALL", "新利府 AEON MALL 2 樓 Live Square"),
+    (("5fc22c84a1919c880ea7", "fd561d6edd62925b95aa"),
+     "高崎高島屋", "高崎高島屋 6 樓活動會場"),
+    (("f02193b40955f667ef5c", "fa71ea73c0e8e66b0c2b"),
+     "木更津 AEON MALL", "木更津 AEON MALL 1 樓南側中庭"),
+    (("d79779c0fdd91396ef51", "96546d26bc78a1b06c87"),
+     "佐野新都市 AEON MALL", "佐野新都市 AEON MALL 1 樓 GRAN SAC’S 店前"),
+    (("5c48c1990a7ff7728581", "4b0a7ad124fe8ab34b23"),
+     "下田 AEON MALL", "下田 AEON MALL 1 樓中央北入口前通道"),
+    (("c41cde08cdcba5be57d9", "6709b69a1607969948c9"),
+     "溝口 Marui Family", "溝口 Marui Family 4 樓溝之口露台"),
+)
+STRUCTURED_DISPLAY_OVERRIDES.update({
+    fingerprint: {
+        "titleZh": f"吉伊卡哇快閃店｜{shop}",
+        "locationNameZh": venue,
+        "summaryZh": f"吉伊卡哇快閃店於{shop}期間限定登場，販售限定周邊。",
+        "tags": ["吉伊卡哇", "快閃店", "日本", "限定周邊"],
+    }
+    for fingerprints, shop, venue in _CHIIKAWA_DECEMBER_VENUES
+    for fingerprint in fingerprints
+})
+STRUCTURED_DISPLAY_OVERRIDES.update({
+    fingerprint: {
+        "titleZh": "吉伊卡哇快閃店｜臺中驛鐵道文化園區",
+        "locationNameZh": "臺中驛鐵道文化園區 A2（臺中市中區臺灣大道一段 1 號）",
+        "summaryZh": (
+            "吉伊卡哇期間限定快閃店在臺中驛鐵道文化園區 A2 販售角色周邊。"
+            "人潮較多時可能採排隊或分時入場號碼牌，依官方現場公告。"
+        ),
+        "tags": ["吉伊卡哇", "快閃店", "台灣", "限定周邊"],
+    }
+    for fingerprint in ("0107e44c43f36b047201", "32a8b3e355518b00fa59")
+})
 
 
 def contains_japanese_display(text: str) -> bool:

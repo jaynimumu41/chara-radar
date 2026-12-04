@@ -46,6 +46,7 @@ from official_sources import (fetch_official, fetch_chiikawa_popups,
                               fetch_pokemon_jp_goods,
                               fetch_pokemon_tw_goods,
                               fetch_miffy_events,
+                              is_miffy_out_of_scope_collaboration,
                               _kiddy_is_out_of_scope_product)  # 官方來源：PR TIMES + 結構化排程頁
 
 # Windows 終端機 UTF-8 輸出 + 關閉緩衝（即時看到進度）
@@ -175,13 +176,13 @@ AREA_TO_CITY = {
     "Hokkaido": ["北海道", "札幌", "小樽", "函館", "新千歳", "千歳"],
     "Okinawa":  ["沖縄", "沖繩", "那覇", "NAHA", "ライカム", "南風原"],
     "Kanagawa": ["神奈川", "横浜", "横濱", "橫濱", "川崎", "みなとみらい", "ワールドポーターズ",
-                  "武蔵溝ノ口", "溝ノ口"],
+                  "武蔵溝ノ口", "溝ノ口", "マルイファミリー溝口"],
     "Hyogo":    ["兵庫", "神戸", "神戶", "Kobe", "KOBE", "西宮", "三宮", "伊丹", "姫路", "ピオレ"],
     "Hiroshima":["広島", "廣島", "Hiroshima"],
     "Kagoshima":["鹿児島", "鹿兒島", "Kagoshima", "KAGOSHIMA BAY"],
     "Mie":      ["三重", "四日市", "津南"],
     "Miyagi":   ["仙台", "宮城", "名取", "新利府", "利府"],
-    "Chiba":    ["千葉", "舞浜", "幕張", "柏高島屋", "船橋", "TOKYO-BAY", "津田沼"],
+    "Chiba":    ["千葉", "舞浜", "幕張", "柏高島屋", "船橋", "TOKYO-BAY", "津田沼", "イオンモール木更津"],
     "Niigata":  ["新潟", "亀田", "新発田"],
     "Okayama":  ["岡山", "倉敷"],
     "Tottori":  ["鳥取", "日吉津", "米子"],
@@ -194,7 +195,7 @@ AREA_TO_CITY = {
     "Gifu":     ["岐阜", "各務原"],
     "Miyazaki": ["宮崎"],
     "Yamanashi":["山梨", "甲府", "昭和", "岡島"],
-    "Aomori":   ["青森", "Aomori", "弘前"],
+    "Aomori":   ["青森", "Aomori", "弘前", "イオンモール下田"],
     "Akita":    ["秋田"],
     "Aichi":    ["愛知", "豊田", "名古屋", "常滑", "大高", "岡崎", "中部国際空港", "セントレア"],
     "Shizuoka": ["静岡", "靜岡", "富士宮", "浜松", "遠鉄", "セノバ", "磐田"],
@@ -203,7 +204,7 @@ AREA_TO_CITY = {
     "Wakayama": ["和歌山", "Wakayama"],
     "Kochi":    ["高知", "Kochi"],
     "Ehime":    ["愛媛", "今治", "松山", "新居浜"],
-    "Tochigi":  ["栃木", "宇都宮", "FKD"],
+    "Tochigi":  ["栃木", "宇都宮", "FKD", "イオンモール佐野新都市"],
     "Ishikawa": ["石川", "金沢", "金澤", "香林坊", "新小松"],
     "Ibaraki":  ["茨城", "水戸", "内原", "京成百貨店"],
     "Taipei":   ["台北", "臺北", "信義", "西門", "微風", "南山", "華山", "中山",
@@ -1502,6 +1503,9 @@ def load_rejected() -> dict:
 _REJECTED = {"url_contains": [], "title_contains": []}  # run() 啟動時載入
 
 def is_rejected_url(url: str) -> bool:
+    if is_miffy_out_of_scope_collaboration(url or ""):
+        return True
+
     def normalized(value: str) -> str:
         value = (value or "").lower().split("#", 1)[0].split("?", 1)[0]
         value = value.replace("https://", "").replace("http://", "").replace("www.", "")

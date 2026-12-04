@@ -913,6 +913,68 @@ kiddy_repost_rows = audit_official_coverage.audit_candidates(
 check("官方稽核將 Kiddy Land 重刊頁連回既有活動",
       (kiddy_repost_rows[0].status, kiddy_repost_rows[0].event_ids),
       ("ignored", ("mi-59382d",)))
+
+cafe_hours_url = "https://www.pokemon-cafe.jp/ja/cafe/news/261124_3491.html"
+cafe_menu_url = "https://www.pokemon-cafe.jp/ja/cafe/news/sample_menu.html"
+cafe_year_end_rows = audit_official_coverage.audit_candidates(
+    [audit_official_coverage.OfficialCandidate("pokemon", "pokemon-cafe-news", url)
+     for url in (cafe_hours_url, cafe_menu_url)],
+    details_by_url={
+        cafe_hours_url: '<h1><img></h1><p class="date">2026.11.24</p>'
+                        '<h3>年末年始営業時間のお知らせ</h3><p>東京店 12月31日～1月3日</p>',
+        cafe_menu_url: '<h1><img></h1><p class="date">2026.11.25</p>'
+                       '<h3>年末年始の期間限定メニュー</h3><p>東京店 12月31日～1月3日販売</p>'
+                       '<h3>年末年始営業時間のお知らせ</h3>',
+    },
+    today="2026-12-04",
+)
+check("寶可夢咖啡廳稽核從實際標題區分營業時間與新菜單",
+      [(row.status, row.risk) for row in cafe_year_end_rows],
+      [("ignored", "-"), ("needs_review", "high")])
+
+broad_miffy_kiddy = "https://www.kiddyland.co.jp/event/miffy_ua20261222/"
+broad_miffy_bruna = "https://dickbruna.jp/news/202611/49892/"
+broad_miffy_ua = "https://store.united-arrows.co.jp/ua_columns/news/ua/kl_miffy_2"
+sheep_miffy_kiddy = "https://www.kiddyland.co.jp/event/miffy_hitsuji20261205/"
+broad_miffy_rows = audit_official_coverage.audit_candidates(
+    [audit_official_coverage.OfficialCandidate("miffy", source, url, title)
+     for source, url, title in (
+         ("miffy-kiddyland-search", broad_miffy_kiddy,
+          "2026年12月22日(火)発売予定!miffy × UNITED ARROWS コラボレーションアイテム"),
+         ("miffy-dickbruna-news", broad_miffy_bruna,
+          "KIDDY LAND × UNITED ARROWS ミッフィー コラボレーション"),
+         ("miffy-kiddyland-search", sheep_miffy_kiddy,
+          "2026年12月5日(土)発売予定!miffy style 限定 干支ひつじ アイテム"),
+     )],
+    today="2026-12-04",
+)
+check("Miffy 官方稽核排除同個通售聯名並保留其他實體店新品待核對",
+      [row.status for row in broad_miffy_rows], ["ignored", "ignored", "needs_review"])
+check("Miffy 通售聯名原文與合作方網址不會由新聞回流",
+      [scrape.is_rejected_url(url) for url in (
+          broad_miffy_kiddy + "?ref=news#detail", broad_miffy_bruna,
+          broad_miffy_ua, sheep_miffy_kiddy,
+      )], [True, True, True, False])
+checkout_notice_title = (
+    "2026年12月5日(土)発売の一部商品のレジ販売に関して(miffy style 心斎橋パルコ店)"
+)
+check("Kiddy 結帳方式公告不會被解析為門市新品",
+      (official_sources._kiddy_is_out_of_scope_product(checkout_notice_title),
+       official_sources._kiddy_is_out_of_scope_product("miffy style限定 新商品発売")),
+      (True, False))
+other_scope_rows = audit_official_coverage.audit_candidates(
+    [audit_official_coverage.OfficialCandidate(
+        "miffy", "miffy-kiddyland-search",
+        "https://www.kiddyland.co.jp/event/miffy_shinsaibashi202612/", checkout_notice_title),
+     audit_official_coverage.OfficialCandidate(
+        "pokemon", "pokemon-tw-goods", "https://tw.portal-pokemon.com/goods/post-6996/",
+        "寶可夢「可達鴨懶骨頭沙發」全新登場！")],
+    ignored_pages=audit_official_coverage.IGNORED_OFFICIAL_PAGES,
+    today="2026-12-04",
+)
+check("官方稽核不會把結帳方式或網售家具列為新情報",
+      [(row.status, row.event_ids) for row in other_scope_rows],
+      [("ignored", ()), ("ignored", ())])
 kiddy_birthday_title = "2026年6月6日(土)より開催miffy’s Birthday Fair2026"
 kiddy_birthday_page = (
     f"<h1>{kiddy_birthday_title}</h1>"
@@ -2280,6 +2342,56 @@ check("Miffy同篇三場次拆成三筆",
        ("キデイランド大阪梅田店", "2026-10-31", "2026-11-17", "Osaka"),
        ("札幌アピア", "2026-11-06", "2026-11-24", "Hokkaido")])
 
+miia_winter_title = "「DICK BRUNA STAND BY MIIA」が 名古屋／原宿／横浜で開催"
+miia_winter_url = "https://dickbruna.jp/news/202611/49952/"
+miia_image_links = "\n".join(
+    f"![商品](https://dickbruna.jp/images/december-miia-popup/item-{i}.jpg)"
+    for i in range(100)
+)
+miia_winter_page = f"""
+# {miia_winter_title}
+{miia_image_links}
+ノベルティ配布期間
+名古屋 2026年12月9日（水）～12月15日（火）
+## information
+名古屋
+場所：JR名古屋タカシマヤ8F
+住所：〒450-6001 愛知県名古屋市中村区名駅1丁目1-4
+期間：2026年12月2日（水） ～2026年12月15日（火）
+横浜
+場所：ジョイナス横浜3F
+住所：〒220-0005 神奈川県横浜市西区南幸1-5-1
+期間：2026年12月4日（金） ～ 2026年12月28日（月）
+原宿
+場所：ラフォーレ原宿4F
+住所：〒150-0001 東京都渋谷区神宮前1-11-6
+期間：2026年12月4日（金） ～2026年12月28日（月）
+※12月4日 18:00～21:00はご招待客様のみ
+"""
+miia_winter_rows = official_sources._miffy_multi_venue_events(
+    miia_winter_title, miia_winter_url, miia_winter_page, 2026,
+    scrape.extract_dates, scrape.correct_city, today="2026-12-04",
+)
+check("米飛兔冬季快閃採各場館期間，不把贈品日期當開幕日",
+      [(row["city"], row["startDate"], row["endDate"]) for row in miia_winter_rows],
+      [("Nagoya", "2026-12-02", "2026-12-15"),
+       ("Kanagawa", "2026-12-04", "2026-12-28"),
+       ("Tokyo", "2026-12-04", "2026-12-28")])
+miia_winter_ready, miia_winter_pending, _ = scrape.translated_events_only(
+    miia_winter_rows, [], "米飛兔冬季快閃", {}
+)
+check("米飛兔冬季快閃三站有可發布的繁中翻譯",
+      ([row["id"] for row in miia_winter_ready], miia_winter_pending),
+      (["mi-9f755b", "mi-35f7d5", "mi-7f2fc5"], set()))
+miia_incomplete_schedule = miia_winter_page.replace(
+    "期間：2026年12月4日（金） ～ 2026年12月28日（月）", "", 1)
+check("米飛兔冬季快閃缺場館日期時不借用下一場或側欄日期",
+      official_sources._miffy_multi_venue_events(
+          miia_winter_title, miia_winter_url,
+          miia_incomplete_schedule + "\n関連記事 場所：ジョイナス横浜3F 期間：2026年12月5日～12月6日",
+          2026, scrape.extract_dates, scrape.correct_city, today="2026-12-04"),
+      [])
+
 campaign_page = """
 [Chiikawa BabyPOP UP SHOP 羽田空港第1ターミナル](https://chiikawa-info.jp/p26/ck_baby/haneda/index.html)
 2026年8月18日(火)～9月28日(月)
@@ -3570,6 +3682,30 @@ check("New Mito official popup uses exact-fingerprint zh-TW override", (
     "水戶 EXCEL 本館",
     [],
 ))
+
+december_popup_specs = [
+    ("amsr", "イオンモール新利府", "2F ライブスクエア", "2026-12-18", "2027-01-05", "Miyagi"),
+    ("tsts", "高崎髙島屋", "6階 催会場", "2026-12-16", "2027-01-04", "Gunma"),
+    ("aksr", "イオンモール木更津", "1F サウスアトリウム", "2026-12-16", "2026-12-27", "Chiba"),
+    ("ticg", "臺中驛鐵道文化園區 A2", "臺中市中區台灣大道一段1號", "2026-12-12", "2027-02-14", "Taichung"),
+    ("asmn", "イオンモール佐野新都市", "1F グランサックス前", "2026-12-11", "2026-12-27", "Tochigi"),
+    ("amsd", "イオンモール下田", "1F 中央北口前通路", "2026-12-11", "2026-12-27", "Aomori"),
+    ("mfmg", "マルイファミリー溝口", "4F 溝ノ口テラス", "2026-12-11", "2027-01-10", "Kanagawa"),
+    ("mtes", "水戸エクセル本館", "3階 特設会場", "2026-12-04", "2026-12-20", "Ibaraki"),
+]
+for slug, venue, floor_or_address, start, end, city in december_popup_specs:
+    translations = [
+        display_zh.apply_event_display(official_sources._chiikawa_popup_event(
+            venue, f"https://chiikawa-info.jp/p26/pus_{slug}/index.html", start, end,
+            location=location, correct_city=scrape.correct_city,
+        ))
+        for location in (f"{venue} {floor_or_address}", "")
+    ]
+    country = "TW" if city == "Taichung" else "JP"
+    check(f"Chiikawa December POP UP accepts both official venue layouts: {slug}",
+          [(row["country"], row["city"], display_zh.event_display_errors(row))
+           for row in translations],
+          [(country, city, []), (country, city, [])])
 
 kiddy_product_raw = [
     {

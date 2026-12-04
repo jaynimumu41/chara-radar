@@ -115,6 +115,9 @@ IGNORED_OFFICIAL_PAGES: dict[str, str] = {
     "https://tw.portal-pokemon.com/goods/post-4794/": (
         "broad online furniture product page, not a Pokemon Center TAIPEI launch"
     ),
+    "https://tw.portal-pokemon.com/goods/post-6996/": (
+        "Psyduck beanbag is listed through online retailers, without a physical store launch"
+    ),
     "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-shibuya/news/202607/000413.html": (
         "Pokemon Design Lab crowd-control and advance-lottery guidance, not a new event or product launch"
     ),
@@ -180,6 +183,9 @@ IGNORED_OFFICIAL_PAGES: dict[str, str] = {
     ),
     "https://www.kiddyland.co.jp/miffy_style/": (
         "miffy style top page, not a single event or product page"
+    ),
+    "https://www.kiddyland.co.jp/event/miffy_shinsaibashi202612/": (
+        "Shinsaibashi PARCO checkout instructions for some existing December 5 releases"
     ),
     "https://www.kiddyland.co.jp/event/miffy_tokyo20260704/": (
         "same-day miffy style single-product page covered by the 2026-07-04 novelty campaign"
@@ -650,9 +656,26 @@ def _covered_event_ids(candidate: OfficialCandidate, title: str, detail: str,
 def _scope_ignore_reason(candidate: OfficialCandidate, title: str, detail: str,
                          signals: PageSignals, today: str) -> str:
     if candidate.source == "pokemon-cafe-news":
+        # The Cafe detail template has a logo-only H1. The article title is
+        # the H3 immediately after its published date, before any footer.
+        cafe_heading = re.search(
+            r"<p\b[^>]*>\s*20\d{2}\.\d{1,2}\.\d{1,2}\s*</p>\s*"
+            r"<h3\b[^>]*>([\s\S]*?)</h3>",
+            detail,
+            re.I,
+        ) or re.search(
+            r"(?m)^[ \t]*20\d{2}\.\d{1,2}\.\d{1,2}[ \t]*\n\s*###\s+([^\r\n]+)",
+            detail,
+        )
+        cafe_title = clean_text(cafe_heading.group(1) if cafe_heading else title)
+        if re.fullmatch(r"年末年始(?:の)?営業時間(?:について|のお知らせ)", cafe_title):
+            return "Pokemon Cafe holiday business-hours notice"
         visible = clean_text(detail)
         if re.search(r"予約[^。\n]{0,30}(?:受け付け|受付)", visible):
             return "Pokemon Cafe monthly seat-reservation schedule, not a new menu or event"
+
+    if candidate.brand == "miffy" and official_sources.is_miffy_out_of_scope_collaboration(candidate.url):
+        return "Miffy fashion/accessory collaboration sold through UNITED ARROWS stores and online"
 
     if candidate.source == "miffy-kiddyland-search":
         if official_sources._kiddy_is_out_of_scope_product(title):

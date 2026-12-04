@@ -1514,6 +1514,7 @@ def fetch_pokemon_tw_goods(correct_city=None, max_pages: int = 5, fresh_days: in
 
 _MIFFY_LIST = "https://dickbruna.jp/event/"
 _MIFFY_NEWS_LIST = "https://dickbruna.jp/news/"
+_MIFFY_MIIA_WINTER_POPUP = "https://dickbruna.jp/news/202611/49952/"
 # 列表項：### <活動標題> 2026.05.27](https://dickbruna.jp/news/202605/46167/)
 _MIFFY_ROW = re.compile(
     r"###\s*([^\n\]]+?)\s+(20\d\d)\.(\d{1,2})\.(\d{1,2})\]"
@@ -1539,6 +1540,7 @@ _KIDDY_SKIP = ["お詫び", "延期", "入店方法", "緊急案内"]
 _KIDDY_OUT_OF_SCOPE_PRODUCT = [
     "ハンカチ", "トレーナー", "アパレル", "ファッション",
     "Tシャツ", "パーカー", "ソックス", "靴下", "ジュエリー", "チャーム",
+    "商品のレジ販売に関して",
 ]
 # Human-reviewed duplicate CMS pages. The target must be a verified live page
 # for the exact same title, date, venue, and giveaway/product conditions; do
@@ -1546,6 +1548,16 @@ _KIDDY_OUT_OF_SCOPE_PRODUCT = [
 _KIDDY_DUPLICATE_PAGE_ALIASES = {
     "https://www.kiddyland.co.jp/event/miffy_nove202612/":
         "https://www.kiddyland.co.jp/event/miffy_nove202611/",
+}
+# The 2026-12-22 fashion collaboration is sold by UNITED ARROWS stores and
+# online. The Kiddy Land notice explicitly says the charm, pouch, and eco tote
+# are not exclusive to miffy style. Match the reviewed articles individually
+# so unrelated releases at miffy style or UNITED ARROWS stay eligible.
+_MIFFY_BROAD_COLLABORATION_URLS = {
+    "https://www.kiddyland.co.jp/event/miffy_ua20261222",
+    "https://dickbruna.jp/news/202611/49892",
+    "https://store.united-arrows.co.jp/ua_columns/news/ua/kl_miffy_1",
+    "https://store.united-arrows.co.jp/ua_columns/news/ua/kl_miffy_2",
 }
 _KIDDY_SITE_SUFFIX = " | キデイランドへようこそ！"
 _KIDDY_RANGE = re.compile(
@@ -1737,6 +1749,11 @@ def _kiddy_is_out_of_scope_product(title: str) -> bool:
         keyword.lower() in (title or "").lower()
         for keyword in _KIDDY_OUT_OF_SCOPE_PRODUCT
     )
+
+
+def is_miffy_out_of_scope_collaboration(url: str) -> bool:
+    canonical_url = url.split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    return canonical_url in _MIFFY_BROAD_COLLABORATION_URLS
 
 
 def _drop_same_day_kiddy_product_details(events: list[dict], *, today: str | None = None) -> list[dict]:
@@ -1932,6 +1949,22 @@ def _miffy_range_near_marker(page_text: str, marker: str, ref_year: int,
     return "", ""
 
 
+def _miffy_labeled_venue_period(main_text: str, venue: str, ref_year: int,
+                                extract_dates) -> tuple[str, str]:
+    # This official schedule lists a venue, an address, and a period per row.
+    # A missing period must not borrow the next city's dates or giveaway dates.
+    day = r"(?:20\d{2}年)?\d{1,2}月\d{1,2}日(?:\s*[(（][月火水木金土日祝・]+[)）])?"
+    row = re.search(
+        rf"場所\s*[:：]\s*{re.escape(venue)}\s+(?:住所\s*[:：][^:：]{{1,120}}?\s+)?"
+        rf"期間\s*[:：]\s*(?P<period>{day}\s*(?:から|[〜～~－-])\s*{day})",
+        main_text,
+    )
+    if not row:
+        return "", ""
+    period = row.group("period")
+    return extract_dates(period, ref_year=ref_year, is_html=False, scan_chars=len(period))
+
+
 def _miffy_multi_venue_events(
     title: str,
     url: str,
@@ -1943,7 +1976,14 @@ def _miffy_multi_venue_events(
     today: str | None = None,
 ) -> list[dict] | None:
     specs: list[tuple[str, str]] | None = None
-    if "miffy style POP UP SHOP" in title and all(
+    labeled_schedule = url == _MIFFY_MIIA_WINTER_POPUP
+    if labeled_schedule:
+        specs = [
+            ("DICK BRUNA STAND BY MIIA POP UP SHOP in 名古屋", "JR名古屋タカシマヤ8F"),
+            ("DICK BRUNA STAND BY MIIA POP UP SHOP in 横浜", "ジョイナス横浜3F"),
+            ("DICK BRUNA STAND BY MIIA POP UP SHOP in 原宿", "ラフォーレ原宿4F"),
+        ]
+    elif "miffy style POP UP SHOP" in title and all(
         venue in title for venue in ("有楽町", "梅田", "札幌")
     ):
         specs = [
@@ -1960,10 +2000,28 @@ def _miffy_multi_venue_events(
         return None
 
     today = today or _today_iso()
+    main_text = ""
+    if labeled_schedule:
+        # Reader Markdown retains all product-image URLs before the schedule.
+        # Start at the schedule heading so the article title's scan limit does
+        # not cut off any venue rows. Still strip end-of-article navigation.
+        information = re.search(
+            r"^#{2,4}[ \t]+information[ \t]*\r?$|<h2\b[^>]*>\s*information\s*</h2>",
+            page_text,
+            re.I | re.M,
+        )
+        main_text = (
+            _main_article_text(page_text[information.end():])
+            if information else _main_article_text(page_text, title)
+        )
     parsed_specs: list[tuple[str, str, str, str]] = []
     for display_name, venue in specs:
-        start, end = _miffy_range_near_marker(
-            page_text, venue, ref_year, extract_dates)
+        if labeled_schedule:
+            start, end = _miffy_labeled_venue_period(main_text, venue, ref_year, extract_dates)
+            if not end or end < start:
+                return []
+        else:
+            start, end = _miffy_range_near_marker(page_text, venue, ref_year, extract_dates)
         # A roundup page may only say that locations open "from time to time"
         # and expose one generic date near the venue list. Partial extraction
         # would assign that date to the wrong branch, so fail closed unless the
@@ -2041,7 +2099,7 @@ def fetch_kiddyland_miffy_events(extract_dates, correct_city, max_articles=8, fr
     for url in urls[:max_articles * 4]:
         if len(out) >= max_articles:
             break
-        if url in seen:
+        if url in seen or is_miffy_out_of_scope_collaboration(url):
             continue
         detail = _page_text(url)
         if not detail:
@@ -2138,7 +2196,7 @@ def fetch_miffy_events(extract_dates, correct_city, max_articles=16, fresh_days=
         if len(out) >= max_articles:
             break
         title = re.sub(r"\s+", " ", title).strip()
-        if url in seen:
+        if url in seen or is_miffy_out_of_scope_collaboration(url):
             continue
         # 類別過濾：只收購物型活動
         if not any(k in title.lower() for k in _MIFFY_INCLUDE):
