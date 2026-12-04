@@ -593,23 +593,28 @@ check("ちいかわ焼き稽核排除線上商店",
 sample_bakery = """
 <section id="shop_tokyo"><p class="shop_name">ちいかわベーカリー</p></section>
 <section id="shop_harajuku"><p class="shop_name">ちいかわベーカリー ポップアップショップ</p></section>
+<section id="shop_mini"><p class="shop_name">ちいかわベーカリー mini</p></section>
 <section id="shop_osaka"><p class="shop_name">ちいかわベーカリー OSAKA</p></section>
+<section id="shop_nagoya"><p class="shop_name">ちいかわベーカリー NAGOYA POP UP SHOP</p></section>
 """
 check("ちいかわ Bakery 稽核排除 POP UP",
       [store.name for store in audit_chiikawa_stores.extract_bakery_stores(sample_bakery)],
-      ["ちいかわベーカリー", "ちいかわベーカリー OSAKA"])
+      ["ちいかわベーカリー", "ちいかわベーカリー mini", "ちいかわベーカリー OSAKA"])
 sample_bakery_reader = """
 <title>ちいかわベーカリー</title>
 ちいかわベーカリー
 住所〒150-0001 東京都渋谷区神宮前4-30-3
 ちいかわベーカリー ポップアップショップ
 住所〒150-0001 東京都渋谷区神宮前1-11-6
+ちいかわベーカリー mini
+住所〒100-6701 東京都千代田区丸の内1-9-1 大丸東京店 地階
 ちいかわベーカリー OSAKA
 住所〒530-0001 大阪府大阪市北区梅田3-2-2
+ちいかわベーカリー NAGOYA POP UP SHOP
 """
 check("ちいかわ Bakery reader fallback 仍排除 POP UP",
       [store.name for store in audit_chiikawa_stores.extract_bakery_stores(sample_bakery_reader)],
-      ["ちいかわベーカリー", "ちいかわベーカリー OSAKA"])
+      ["ちいかわベーカリー", "ちいかわベーカリー mini", "ちいかわベーカリー OSAKA"])
 check("ちいかわ Park 與獨立商店都列入常設據點",
       [store.name for store in audit_chiikawa_stores.extract_park_stores(
           "施設名 ちいかわパーク サンシャインシティ",

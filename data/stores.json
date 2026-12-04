@@ -132,7 +132,7 @@
       "https://chiikawapark-tokyo.jp/news/x0e64eb94v/",
       "https://chiikawa-info.jp/ck_w/taipei/index.html"
     ],
-    "sourceCheckedAt": "2026-10-24",
+    "sourceCheckedAt": "2026-12-04",
     "groups": [
       {
         "label": "吉伊卡哇樂園（周邊專賣店）",
@@ -175,7 +175,8 @@
         "stores": [
           { "name": "吉伊卡哇 MOGUMOGU 本舖 京都伏見店", "officialName": "ちいかわもぐもぐ本舗 京都伏見店", "area": "京都・伏見", "country": "JP" },
           { "name": "吉伊卡哇 MOGUMOGU 本舖 川越店", "officialName": "ちいかわもぐもぐ本舗 川越店", "area": "埼玉・川越", "country": "JP" },
-          { "name": "吉伊卡哇 MOGUMOGU 本舖 小樽店", "officialName": "ちいかわもぐもぐ本舗 小樽店", "area": "北海道・小樽", "country": "JP" }
+          { "name": "吉伊卡哇 MOGUMOGU 本舖 小樽店", "officialName": "ちいかわもぐもぐ本舗 小樽店", "area": "北海道・小樽", "country": "JP" },
+          { "name": "吉伊卡哇 MOGUMOGU 本舖 鎌倉店", "officialName": "ちいかわもぐもぐ本舗 鎌倉店", "area": "神奈川・鎌倉（二之鳥居大樓1樓）", "country": "JP", "opening": "2026/12/21" }
         ]
       },
       {
@@ -197,7 +198,8 @@
         "label": "吉伊卡哇烘焙坊",
         "stores": [
           { "name": "吉伊卡哇烘焙坊 東京", "officialName": "ちいかわベーカリー", "area": "東京・原宿", "country": "JP" },
-          { "name": "吉伊卡哇烘焙坊 OSAKA", "officialName": "ちいかわベーカリー OSAKA", "area": "大阪・梅田", "country": "JP" }
+          { "name": "吉伊卡哇烘焙坊 OSAKA", "officialName": "ちいかわベーカリー OSAKA", "area": "大阪・梅田", "country": "JP" },
+          { "name": "吉伊卡哇烘焙坊 mini 東京站店", "officialName": "ちいかわベーカリー mini", "area": "東京・丸之內（大丸東京店地下1樓）", "country": "JP", "opening": "2026/12/18" }
         ]
       },
       {

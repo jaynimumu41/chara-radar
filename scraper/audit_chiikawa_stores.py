@@ -173,7 +173,7 @@ class _BakeryStoreParser(HTMLParser):
     def handle_starttag(self, tag, attrs) -> None:
         if tag == "section" and not self._section_depth:
             section_id = self._attr(attrs, "id")
-            if section_id in {"shop_tokyo", "shop_osaka"}:
+            if section_id in {"shop_tokyo", "shop_mini", "shop_osaka"}:
                 self._section_depth = 1
                 return
         elif tag == "section" and self._section_depth:
@@ -205,11 +205,11 @@ def extract_bakery_stores(page_html: str) -> list[OfficialStore]:
     parser.feed(page_html or "")
     names = list(parser.names)
     # Reader markdown keeps the official address blocks but not the original
-    # section ids/classes. Accept only the two exact permanent-shop labels;
-    # the similarly named POP UP line must remain excluded.
+    # section ids/classes. Accept the exact permanent-shop labels;
+    # similarly named POP UP shops remain excluded.
     for line in (page_html or "").splitlines():
         name = clean(re.sub(r"<[^>]+>", " ", html.unescape(line)))
-        if name in {"ちいかわベーカリー", "ちいかわベーカリー OSAKA"}:
+        if name in {"ちいかわベーカリー", "ちいかわベーカリー mini", "ちいかわベーカリー OSAKA"}:
             names.append(name)
     return [OfficialStore(name, "ちいかわベーカリー") for name in dict.fromkeys(names)]
 
