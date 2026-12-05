@@ -104,6 +104,10 @@ STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
 # schedules. The listing includes the floor/address in the raw venue, while
 # the detail-page fallback uses the shorter venue name from its heading.
 _CHIIKAWA_DECEMBER_VENUES = (
+    (("d32e0be317a18d49a7b1", "f238f080fedb74ee8d1a"),
+     "大宮 SOGO", "大宮 SOGO 7 樓活動會場"),
+    (("e89fd464315a9e75c150", "771e01c4df91e568a52e"),
+     "近鐵百貨奈良店", "近鐵百貨奈良店 3 樓活動會場"),
     (("6c99379cd6a76ec0ca7c", "5323734ee9c16c3dd80c"),
      "新利府 AEON MALL", "新利府 AEON MALL 2 樓 Live Square"),
     (("5fc22c84a1919c880ea7", "fd561d6edd62925b95aa"),

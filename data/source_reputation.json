@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-24T08:45:08+00:00",
+  "updatedAt": "2026-12-05T00:39:21+00:00",
   "sources": {
     "domain:nownews.com": {
-      "confirmed": 20,
+      "confirmed": 21,
       "rejected": 4,
       "uncertain": 0,
-      "crossChecked": 23,
+      "crossChecked": 25,
       "score": 95,
       "label": "nownews.com",
       "kind": "news",
       "host": "nownews.com",
       "handle": "",
       "firstSeen": "2026-06-11",
-      "lastReviewed": "2026-11-09",
+      "lastReviewed": "2026-12-05",
       "lastOutcome": "confirmed",
-      "notes": "Codex web search retrieved full original article with explicit Nov 14 physical TAIPEI sale and four concrete Timeless Adventure Kalos goods/prices. Direct/reader open failed. Official Nov entry notice confirms venue/access only, not independent product corroboration. Retained under Taiwan physical-store goods exception; clarified product title.",
+      "notes": "NOWnews and UDN identify the two Nov 28 Taipei physical store merchandise series, with official store product artwork.",
       "byBrand": {
         "pokemon": {
-          "confirmed": 20,
+          "confirmed": 21,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 22,
+          "crossChecked": 24,
           "score": 95
         },
         "chiikawa": {
@@ -34,10 +34,10 @@
       },
       "byType": {
         "new_product": {
-          "confirmed": 20,
+          "confirmed": 21,
           "rejected": 0,
           "uncertain": 0,
-          "crossChecked": 17,
+          "crossChecked": 19,
           "score": 95
         },
         "campaign": {
@@ -64,10 +64,10 @@
       },
       "byCountry": {
         "tw": {
-          "confirmed": 20,
+          "confirmed": 21,
           "rejected": 4,
           "uncertain": 0,
-          "crossChecked": 23,
+          "crossChecked": 25,
           "score": 95
         }
       },
@@ -311,6 +311,16 @@
           "eventId": "po-4dc06f",
           "evidenceCount": 0,
           "notes": "Codex web search retrieved full original article with explicit Nov 14 physical TAIPEI sale and four concrete Timeless Adventure Kalos goods/prices. Direct/reader open failed. Official Nov entry notice confirms venue/access only, not independent product corroboration. Retained under Taiwan physical-store goods exception; clarified product title."
+        },
+        {
+          "date": "2026-12-05",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-taipei-pokopia-alola-20261128",
+          "evidenceCount": 2,
+          "notes": "NOWnews and UDN identify the two Nov 28 Taipei physical store merchandise series, with official store product artwork."
         }
       ]
     },
@@ -4440,44 +4450,44 @@
       ]
     },
     "domain:tech.udn.com": {
-      "confirmed": 0,
+      "confirmed": 1,
       "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 2,
-      "score": 43,
+      "crossChecked": 4,
+      "score": 54,
       "label": "tech.udn.com",
       "kind": "news",
       "host": "tech.udn.com",
       "handle": "",
       "firstSeen": "2026-10-07",
-      "lastReviewed": "2026-10-07",
-      "lastOutcome": "rejected",
-      "notes": "Article details were accurate, but the generated row duplicated official Pokemon Magic Hour Illusion record po-08f99d and overlapped official PokéXciting record po-de81e3.",
+      "lastReviewed": "2026-12-05",
+      "lastOutcome": "confirmed",
+      "notes": "UDN and Pokemon Hubs both corroborate the Dec 5 Taipei physical restock and the identical Red/Green items and prices.",
       "byBrand": {
         "pokemon": {
-          "confirmed": 0,
+          "confirmed": 1,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
+          "crossChecked": 4,
+          "score": 54
         }
       },
       "byType": {
         "new_product": {
-          "confirmed": 0,
+          "confirmed": 1,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
+          "crossChecked": 4,
+          "score": 54
         }
       },
       "byCountry": {
         "tw": {
-          "confirmed": 0,
+          "confirmed": 1,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
+          "crossChecked": 4,
+          "score": 54
         }
       },
       "history": [
@@ -4490,6 +4500,16 @@
           "eventId": "po-5c8817",
           "evidenceCount": 2,
           "notes": "Article details were accurate, but the generated row duplicated official Pokemon Magic Hour Illusion record po-08f99d and overlapped official PokéXciting record po-de81e3."
+        },
+        {
+          "date": "2026-12-05",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-68980a",
+          "evidenceCount": 2,
+          "notes": "UDN and Pokemon Hubs both corroborate the Dec 5 Taipei physical restock and the identical Red/Green items and prices."
         }
       ]
     },
@@ -5296,6 +5316,100 @@
           "eventId": "ch-a38a1f",
           "evidenceCount": 1,
           "notes": "Duplicate of ch-a27833; original and Grapestone company release confirm same Gransta venue Nov24-Dec13."
+        }
+      ]
+    },
+    "domain:reading.udn.com": {
+      "confirmed": 5,
+      "rejected": 0,
+      "uncertain": 0,
+      "crossChecked": 5,
+      "score": 95,
+      "label": "reading.udn.com",
+      "kind": "news",
+      "host": "reading.udn.com",
+      "handle": "",
+      "firstSeen": "2026-12-05",
+      "lastReviewed": "2026-12-05",
+      "lastOutcome": "confirmed",
+      "notes": "Dates and venue taken from organizer Mighty Media's signed release on UDN, cross-checked with the Taiwan Comics Publishers Association publication of its schedule.",
+      "byBrand": {
+        "pokemon": {
+          "confirmed": 5,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 5,
+          "score": 95
+        }
+      },
+      "byType": {
+        "popup": {
+          "confirmed": 5,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 5,
+          "score": 95
+        }
+      },
+      "byCountry": {
+        "tw": {
+          "confirmed": 5,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 5,
+          "score": 95
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-mandy30-dreammall-2026",
+          "evidenceCount": 1,
+          "notes": "Dates and venue taken from organizer Mighty Media's signed release on UDN, cross-checked with the Taiwan Comics Publishers Association publication of its schedule."
+        },
+        {
+          "date": "2026-12-05",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-mandy30-hsinchu-2026",
+          "evidenceCount": 1,
+          "notes": "Dates and venue taken from organizer Mighty Media's signed release on UDN, cross-checked with the Taiwan Comics Publishers Association publication of its schedule."
+        },
+        {
+          "date": "2026-12-05",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-mandy30-zhongyou-2026",
+          "evidenceCount": 1,
+          "notes": "Dates and venue taken from organizer Mighty Media's signed release on UDN, cross-checked with the Taiwan Comics Publishers Association publication of its schedule."
+        },
+        {
+          "date": "2026-12-05",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-mandy30-tainan-2026",
+          "evidenceCount": 1,
+          "notes": "Dates and venue taken from organizer Mighty Media's signed release on UDN, cross-checked with the Taiwan Comics Publishers Association publication of its schedule."
+        },
+        {
+          "date": "2026-12-05",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-mandy30-caoya-2026",
+          "evidenceCount": 1,
+          "notes": "Dates and venue taken from organizer Mighty Media's signed release on UDN, cross-checked with the Taiwan Comics Publishers Association publication of its schedule."
         }
       ]
     }

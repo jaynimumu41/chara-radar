@@ -40,8 +40,8 @@ const CITY_LABELS = {
   Iwate: '岩手', Toyama: '富山', Fukui: '福井', Miyazaki: '宮崎',
   Chitose: '千歲', Kagawa: '香川', Kitakyushu: '北九州', Koshigaya: '越谷',
   Sapporo: '札幌', Sendai: '仙台',
-  Yamanashi: '山梨', Taipei: '台北', Taichung: '台中', Kaohsiung: '高雄',
-  Tainan: '台南', Taoyuan: '桃園', Hsinchu: '新竹', Keelung: '基隆'
+  Yamanashi: '山梨', Taipei: '台北', NewTaipei: '新北', Taichung: '台中', Kaohsiung: '高雄',
+  Tainan: '台南', Taoyuan: '桃園', Hsinchu: '新竹', Changhua: '彰化', Keelung: '基隆'
 };
 
 const HTML_ESCAPES = {

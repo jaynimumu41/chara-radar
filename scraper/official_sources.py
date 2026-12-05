@@ -362,7 +362,7 @@ _CHIIKAWA_POPUP_OVERRIDES = {
     },
 }
 
-_TAIWAN_CITIES = {"Taipei", "Taichung", "Tainan", "Kaohsiung", "Taoyuan"}
+_TAIWAN_CITIES = {"Taipei", "NewTaipei", "Taichung", "Tainan", "Kaohsiung", "Taoyuan", "Hsinchu", "Changhua"}
 
 
 def _chiikawa_popup_event(
@@ -1531,7 +1531,7 @@ _MIFFY_INCLUDE = ["dick bruna stand", "stand by miia", "zakka", "flower miffy",
                   "ショップ", "グッズ", "ストア", "miffy⁺", "miffy style",
                   "フェア", "birthday", "バースデー", "ハウステンボス", "おやつ", "kitchen", "ミッフィー展",
                   "美術館", "展開催"]
-_MIFFY_EXCLUDE = ["line", "book", "付録", "宝島社", "メッセージ", "シャンブル"]
+_MIFFY_EXCLUDE = ["line", "book", "付録", "宝島社", "メッセージ", "シャンブル", "エポスカード"]
 _KIDDY_MIFFY_SEARCH = "https://www.kiddyland.co.jp/?s=miffy"
 _KIDDY_MIFFY_LINK = re.compile(
     r"(?:\]\(|href=[\"'])(https://www\.kiddyland\.co\.jp/event/miffy[^)\"']+/)"

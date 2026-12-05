@@ -2382,9 +2382,10 @@ check("米飛兔冬季快閃採各場館期間，不把贈品日期當開幕日"
       [("Nagoya", "2026-12-02", "2026-12-15"),
        ("Kanagawa", "2026-12-04", "2026-12-28"),
        ("Tokyo", "2026-12-04", "2026-12-28")])
-miia_winter_ready, miia_winter_pending, _ = scrape.translated_events_only(
-    miia_winter_rows, [], "米飛兔冬季快閃", {}
-)
+with mock.patch.object(scrape, "TODAY", "2026-12-04"):
+    miia_winter_ready, miia_winter_pending, _ = scrape.translated_events_only(
+        miia_winter_rows, [], "米飛兔冬季快閃", {}
+    )
 check("米飛兔冬季快閃三站有可發布的繁中翻譯",
       ([row["id"] for row in miia_winter_ready], miia_winter_pending),
       (["mi-9f755b", "mi-35f7d5", "mi-7f2fc5"], set()))
@@ -3689,6 +3690,8 @@ check("New Mito official popup uses exact-fingerprint zh-TW override", (
 ))
 
 december_popup_specs = [
+    ("sgom", "そごう大宮店", "7階 催事場", "2026-12-18", "2027-01-12", "Saitama"),
+    ("kthn", "近鉄百貨店奈良店", "3階 催事場", "2026-12-18", "2027-01-04", "Nara"),
     ("amsr", "イオンモール新利府", "2F ライブスクエア", "2026-12-18", "2027-01-05", "Miyagi"),
     ("tsts", "高崎髙島屋", "6階 催会場", "2026-12-16", "2027-01-04", "Gunma"),
     ("aksr", "イオンモール木更津", "1F サウスアトリウム", "2026-12-16", "2026-12-27", "Chiba"),
@@ -3754,16 +3757,28 @@ check("New Kiddy Land products use exact-fingerprint zh-TW overrides", (
     [[], []],
 ))
 
-structured_fresh = dict(gransta_raw)
 translation_metrics = {"translationPendingCount": 0}
-ready, pending_ids, pending_urls = scrape.translated_events_only(
-    [structured_fresh], [translated_gransta], "test", translation_metrics
-)
-changed_structured = dict(gransta_raw, locationName="東京ビッグサイト")
 pending_metrics = {"translationPendingCount": 0}
-pending_ready, changed_pending_ids, changed_pending_urls = scrape.translated_events_only(
-    [changed_structured], [translated_gransta], "test", pending_metrics
-)
+with mock.patch.object(scrape, "TODAY", "2026-12-05"):
+    ready, pending_ids, pending_urls = scrape.translated_events_only(
+        [dict(gransta_raw)], [translated_gransta], "test", translation_metrics
+    )
+    pending_ready, changed_pending_ids, changed_pending_urls = scrape.translated_events_only(
+        [dict(gransta_raw, locationName="東京ビッグサイト")],
+        [translated_gransta], "test", pending_metrics
+    )
+    expired_official = [
+        ev(id="closed-popup", type="popup", startDate="2026-09-18", endDate="2026-09-27"),
+        ev(id="old-opening", type="store", startDate="2026-07-18"),
+        ev(id="old-menu", type="cafe", startDate="2026-07-17"),
+    ]
+    expired_translation_metrics = {"translationPendingCount": 0}
+    expired_ready, expired_ids, expired_urls = scrape.translated_events_only(
+        expired_official, [], "expired test", expired_translation_metrics,
+    )
+check("官方已過期活動與開幕不計待翻譯",
+      (expired_ready, expired_ids, expired_urls, expired_translation_metrics["translationPendingCount"]),
+      ([], set(), set(), 0))
 pending_kept = scrape.replace_in_place(
     [translated_gransta],
     [],
@@ -3815,6 +3830,31 @@ gransta_media = dict(gransta, type="new_product", locationName="東京駅", titl
 check("Gransta cross-media identity", scrape.special_activity_key(gransta), scrape.special_activity_key(gransta_media))
 check("Gransta different period", scrape.special_activity_key(gransta) == scrape.special_activity_key(dict(gransta_media,startDate="2027-11-24")), False)
 check("Gransta different venue", scrape.special_activity_key(gransta) == scrape.special_activity_key(dict(gransta_media,locationName="大阪駅")), False)
+ueno_banana = dict(gransta, startDate="2026-12-01", locationName="JR上野駅中央改札外")
+ueno_banana_media = dict(ueno_banana, type="new_product", title="吉伊卡哇 × 東京香蕉", locationName="JR上野站")
+check("上野東京香蕉媒體轉載共用同一身分，與東京站場次分開",
+      (scrape.special_activity_key(ueno_banana) == scrape.special_activity_key(ueno_banana_media),
+       scrape.is_same_event_for_update_diff(gransta, ueno_banana)), (True, False))
+flower_new_year_fixed = scrape.normalize_source_event(ev(
+    brand="miffy", type="popup", startDate="2026-11-06", endDate="2026-12-08",
+    city="Kanagawa", locationName="横浜赤レンガ倉庫",
+    sourceUrl="https://prtimes.jp/main/html/rd/p/000002293.000022901.html",
+))
+check("米飛兔迎春新品採實體店日期，排除正文尾端橫濱快閃日期",
+      (flower_new_year_fixed["type"], flower_new_year_fixed["city"],
+       flower_new_year_fixed["startDate"], flower_new_year_fixed["endDate"]),
+      ("new_product", "", "2026-12-01", ""))
+epos_card_title = "ハウステンボス限定デザインの「ミッフィー エポスカード」登場"
+check("豪斯登堡米飛兔信用卡申辦不進新品或官方待查",
+      (scrape.is_noise(epos_card_title),
+       any(word in epos_card_title for word in official_sources._MIFFY_EXCLUDE),
+       bool(audit_official_coverage.detect_signals(epos_card_title).auto_ignore_reason)),
+      (True, True, True))
+check("彰化與新北場館保留正確城市名稱", (
+    scrape.correct_city("八卦山大佛風景區遊客中心"),
+    scrape.correct_city("板橋大遠百 9 樓威尼斯廣場"),
+    scrape.correct_city("林口三井 OUTLET 1 樓"),
+), ("Changhua", "NewTaipei", "NewTaipei"))
 
 print(f"\n{'=' * 40}\n結果：{_passed} 通過、{_failed} 失敗")
 sys.exit(1 if _failed else 0)

@@ -207,9 +207,12 @@ AREA_TO_CITY = {
     "Tochigi":  ["栃木", "宇都宮", "FKD", "イオンモール佐野新都市"],
     "Ishikawa": ["石川", "金沢", "金澤", "香林坊", "新小松"],
     "Ibaraki":  ["茨城", "水戸", "内原", "京成百貨店"],
+    "NewTaipei": ["新北", "板橋大遠百", "林口三井", "三井OUTLET林口"],
     "Taipei":   ["台北", "臺北", "信義", "西門", "微風", "南山", "華山", "中山",
-                 "松山", "內湖", "板橋", "101"],
+                 "松山", "內湖", "101"],
     "Taichung": ["台中", "臺中", "草悟", "勤美"],
+    "Changhua": ["彰化", "八卦山"],
+    "Hsinchu":  ["新竹"],
     "Kaohsiung":["高雄", "漢神", "夢時代", "草衙"],
     "Tainan":   ["台南", "臺南"],
     "Taoyuan":  ["桃園", "中壢"],
@@ -254,6 +257,8 @@ NOISE_KEYWORDS = [
     # 卡牌／遊戲衍生商品（即使改成實體週邊，仍不在本專案範圍）
     "ポケポケ", "pokemon tcg pocket", "trading card game pocket",
     "ポケカ", "カードゲーム", "トレーディングカード", "集換式卡牌",
+    # 金融產品／信用卡申辦
+    "エポスカード",
     # 隨機販售 / 開箱 / 夾娃娃機景品（非「去逛買」目標）
     "ガチャ", "カプセル", "扭蛋", "轉蛋", "盲盒", "開箱", "レビュー", "ガチレビュー",
     "付録", "レポ", "夾娃娃機", "ナムコ", "景品", "プライズ", "クレーンゲーム",
@@ -549,10 +554,11 @@ TRUSTED_DATE_DOMAINS = [
     "sanrio.co.jp", "sanrio.com.tw",
     "chiikawa-info.jp", "chiikawa-market.com", "chiikawamogumogu.jp", "benelic.com", "kiddyland.co.jp",
     "chiikawapark-tokyo.jp", "contents-abema.com",
-    "dickbruna.jp", "miffykitchenbakery.jp",
+    "dickbruna.jp", "miffykitchenbakery.jp", "tourism.chcg.gov.tw",
     # 場館 / 百貨 / 商場 / Outlet（單一活動頁，日期通常只有該活動）
     "tokyo-skytree.jp", "sunshinecity.jp", "parco.jp", "lucua.jp", "aeonmall.com",
-    "mitsui-shopping-park.com", "takashimaya.co.jp", "mistore.jp",
+    "mitsui-shopping-park.com", "mitsui-shopping-park.com.tw", "aws.feds.com.tw",
+    "takashimaya.co.jp", "mistore.jp",
     "hankyu-dept.co.jp", "hankyu-hanshin-dept.co.jp", "daimaru.co.jp",
     "matsuzakaya.co.jp", "sogo-seibu.jp", "lumine.ne.jp",
     "0101.co.jp", "tobu-dept.jp", "keionet.com", "odakyu-dept.co.jp",
@@ -1199,6 +1205,8 @@ def translated_events_only(
     pending_urls: set[str] = set()
     pending_count = 0
     for event in events:
+        if _is_past(event):
+            continue
         normalize_display_terms(event)
         previous = previous_by_id.get(event.get("id"))
         if previous:
@@ -1673,6 +1681,14 @@ def _event_blob(ev: dict) -> str:
 
 
 STRONG_EVENT_IDENTITY_RULES = (
+    {"brand": "chiikawa", "types": {"popup", "campaign", "new_product"},
+     "concept": "chiikawa-tokyobanana-ueno", "country": True,
+     "patterns": ((("東京ばな奈", "東京香蕉"), ("上野駅", "上野站", "上野車站")),),
+     "scope": "date"},
+    {"brand": "miffy", "types": {"popup", "campaign", "new_product"},
+     "concept": "miffy-changhua-lantern-festival", "country": True,
+     "patterns": ((("月影燈季", "米飛兔光影展", "miffy的雲朵旅行"), ("彰化", "八卦山")),),
+     "scope": "date"},
     {"brand": "chiikawa", "types": {"popup", "campaign", "new_product"},
      "concept": "chiikawa-tokyobanana-gransta", "country": True,
      "patterns": ((("東京ばな奈", "東京香蕉"), ("グランスタ東京", "GRANSTA", "東京駅")),),
@@ -2255,6 +2271,13 @@ def normalize_source_event(event: dict, *, source_url: str = "", page_text: str 
         data.get("title", ""), data.get("summaryZh", ""),
         data.get("sourceTitle", ""), visible,
     ])
+
+    if data.get("brand") == "miffy" and url == "https://prtimes.jp/main/html/rd/p/000002293.000022901.html":
+        # The Yokohama popup dates in the footer do not apply to the two
+        # New Year decorations, which go on sale at the permanent stores.
+        data.update(type="new_product", country="JP", city="",
+                    locationName="全国のFlower Miffy実店舗",
+                    startDate="2026-12-01", endDate="")
 
     # Verified 2026-11-16: media titles cannot create a second venue identity.
     if data.get("brand") == "chiikawa":
