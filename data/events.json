@@ -412,32 +412,6 @@
   },
   {
     "brand": "miffy",
-    "title": "Miffy miffy style 各店ノベルティデイ",
-    "type": "campaign",
-    "country": "JP",
-    "city": "",
-    "locationName": "miffy style 各店＋キデイランド対象店",
-    "startDate": "2026-11-07",
-    "endDate": "",
-    "summaryZh": "miffy style 各店自2026年11月7日起舉辦店內購物贈品活動，贈品送完為止，線上商店不適用。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "米飛兔",
-      "miffy style",
-      "日本"
-    ],
-    "id": "mi-59382d",
-    "sourceType": "official_site",
-    "createdAt": "2026-10-23",
-    "sourceTitle": "2026年11月7日(土)～スタート!miffy style 各店ノベルティデイ - キデイランド",
-    "sourceUrl": "https://www.kiddyland.co.jp/event/miffy_nove202611/",
-    "titleZh": "Miffy miffy style 各店來店贈品日",
-    "locationNameZh": "miffy style 各店及 KIDDY LAND 指定門市",
-    "displaySourceHash": "021d02c1a1f37f3e473b"
-  },
-  {
-    "brand": "miffy",
     "title": "Miffy ほかほかダイニング 東京押上",
     "type": "cafe",
     "country": "JP",
@@ -786,60 +760,6 @@
   },
   {
     "brand": "chiikawa",
-    "title": "吉伊卡哇 POP UP STORE イオンモール浜松市野",
-    "type": "popup",
-    "country": "JP",
-    "city": "Shizuoka",
-    "locationName": "イオンモール浜松市野 1F シンフォニーコート",
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-07",
-    "summaryZh": "吉伊卡哇期間限定快閃店於 AEON MALL 濱松市野登場，販售活動紀念與限定周邊商品。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "吉伊卡哇",
-      "快閃店",
-      "日本",
-      "限定周邊"
-    ],
-    "id": "ch-420d96",
-    "sourceType": "official_site",
-    "createdAt": "2026-11-07",
-    "sourceTitle": "ちいかわPOP UP STORE イオンモール浜松市野(2026-11-20～2026-12-07) - ちいかわ公式",
-    "sourceUrl": "https://chiikawa-info.jp/p26/pus_ahmi/index.html",
-    "titleZh": "吉伊卡哇快閃店 AEON MALL 濱松市野",
-    "locationNameZh": "AEON MALL 濱松市野 1樓 Symphony Court",
-    "displaySourceHash": "7a22fdc9ca2b293f100c"
-  },
-  {
-    "brand": "chiikawa",
-    "title": "吉伊卡哇 POP UP STORE イオンモール太田",
-    "type": "popup",
-    "country": "JP",
-    "city": "Gunma",
-    "locationName": "イオンモール太田 ウエストモール1F 無印良品前",
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-07",
-    "summaryZh": "吉伊卡哇期間限定快閃店於 AEON MALL 太田登場，販售活動紀念與限定周邊商品。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "吉伊卡哇",
-      "快閃店",
-      "日本",
-      "限定周邊"
-    ],
-    "id": "ch-714637",
-    "sourceType": "official_site",
-    "createdAt": "2026-11-07",
-    "sourceTitle": "ちいかわPOP UP STORE イオンモール太田(2026-11-20～2026-12-07) - ちいかわ公式",
-    "sourceUrl": "https://chiikawa-info.jp/p26/pus_amot/index.html",
-    "titleZh": "吉伊卡哇快閃店 AEON MALL 太田",
-    "locationNameZh": "AEON MALL 太田 West Mall 1樓 無印良品前",
-    "displaySourceHash": "1763713425d80dda95db"
-  },
-  {
-    "brand": "chiikawa",
     "title": "Chiikawa 烘焙坊聖誕限定麵包",
     "type": "cafe",
     "country": "JP",
@@ -889,33 +809,6 @@
     "titleZh": "台灣寶可夢中心 Pokémon Timeless Adventure 卡洛斯系列",
     "locationNameZh": "Pokémon Center TAIPEI（新光三越台北信義新天地 A11 3樓）",
     "displaySourceHash": "177ba45f2de6eb3eb7d2"
-  },
-  {
-    "brand": "chiikawa",
-    "title": "吉伊卡哇 POP UP STORE JR池袋駅",
-    "type": "popup",
-    "country": "JP",
-    "city": "Tokyo",
-    "locationName": "JR池袋駅 南改札外イベントスペース",
-    "startDate": "2026-11-24",
-    "endDate": "2026-12-07",
-    "summaryZh": "吉伊卡哇期間限定快閃店於 JR池袋站登場，販售活動紀念與限定周邊商品。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "吉伊卡哇",
-      "快閃店",
-      "日本",
-      "限定周邊"
-    ],
-    "id": "ch-22350a",
-    "sourceType": "official_site",
-    "createdAt": "2026-11-11",
-    "sourceTitle": "ちいかわPOP UP STORE JR池袋駅(2026-11-24～2026-12-07) - ちいかわ公式",
-    "sourceUrl": "https://chiikawa-info.jp/p26/pus_ikek/index.html",
-    "titleZh": "吉伊卡哇快閃店 JR池袋站",
-    "locationNameZh": "JR池袋站 南驗票閘門外活動空間",
-    "displaySourceHash": "236b109c503ca37d5b57"
   },
   {
     "brand": "chiikawa",
@@ -1275,32 +1168,6 @@
     "titleZh": "吉伊卡哇快閃店 AEON MALL 成田",
     "locationNameZh": "AEON MALL 成田 專門店街1樓 Nagomi 廣場",
     "displaySourceHash": "da805dd114692da97001"
-  },
-  {
-    "id": "po-flowering-newoman-2026",
-    "brand": "pokemon",
-    "title": "Pokémon ポケピース POP UP STORE BY FLOWERING ニュウマン新宿 2F エキナカイベントスペース",
-    "type": "popup",
-    "country": "JP",
-    "city": "Tokyo",
-    "locationName": "ニュウマン新宿 2F エキナカイベントスペース",
-    "startDate": "2026-11-16",
-    "endDate": "2026-12-07",
-    "summaryZh": "FLOWERING 官方巡迴快閃店，販售 PokéPeace 寶可夢角色周邊與搶先販售商品，並提供滿額贈品；數量有限，入場方式依現場公告。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "寶可夢",
-      "PokéPeace",
-      "快閃店"
-    ],
-    "sourceType": "media",
-    "sourceTitle": "ポケピース POP UP STORE BY FLOWERING開催のお知らせ",
-    "sourceUrl": "https://flowering.co.jp/info/pokepeace-pop-up-store/",
-    "createdAt": "2026-11-15",
-    "titleZh": "Pokémon PokéPeace × FLOWERING 巡迴快閃店｜NEWoMan 新宿",
-    "locationNameZh": "NEWoMan 新宿 2樓站內活動空間",
-    "displaySourceHash": "add9ca44fc873eb65c07"
   },
   {
     "id": "po-flowering-porta-2026",
@@ -2564,5 +2431,31 @@
     "titleZh": "吉伊卡哇快閃店｜近鐵百貨奈良店",
     "locationNameZh": "近鐵百貨奈良店 3 樓活動會場",
     "displaySourceHash": "e89fd464315a9e75c150"
+  },
+  {
+    "brand": "pokemon",
+    "title": "『ポケモン ウインド・ウェーブ』の御三家ハブロウ・ポムケン・ミオリーのぬいぐるみが12月5日よりポケモンセンターに登場",
+    "titleZh": "寶可夢新玩偶登場",
+    "type": "new_product",
+    "country": "JP",
+    "city": "",
+    "locationName": "ポケモンセンター",
+    "locationNameZh": "寶可夢中心",
+    "startDate": "2026-12-05",
+    "endDate": "",
+    "summaryZh": "寶可夢中心將於12月5日起販售『寶可夢 風之浪潮』御三家角色哈布羅、波姆肯、米歐力的玩偶。",
+    "needReservation": false,
+    "hasLimitedGoods": true,
+    "tags": [
+      "玩偶",
+      "新品",
+      "寶可夢中心"
+    ],
+    "id": "po-185877",
+    "sourceTitle": "『ポケモン ウインド・ウェーブ』の御三家ハブロウ・ポムケン・ミオリーのぬいぐるみが12月5日よりポケモンセンターに登場 - 電ファミニコゲーマー",
+    "sourceType": "media",
+    "createdAt": "2026-12-08",
+    "sourceUrl": "https://news.denfaminicogamer.jp/news/2611272e",
+    "displaySourceHash": "8d137f88a2768e756259"
   }
 ]
