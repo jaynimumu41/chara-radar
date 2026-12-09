@@ -1,17 +1,20 @@
 {
-  "date": "2026-12-08",
-  "baselineDate": "2026-12-07",
-  "generatedAt": "2026-12-08T11:55:25.711052+00:00",
-  "baselineEventCount": 96,
-  "currentEventCount": 92,
-  "newEventCount": 1,
+  "date": "2026-12-09",
+  "baselineDate": "2026-12-08",
+  "generatedAt": "2026-12-09T12:12:11.846060+00:00",
+  "baselineEventCount": 92,
+  "currentEventCount": 94,
+  "newEventCount": 4,
   "countsByBrand": {
     "miffy": 0,
-    "pokemon": 1,
-    "chiikawa": 0
+    "pokemon": 2,
+    "chiikawa": 2
   },
   "newEventIds": [
-    "po-185877"
+    "po-07b561",
+    "po-1aa4a8",
+    "ch-8046ef",
+    "ch-29d89b"
   ],
   "replacements": []
 }
