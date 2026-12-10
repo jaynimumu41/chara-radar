@@ -82,34 +82,6 @@
   },
   {
     "brand": "pokemon",
-    "title": "Pokémon Center 電気を求めてやってきたデデンネとバチュルの日常を描いたグッズがポケモンセンターに登場",
-    "type": "new_product",
-    "country": "JP",
-    "city": "",
-    "locationName": "日本全國 Pokémon Center",
-    "startDate": "2026-10-10",
-    "endDate": "",
-    "summaryZh": "以尋找電力而來的咚咚鼠與電電蟲日常為主題的周邊商品，自2026年10月10日起於日本各地 Pokémon Center 實體店販售。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "寶可夢",
-      "Pokémon Center",
-      "新品",
-      "日本",
-      "官方"
-    ],
-    "id": "po-e64bed",
-    "sourceType": "official_site",
-    "createdAt": "2026-10-02",
-    "sourceTitle": "電気を求めてやってきたデデンネとバチュルの日常を描いたグッズがポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
-    "sourceUrl": "https://www.pokemon.co.jp/goods/2026/10/261002_to01.html",
-    "titleZh": "Pokémon Center 咚咚鼠與電電蟲日常主題周邊",
-    "locationNameZh": "日本全國 Pokémon Center",
-    "displaySourceHash": "066735875ef118fd4043"
-  },
-  {
-    "brand": "pokemon",
     "title": "Pokémon Center Kagawa 一週年雨天限定貼紙",
     "type": "campaign",
     "country": "JP",
@@ -861,31 +833,6 @@
   },
   {
     "brand": "chiikawa",
-    "title": "吉伊卡哇診所 POP UP STORE キデイランド大阪梅田店 POP UP 1",
-    "type": "popup",
-    "country": "JP",
-    "city": "Osaka",
-    "locationName": "キデイランド大阪梅田店 POP UP 1",
-    "startDate": "2026-11-27",
-    "endDate": "2026-12-09",
-    "summaryZh": "吉伊卡哇診所主題周邊於 KIDDY LAND 大阪梅田店 POP UP 1 期間限定販售。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "吉伊卡哇",
-      "期間限定店"
-    ],
-    "id": "ch-fb7275",
-    "sourceType": "official_site",
-    "createdAt": "2026-11-12",
-    "sourceUrl": "https://chiikawa-info.jp/p26/chiikawaclinic/index.html#umeda",
-    "sourceTitle": "ちいかわクリニック 大阪梅田(2026/11/27(金)～12/9(水))",
-    "titleZh": "吉伊卡哇診所快閃店 KIDDY LAND 大阪梅田店",
-    "locationNameZh": "KIDDY LAND 大阪梅田店 POP UP 1",
-    "displaySourceHash": "8890d7478f73b0a2332e"
-  },
-  {
-    "brand": "chiikawa",
     "title": "吉伊卡哇診所 POP UP STORE キデイランド広島パルコ店 POP UP",
     "type": "popup",
     "country": "JP",
@@ -1464,7 +1411,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Ibaraki",
-    "locationName": "水戸エクセル本館 3階 特設会場",
+    "locationName": "水戸エクセル本館",
     "startDate": "2026-12-04",
     "endDate": "2026-12-20",
     "summaryZh": "吉伊卡哇快閃店於水戶 EXCEL 本館期間限定登場，販售限定周邊商品。",
@@ -1482,8 +1429,8 @@
     "sourceTitle": "ちいかわPOP UP STORE 水戸エクセル本館(2026-12-04～2026-12-20) - ちいかわ公式",
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_mtes/index.html",
     "titleZh": "吉伊卡哇快閃店 水戶 EXCEL 本館",
-    "locationNameZh": "水戶 EXCEL 本館 3 樓特設會場",
-    "displaySourceHash": "1c3eec51ffe04c23edbd"
+    "locationNameZh": "水戶 EXCEL 本館",
+    "displaySourceHash": "fe1d55a0803d74d0f41e"
   },
   {
     "brand": "miffy",
@@ -1573,7 +1520,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Miyagi",
-    "locationName": "イオンモール新利府 2F ライブスクエア",
+    "locationName": "イオンモール新利府",
     "startDate": "2026-12-18",
     "endDate": "2027-01-05",
     "summaryZh": "吉伊卡哇快閃店於新利府 AEON MALL期間限定登場，販售限定周邊。",
@@ -1592,7 +1539,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_amsr/index.html",
     "titleZh": "吉伊卡哇快閃店｜新利府 AEON MALL",
     "locationNameZh": "新利府 AEON MALL 2 樓 Live Square",
-    "displaySourceHash": "6c99379cd6a76ec0ca7c"
+    "displaySourceHash": "5323734ee9c16c3dd80c"
   },
   {
     "brand": "chiikawa",
@@ -1600,7 +1547,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Gunma",
-    "locationName": "高崎髙島屋 6階 催会場",
+    "locationName": "高崎髙島屋",
     "startDate": "2026-12-16",
     "endDate": "2027-01-04",
     "summaryZh": "吉伊卡哇快閃店於高崎高島屋期間限定登場，販售限定周邊。",
@@ -1619,7 +1566,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_tsts/index.html",
     "titleZh": "吉伊卡哇快閃店｜高崎高島屋",
     "locationNameZh": "高崎高島屋 6 樓活動會場",
-    "displaySourceHash": "5fc22c84a1919c880ea7"
+    "displaySourceHash": "fd561d6edd62925b95aa"
   },
   {
     "brand": "chiikawa",
@@ -1627,7 +1574,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Chiba",
-    "locationName": "イオンモール木更津 1F サウスアトリウム",
+    "locationName": "イオンモール木更津",
     "startDate": "2026-12-16",
     "endDate": "2026-12-27",
     "summaryZh": "吉伊卡哇快閃店於木更津 AEON MALL期間限定登場，販售限定周邊。",
@@ -1646,7 +1593,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_aksr/index.html",
     "titleZh": "吉伊卡哇快閃店｜木更津 AEON MALL",
     "locationNameZh": "木更津 AEON MALL 1 樓南側中庭",
-    "displaySourceHash": "f02193b40955f667ef5c"
+    "displaySourceHash": "fa71ea73c0e8e66b0c2b"
   },
   {
     "brand": "chiikawa",
@@ -1654,7 +1601,7 @@
     "type": "popup",
     "country": "TW",
     "city": "Taichung",
-    "locationName": "臺中驛鐵道文化園區 A2 臺中市中區台灣大道一段1號",
+    "locationName": "臺中驛鐵道文化園區 A2",
     "startDate": "2026-12-12",
     "endDate": "2027-02-14",
     "summaryZh": "吉伊卡哇期間限定快閃店在臺中驛鐵道文化園區 A2 販售角色周邊。人潮較多時可能採排隊或分時入場號碼牌，依官方現場公告。",
@@ -1673,7 +1620,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_ticg/index.html",
     "titleZh": "吉伊卡哇快閃店｜臺中驛鐵道文化園區",
     "locationNameZh": "臺中驛鐵道文化園區 A2（臺中市中區臺灣大道一段 1 號）",
-    "displaySourceHash": "0107e44c43f36b047201"
+    "displaySourceHash": "32a8b3e355518b00fa59"
   },
   {
     "brand": "chiikawa",
@@ -1681,7 +1628,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Tochigi",
-    "locationName": "イオンモール佐野新都市 1F グランサックス前",
+    "locationName": "イオンモール佐野新都市",
     "startDate": "2026-12-11",
     "endDate": "2026-12-27",
     "summaryZh": "吉伊卡哇快閃店於佐野新都市 AEON MALL期間限定登場，販售限定周邊。",
@@ -1700,7 +1647,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_asmn/index.html",
     "titleZh": "吉伊卡哇快閃店｜佐野新都市 AEON MALL",
     "locationNameZh": "佐野新都市 AEON MALL 1 樓 GRAN SAC’S 店前",
-    "displaySourceHash": "d79779c0fdd91396ef51"
+    "displaySourceHash": "96546d26bc78a1b06c87"
   },
   {
     "brand": "chiikawa",
@@ -1708,7 +1655,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Aomori",
-    "locationName": "イオンモール下田 1F 中央北口前通路",
+    "locationName": "イオンモール下田",
     "startDate": "2026-12-11",
     "endDate": "2026-12-27",
     "summaryZh": "吉伊卡哇快閃店於下田 AEON MALL期間限定登場，販售限定周邊。",
@@ -1727,7 +1674,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_amsd/index.html",
     "titleZh": "吉伊卡哇快閃店｜下田 AEON MALL",
     "locationNameZh": "下田 AEON MALL 1 樓中央北入口前通道",
-    "displaySourceHash": "5c48c1990a7ff7728581"
+    "displaySourceHash": "4b0a7ad124fe8ab34b23"
   },
   {
     "brand": "chiikawa",
@@ -1735,7 +1682,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Kanagawa",
-    "locationName": "マルイファミリー溝口 4F 溝ノ口テラス",
+    "locationName": "マルイファミリー溝口",
     "startDate": "2026-12-11",
     "endDate": "2027-01-10",
     "summaryZh": "吉伊卡哇快閃店於溝口 Marui Family期間限定登場，販售限定周邊。",
@@ -1754,7 +1701,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_mfmg/index.html",
     "titleZh": "吉伊卡哇快閃店｜溝口 Marui Family",
     "locationNameZh": "溝口 Marui Family 4 樓溝之口露台",
-    "displaySourceHash": "c41cde08cdcba5be57d9"
+    "displaySourceHash": "6709b69a1607969948c9"
   },
   {
     "brand": "miffy",
@@ -2332,7 +2279,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Saitama",
-    "locationName": "そごう大宮店 7階 催事場",
+    "locationName": "そごう大宮店",
     "startDate": "2026-12-18",
     "endDate": "2027-01-12",
     "summaryZh": "吉伊卡哇快閃店於大宮 SOGO期間限定登場，販售限定周邊。",
@@ -2351,7 +2298,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_sgom/index.html",
     "titleZh": "吉伊卡哇快閃店｜大宮 SOGO",
     "locationNameZh": "大宮 SOGO 7 樓活動會場",
-    "displaySourceHash": "d32e0be317a18d49a7b1"
+    "displaySourceHash": "f238f080fedb74ee8d1a"
   },
   {
     "brand": "chiikawa",
@@ -2359,7 +2306,7 @@
     "type": "popup",
     "country": "JP",
     "city": "Nara",
-    "locationName": "近鉄百貨店奈良店 3階 催事場",
+    "locationName": "近鉄百貨店奈良店",
     "startDate": "2026-12-18",
     "endDate": "2027-01-04",
     "summaryZh": "吉伊卡哇快閃店於近鐵百貨奈良店期間限定登場，販售限定周邊。",
@@ -2378,7 +2325,7 @@
     "sourceUrl": "https://chiikawa-info.jp/p26/pus_kthn/index.html",
     "titleZh": "吉伊卡哇快閃店｜近鐵百貨奈良店",
     "locationNameZh": "近鐵百貨奈良店 3 樓活動會場",
-    "displaySourceHash": "e89fd464315a9e75c150"
+    "displaySourceHash": "771e01c4df91e568a52e"
   },
   {
     "brand": "pokemon",
