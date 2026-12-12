@@ -1,12 +1,12 @@
 {
   "name": "Kawaii Radar｜角色活動情報",
   "short_name": "Kawaii Radar",
-  "description": "幫你蒐集日本與台灣的最新活動、快閃、新品、咖啡廳情報",
+  "description": "寶可夢與米飛兔在日本和台灣的快閃、門市新品、限定餐飲及常設店情報",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f8",
-  "theme_color": "#ffffff",
+  "background_color": "#fbf9f2",
+  "theme_color": "#fffdf5",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }

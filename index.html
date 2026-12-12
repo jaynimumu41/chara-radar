@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <title>Kawaii Radar｜角色活動情報</title>
 
@@ -10,12 +10,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#fffdf5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Kawaii Radar" />
 
-  <link rel="stylesheet" href="css/app.css?v=20261212-brands" />
+  <link rel="stylesheet" href="css/app.css?v=20261212-studio" />
 </head>
 <body>
   <!-- Lucide-derived icon sprite, kept local so the dashboard works offline. -->
@@ -57,18 +57,33 @@
       <path d="M21.7 18 13.7 4a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"></path>
       <path d="M12 9v4M12 17h.01"></path>
     </symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24">
+      <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"></path>
+    </symbol>
   </svg>
 
+  <a class="skip-link" href="#workspace">跳到情報清單</a>
   <header class="app-header">
     <div class="header-inner">
       <a class="app-brand" href="#" aria-label="Kawaii Radar 首頁">
-        <img class="app-mark" src="icon-192.png" alt="" width="40" height="40" />
-        <span class="brand-copy">
-          <strong>Kawaii Radar</strong>
-          <span>角色活動情報</span>
-        </span>
+        <img class="app-mark" src="icon-192.png" alt="" width="36" height="36" />
+        <span class="brand-copy"><strong>Kawaii Radar</strong></span>
       </a>
-      <div class="sync-status" aria-live="polite">
+      <nav class="view-tabs" aria-label="主要導覽">
+        <button class="view-tab active" type="button" aria-pressed="true" data-view="events">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+          <span>活動情報</span>
+        </button>
+        <button class="view-tab" type="button" aria-pressed="false" data-view="stores">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-building"></use></svg>
+          <span>常設店</span>
+        </button>
+        <button class="view-tab" type="button" aria-pressed="false" data-view="saved">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+          <span>收藏</span><span class="nav-count" id="saved-count" hidden></span>
+        </button>
+      </nav>
+      <div class="sync-status">
         <span class="sync-dot" aria-hidden="true"></span>
         <span id="last-updated">資料同步中</span>
       </div>
@@ -83,100 +98,86 @@
   </div>
 
   <main class="app-shell">
-    <section class="page-intro" aria-labelledby="page-title">
-      <div class="page-intro-copy">
-        <img class="intro-mark" src="icon-192.png" alt="" width="64" height="64" />
-        <div class="intro-copy-inner">
-          <span class="scope-label">JAPAN / TAIWAN</span>
-          <div class="page-title-line">
-            <h1 id="page-title">活動情報</h1>
-            <span class="title-sparkle" aria-hidden="true">
-              <svg class="ui-icon"><use href="#icon-sparkles"></use></svg>
-            </span>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <span class="hero-kicker"><svg class="ui-icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>日本・台灣</span>
+        <h1 id="page-title">角色活動情報</h1>
+        <p id="page-description">寶可夢與米飛兔的快閃、門市新品和限定餐飲</p>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/radar-hero.webp" alt="" width="1200" height="800" fetchpriority="high" />
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" tabindex="-1" aria-label="情報清單">
+      <div class="filter-panel" id="workspace-toolbar">
+        <div class="filter-row primary-filters">
+          <div class="filter-set brand-filters" role="group" aria-label="品牌">
+            <button class="brand-pill active" type="button" data-brand="all" aria-pressed="true">
+              <span>全部品牌</span><span class="brand-filter-count" id="brand-count-all" aria-hidden="true"></span>
+            </button>
+            <button class="brand-pill" type="button" data-brand="pokemon" aria-pressed="false">
+              <span class="brand-dot brand-dot-pokemon" aria-hidden="true"></span><span>Pokémon</span>
+              <span class="brand-filter-count" id="brand-count-pokemon" aria-hidden="true"></span>
+            </button>
+            <button class="brand-pill" type="button" data-brand="miffy" aria-pressed="false">
+              <span class="brand-dot brand-dot-miffy" aria-hidden="true"></span><span>Miffy</span>
+              <span class="brand-filter-count" id="brand-count-miffy" aria-hidden="true"></span>
+            </button>
           </div>
-          <p id="page-description">Pokémon 與 Miffy 的期間限定活動與實體情報</p>
+          <div class="filter-set country-filters" role="group" aria-label="國家或地區">
+            <button class="country-pill active" type="button" data-country="all" aria-pressed="true">所有地區</button>
+            <button class="country-pill" type="button" data-country="JP" aria-pressed="false">日本</button>
+            <button class="country-pill" type="button" data-country="TW" aria-pressed="false">台灣</button>
+          </div>
         </div>
-      </div>
-      <div class="view-tabs" role="group" aria-label="情報檢視">
-        <button class="view-tab active" type="button" aria-pressed="true" data-view="events">
-          <svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
-          <span>活動情報</span>
-        </button>
-        <button class="view-tab" type="button" aria-pressed="false" data-view="stores">
-          <svg class="ui-icon" aria-hidden="true"><use href="#icon-building"></use></svg>
-          <span>常設店</span>
-        </button>
-      </div>
-    </section>
 
-    <section class="metrics-panel" aria-label="情報概況">
-      <div class="metrics-heading">
-        <strong>情報概況</strong>
-        <span id="metrics-context">依目前篩選條件</span>
-      </div>
-      <div class="metrics-grid">
-        <button class="metric metric-primary" type="button" data-metric-index="0" aria-pressed="true" title="顯示全部情報">
-          <span class="metric-value" id="stat-total">—</span>
-          <span class="metric-label" id="stat-total-label">有效情報</span>
-          <svg class="metric-filter-icon ui-icon" aria-hidden="true"><use href="#icon-filter"></use></svg>
-        </button>
-        <button class="metric metric-urgent" type="button" data-metric-index="1" aria-pressed="false" title="顯示 7 天內結束的情報">
-          <span class="metric-value" id="stat-urgent">—</span>
-          <span class="metric-label" id="stat-urgent-label">7 天內結束</span>
-          <svg class="metric-filter-icon ui-icon" aria-hidden="true"><use href="#icon-filter"></use></svg>
-        </button>
-        <button class="metric metric-reservation" type="button" data-metric-index="2" aria-pressed="false" title="顯示需要預約的情報">
-          <span class="metric-value" id="stat-reservation">—</span>
-          <span class="metric-label" id="stat-reservation-label">需要預約</span>
-          <svg class="metric-filter-icon ui-icon" aria-hidden="true"><use href="#icon-filter"></use></svg>
-        </button>
-        <button class="metric metric-limited" type="button" data-metric-index="3" aria-pressed="false" title="顯示有限定商品的情報">
-          <span class="metric-value" id="stat-limited">—</span>
-          <span class="metric-label" id="stat-limited-label">有限定商品</span>
-          <svg class="metric-filter-icon ui-icon" aria-hidden="true"><use href="#icon-filter"></use></svg>
-        </button>
-      </div>
-    </section>
-
-    <section class="workspace" aria-label="情報清單">
-      <div class="workspace-toolbar" id="workspace-toolbar">
-        <div class="brand-filters" role="group" aria-label="品牌篩選">
-          <button class="brand-pill active" type="button" data-brand="all" aria-pressed="true">
-            <span class="brand-dot brand-dot-all" aria-hidden="true"></span>
-            <span>全部</span>
-            <span class="brand-filter-count" id="brand-count-all">—</span>
-          </button>
-          <button class="brand-pill" type="button" data-brand="pokemon" aria-pressed="false">
-            <span class="brand-dot brand-dot-pokemon" aria-hidden="true"></span>
-            <span>Pokémon</span>
-            <span class="brand-filter-count" id="brand-count-pokemon">—</span>
-          </button>
-          <button class="brand-pill" type="button" data-brand="miffy" aria-pressed="false">
-            <span class="brand-dot brand-dot-miffy" aria-hidden="true"></span>
-            <span>Miffy</span>
-            <span class="brand-filter-count" id="brand-count-miffy">—</span>
-          </button>
+        <div class="filter-row secondary-filters">
+          <div class="quick-filters" id="event-quick-filters" role="group" aria-label="依日期查看">
+            <button class="action-chip" id="filter-today" type="button" aria-pressed="false" disabled>
+              <svg class="ui-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+              <span>今日新增</span><span class="today-count" id="today-filter-count" aria-hidden="true" hidden></span>
+            </button>
+            <button class="action-chip" type="button" data-window="ongoing" aria-pressed="false">進行中</button>
+            <button class="action-chip" type="button" data-window="upcoming" aria-pressed="false">即將開始</button>
+            <button class="action-chip" type="button" data-window="ending" aria-pressed="false">即將結束</button>
+          </div>
+          <div class="select-filters" id="event-selects">
+            <label class="select-filter"><span>類型</span>
+              <select id="event-type">
+                <option value="all">全部類型</option>
+                <option value="popup">快閃店</option>
+                <option value="new_product">商品資訊</option>
+                <option value="cafe">主題餐飲</option>
+                <option value="campaign">活動</option>
+                <option value="limited">限定商品／贈品</option>
+              </select>
+            </label>
+            <label class="select-filter"><span>排序</span>
+              <select id="event-sort">
+                <option value="recommended">時間優先</option>
+                <option value="recent">最近開始</option>
+                <option value="ending">最早結束</option>
+              </select>
+            </label>
+          </div>
+          <label class="select-filter" id="store-area-filter" hidden><span>所在地</span>
+            <select id="store-area"><option value="all">全部所在地</option></select>
+          </label>
         </div>
       </div>
 
       <div class="results-head">
-        <div class="results-copy">
-          <strong id="events-count">載入中</strong>
-          <button class="filter-toggle" id="filter-today" type="button" aria-pressed="false">
-            <svg class="ui-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
-            <span>今日新增</span>
-            <span class="today-count" id="today-filter-count">0</span>
-          </button>
-          <span id="active-filter-summary"></span>
-        </div>
+        <h2 id="events-count" aria-live="polite" aria-atomic="true">載入中</h2>
+        <button class="reset-button" id="reset-filters" type="button" hidden>清除篩選</button>
       </div>
 
-      <div class="today-summary" id="today-summary" hidden></div>
-      <div class="events-grid" id="events-grid" aria-live="polite"></div>
+      <div class="events-grid" id="events-grid"></div>
       <div class="stores-wrap" id="stores-wrap" hidden></div>
     </section>
   </main>
+  <div class="feedback sr-only" id="feedback" role="status"></div>
 
-  <script src="js/app.js?v=20261212-brands"></script>
+  <script src="js/app.js?v=20261212-studio"></script>
 </body>
 </html>
