@@ -457,6 +457,24 @@ check("agent preflight可解析last_updated時區",
 check("agent preflight可解析today_updates日期",
       str(agent_preflight.parse_date("2026-10-24")),
       "2026-10-24")
+previous_scrape_log = (
+    "========== START 2026-12-11 16:00:00 ==========\n"
+    "SCRAPE EXIT CODE: 0\nDAILY EXIT CODE: 0\n========== END 2026-12-11 16:22:00 ==========\n"
+)
+rerun_log = previous_scrape_log + "\ufeff========== START 2026-12-11 17:00:00 ==========\nSCRAPE EXIT CODE: 0\n"
+check("預檢第二次抓取進行中不沿用前一次的成功退出碼",
+      agent_preflight.latest_run_exit_codes(rerun_log), ("0", None))
+check("預檢讀取當日最後一次抓取及發布失敗退出碼",
+      agent_preflight.latest_run_exit_codes(rerun_log + "DAILY EXIT CODE: 5\n"), ("0", "5"))
+escaped_google_result = r'["garturlres","https://www.toy-people.com/?p\u003d117443\u0026ref\u003dnews",1]'
+google_response = ")]}'\n\n123\n" + json.dumps([["wrb.fr", "Fbv4je", escaped_google_result, None]])
+check("Google News 保留原始新聞網址查詢參數",
+      scrape.google_news_result_url(google_response), "https://www.toy-people.com/?p=117443&ref=news")
+scrape_log = mock.Mock()
+scrape_log.read_text.side_effect = [FileNotFoundError, rerun_log, rerun_log + "DAILY EXIT CODE: 0\n"]
+with mock.patch.object(agent_preflight.time, "sleep") as wait_sleep:
+    check("預檢可等待遲啟動的抓取成功發布",
+          (agent_preflight.wait_for_daily_log(scrape_log, 45), wait_sleep.call_count), (("0", "0"), 2))
 rotator = scrape.KeyRotator("gemini", ["first", "second"])
 rotator._once = mock.Mock(side_effect=[scrape.RateLimitError("quota"), "{}"])
 check("API key配額用盡後輪替並留下健康計數",
@@ -2468,6 +2486,45 @@ check("日本Pokémon官方feed採實體店發售日",
       [(e["startDate"], e["locationName"], e["sourceType"]) for e in pokemon_rows],
       [("2026-09-12", "日本全國 Pokémon Center", "official_site")])
 
+with (mock.patch.object(official_sources.requests, "get") as pokemon_goods_request,
+      mock.patch.object(official_sources, "_page_text",
+                        return_value="発売日 | 9月12日（土） 販売店舗 | ポケモンセンター"),
+      mock.patch.object(official_sources, "_today_iso", return_value="2026-09-13")):
+    pokemon_goods_request.return_value.json.return_value = pokemon_payload
+    fetched_pokemon_goods = official_sources.fetch_pokemon_jp_goods()
+check("日本Pokémon官方feed只查門市新品，避免泛通路新聞占滿一頁",
+      pokemon_goods_request.call_args.kwargs.get("params"), {"pokecen": 1})
+check("門市新品篩選後仍讀商品頁的實體販售日",
+      [e["startDate"] for e in fetched_pokemon_goods], ["2026-09-12"])
+
+pokemon_online_only_url = "https://www.pokemon.co.jp/goods/2026/11/261106_to01.html"
+pokemon_farm_url = "https://www.pokemon.co.jp/goods/2026/11/261120_to02.html"
+pokemon_goods_pages = {
+    pokemon_online_only_url: (
+        "発売日 11月12日（木） 販売店舗 ポケモンセンターオンライン "
+        "※ポケモンセンター、ポケモンストア店頭では、発売日時点での取り扱い予定はございません。"
+    ),
+    pokemon_farm_url: (
+        "発売日 11月28日（土） 販売店舗 ポケモンセンター "
+        "※ポケモンセンターヨコハマサテライトでの取り扱いは未定です。 "
+        "ポケモンセンターオンラインでは、11月26日（木）より取り扱い。"
+    ),
+}
+pokemon_shop_rows = official_sources._pokemon_jp_goods_events_from_payload(
+    {"results": [
+        {"model": "goods", "type": "body", "pokecen": 1,
+         "title": "ゲームの名所を再現したグッズが、ポケモンセンターオンラインに登場！",
+         "start_date": "2026.11.06", "full_uniq": pokemon_online_only_url},
+        {"model": "goods", "type": "body", "pokecen": 1,
+         "title": "農場をテーマにしたグッズがポケモンセンターに登場！",
+         "start_date": "2026.11.20", "full_uniq": pokemon_farm_url},
+    ]},
+    fetch_page=pokemon_goods_pages.get, today="2026-12-12",
+)
+check("日本Pokémon官方feed排除明示店頭不販售，保留同時線上販售的門市商品",
+      [(e["sourceUrl"], e["startDate"]) for e in pokemon_shop_rows],
+      [(pokemon_farm_url, "2026-11-28")])
+
 pokemon_scope_payload = {"results": [
     {
         "model": "goods", "type": "body", "pokecen": 1,
@@ -2751,6 +2808,48 @@ for rule in scrape.STRONG_EVENT_IDENTITY_RULES[:7]:
     b=dict(a, id="other",type=next(iter(rule["types"])))
     check("明確主題穩定識別"+rule["concept"],scrape.is_same_event_for_update_diff(a,b),True)
     check("主題識別不同國家不合併"+rule["concept"],scrape.strong_event_identity_key(a)==scrape.strong_event_identity_key(dict(b,country="TW")),False)
+for official, media in (
+    (ev(brand="chiikawa", country="TW", startDate="2026-12-12", type="popup",
+        locationName="臺中驛鐵道文化園區 A2"),
+     {"sourceUrl": "https://sounova.com/anime/chiikawa-pop-up-store-taichung-2026",
+      "locationName": "SouNova 少女星", "type": "campaign"}),
+    (ev(brand="pokemon", type="new_product", startDate="2026-11-28", title="ゆきだるまぬいぐるみ"),
+     {"title": "阿羅拉六尾、可達鴨、百變怪雪人玩偶", "city": "Tokyo"}),
+    (ev(brand="pokemon", type="new_product", startDate="2026-12-05",
+        title="ウインド・ウェーブ 最初のパートナー ぬいぐるみ"),
+     {"title": "《寶可夢 風與波》御三家玩偶"}),
+    (ev(brand="pokemon", type="new_product", startDate="2026-11-28", title="PIKA PIKA Fresh Farm"),
+     {"title": "農場寶可夢周邊", "sourceUrl": "https://www.ndw.jp/pokemon-goods-261123-02/"}),
+):
+    official_key = scrape.strong_event_identity_key(official)
+    check(f"官方與媒體只收一筆 {official['title'] or official['locationName']}",
+          (bool(official_key), scrape.strong_event_identity_key(dict(official, **media))), (True, official_key))
+    check(f"不同場期不共用主題識別 {official['title'] or official['locationName']}",
+          scrape.strong_event_identity_key(dict(official, startDate="2027-08-20")) == official_key, False)
+check("9090聯名活動頁是主辦公告", scrape.source_type_for_url("https://yz-store.com/en-tw/pages/9090-chiikawa"), "official_site")
+check("9090普通網路商店商品頁不視為活動公告",
+      scrape.source_type_for_url("https://yz-store.com/products/9090-shirt"), "media")
+ceramic_url = "https://www.pokemon.co.jp/goods/2026/11/261120_go01.html"
+ceramic_center = ev(brand="pokemon", type="new_product", startDate="2026-11-28",
+                    sourceUrl=ceramic_url, locationName="ポケモンセンター")
+check("同一官方新品的日文與全國門市寫法只算既有商品",
+      scrape.is_same_event_for_update_diff(ceramic_center, dict(ceramic_center, locationName="日本全國 Pokémon Center")),
+      True)
+with mock.patch.object(scrape, "_REJECTED", scrape.load_rejected()):
+    check("已核對的 9090 新聞總覽不再排入抓取，保留主辦完整巡迴表",
+          (scrape.is_rejected_url("https://prtimes.jp/main/html/rd/p/000000211.000034263.html"),
+           scrape.is_rejected_url("https://yz-store.com/en-tw/pages/9090-chiikawa")), (True, False))
+    check("NOWnews 排除範圍僅及重複報導",
+          (scrape.is_rejected_url("https://www.nownews.com/news/6899174"),
+           scrape.is_rejected_url("https://www.nownews.com/news/6899708")), (True, False))
+shizuoka_cafe = ev(brand="chiikawa", type="cafe", city="Shizuoka", startDate="2026-11-06",
+                   endDate="2026-12-13",
+                   sourceUrl="https://cafe.parco.jp/event/chiikawarestaurant_drinkT_shizuoka?area=031750")
+shizuoka_release = scrape.normalize_source_event(shizuoka_cafe)
+check("靜岡飲品攤改用 PARCO 新聞稿且不算今日新增",
+      (shizuoka_release["sourceUrl"], shizuoka_release["sourceType"], scrape.is_same_event_for_update_diff(
+          dict(shizuoka_cafe, id="ch-1f47f1"), dict(shizuoka_release, id="ch-1f47f1"))),
+      ("https://prtimes.jp/main/html/rd/p/000004138.000003639.html", "official_social", True))
 dining=ev(id="dining-tokyo",brand="miffy",type="cafe",city="Tokyo",
     sourceUrl="https://prtimes.jp/main/html/rd/p/000000334.000086964.html")
 dining_rows,_,_,_=scrape.clean_events([dining])
@@ -2991,9 +3090,12 @@ with (
     mock.patch.object(scrape, "ai_dedup", side_effect=lambda rows, _rotator: (rows, 0)),
     mock.patch.object(scrape, "save_update_diff", return_value={"newEventCount": 0}),
     mock.patch.object(scrape, "save_run_metrics", side_effect=captured_metrics.append),
+    mock.patch.object(scrape, "write_pending") as staged_media,
     mock.patch.object(scrape.time, "sleep"),
 ):
     scrape.run(["miffy"])
+check("模擬執行不觸碰正式翻譯待辦且空執行生成空清單",
+      staged_media.call_args_list, [mock.call(scrape.TODAY, [])])
 metric_brand = captured_metrics[0]["brands"]["miffy"]
 check("單品牌處理上限留下可見積壓而不標記processed",
       (
@@ -3855,6 +3957,45 @@ check("彰化與新北場館保留正確城市名稱", (
     scrape.correct_city("板橋大遠百 9 樓威尼斯廣場"),
     scrape.correct_city("林口三井 OUTLET 1 樓"),
 ), ("Changhua", "NewTaipei", "NewTaipei"))
+
+kyoto_sushi = ev(
+    id="ch-8b886b", brand="chiikawa", type="popup",
+    sourceUrl=official_sources.CHIIKAWA_KYOTO_SUSHI_URL,
+    startDate="2026-12-23", endDate="2027-01-06",
+)
+kyoto_general = dict(kyoto_sushi, id="ch-c1a41f", sourceUrl=official_sources.CHIIKAWA_KYOTO_POPUP_URL)
+kyoto_rescheduled = dict(kyoto_general, endDate="2027-01-07")
+check("京都高島屋同場同期的普通與壽司快閃只發布一筆", (
+    official_sources.coalesce_chiikawa_official_popups([kyoto_general, kyoto_sushi]),
+    official_sources.coalesce_chiikawa_official_popups([kyoto_general]),
+    official_sources.coalesce_chiikawa_official_popups([kyoto_rescheduled, kyoto_sushi]),
+), ([kyoto_sushi], [kyoto_general], [kyoto_rescheduled, kyoto_sushi]))
+with tempfile.TemporaryDirectory() as kyoto_audit_dir:
+    kyoto_audit_path = Path(kyoto_audit_dir) / "events.json"
+    kyoto_audit_path.write_text(json.dumps([kyoto_sushi]), encoding="utf-8")
+    check("京都高島屋兩官方頁由同一筆事件覆蓋",
+          audit_chiikawa_subpages.load_parsed_event_pages(kyoto_audit_path),
+          {official_sources.CHIIKAWA_KYOTO_POPUP_URL: ["ch-8b886b"]})
+    kyoto_audit_path.write_text("[]", encoding="utf-8")
+    check("京都高島屋壽司條目缺席時稽核仍可發現一般快閃缺漏",
+          audit_chiikawa_subpages.load_parsed_event_pages(kyoto_audit_path), {})
+check("Kiddy Land Black Bear 單獨商品排除，保留米飛兔聯名及其他原創新品", tuple(
+    official_sources._kiddy_is_out_of_scope_product(title) for title in (
+        "2026年11月7日(土)発売予定!miffy style 限定 ブラック・ベア アイテム",
+        "miffy style 限定 ミッフィーとブラック・ベア ぬいぐるみ",
+        "miffy style 限定 DREAM TOMICA ミッフィー(レッド)",
+    )
+), (True, False, False))
+
+megatokyo_holiday = audit_official_coverage.OfficialCandidate(
+    "pokemon", "pokemon-shop-event",
+    "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo/events/202612/000744.html",
+    "ポケモンセンターメガトウキョーではサンシャインシティ噴水広場にてイベントを開催するよ",
+)
+check("池袋陽光城聖誕見面會及工作坊不計入限定商品情報",
+      audit_official_coverage.audit_candidates(
+          [megatokyo_holiday], ignored_pages=audit_official_coverage.IGNORED_OFFICIAL_PAGES,
+      )[0].status, "ignored")
 
 print(f"\n{'=' * 40}\n結果：{_passed} 通過、{_failed} 失敗")
 sys.exit(1 if _failed else 0)

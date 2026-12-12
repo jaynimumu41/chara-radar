@@ -36,6 +36,57 @@ SIMPLIFIED_DISPLAY_RE = re.compile(
 # Future structured-source translations may be added here only under the exact
 # source fingerprint printed by the scraper. Never key an override by ID alone.
 STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
+    "600eec0fbd3e5c89296f": {
+        "titleZh": "寶可夢樹果農場系列｜皮卡丘玩偶與周邊",
+        "locationNameZh": "日本寶可夢中心門市",
+        "summaryZh": (
+            "推出農場裝皮卡丘絨毛玩偶、可翻面變成樹果的貪心栗鼠和電飛鼠玩偶，"
+            "以及可拆換外衣的結草兒吊飾。橫濱衛星店是否販售未定。"
+        ),
+        "tags": ["寶可夢", "樹果農場", "絨毛玩偶", "門市新品"],
+    },
+    "9d47d9cc7ba8c8b95653": {
+        "titleZh": "寶可夢藥師窯陶瓷擺飾｜皮卡丘與毛辮羊、火紅不倒翁",
+        "locationNameZh": "日本寶可夢中心門市",
+        "summaryZh": (
+            "藥師窯陶瓷擺飾有皮卡丘與毛辮羊、火紅不倒翁與伽勒爾火紅不倒翁兩款，"
+            "均附金屏風，每款 3,080 日圓。橫濱衛星店是否販售未定。"
+        ),
+        "tags": ["寶可夢", "門市新品", "陶瓷擺飾", "新年"],
+    },
+    "9e1b15d286c061d07af1": {
+        "titleZh": "吉伊卡哇壽司主題快閃店｜丸廣百貨川越店",
+        "locationNameZh": "丸廣百貨川越店 5 樓活動會場",
+        "summaryZh": "吉伊卡哇、小八和兔兔化身壽司造型。快閃店販售壽司主題布偶、吊飾等活動周邊。",
+        "tags": ["吉伊卡哇", "壽司", "快閃店", "限定商品"],
+    },
+    "3eeb5d3d13f8e1063741": {
+        "titleZh": "吉伊卡哇快閃店與壽司主題周邊｜京都高島屋",
+        "locationNameZh": "京都高島屋 S.C. 百貨店 7 樓活動會場",
+        "summaryZh": (
+            "吉伊卡哇快閃店與壽司主題快閃店在同一會場舉辦，販售角色周邊及壽司造型布偶、吊飾。"
+            "2027 年 1 月 1 日及 2 日休館。"
+        ),
+        "tags": ["吉伊卡哇", "壽司", "快閃店", "限定商品"],
+    },
+    "463c061eeeb4e5621d0a": {
+        "titleZh": "miffy style 原創 DREAM TOMICA 米飛兔紅色模型車",
+        "locationNameZh": "miffy style 日本各門市",
+        "summaryZh": (
+            "miffy style 自 2026 年 11 月 7 日推出原創 DREAM TOMICA 米飛兔紅色模型車。"
+            "每筆交易限購 1 輛，現貨依各門市為準。"
+        ),
+        "tags": ["米飛兔", "miffy style", "模型車", "日本門市新品"],
+    },
+    "acc139a4d88c73bdf737": {
+        "titleZh": "miffy style 米飛兔聖誕限定周邊",
+        "locationNameZh": "miffy style 日本各門市",
+        "summaryZh": (
+            "miffy style 自 2026 年 11 月 7 日推出聖誕米飛兔布偶、臉型吊飾等周邊，"
+            "其中不鏽鋼隨行杯只在實體門市販售。現貨依各門市為準。"
+        ),
+        "tags": ["米飛兔", "miffy style", "聖誕節", "日本門市新品"],
+    },
     # 2026-11-22 official Chiikawa p26 page. Fingerprint binds the translation
     # to the exact venue, schedule, type, country/city, source title, and flags.
     "fe1d55a0803d74d0f41e": {

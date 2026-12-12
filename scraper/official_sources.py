@@ -229,6 +229,9 @@ _CHIIKAWA_PUS = "https://chiikawa-info.jp/pus.html"
 _CHIIKAWA_BABY = "https://chiikawa-info.jp/ckbaby.html"
 _CHIIKAWA_POCKET = "https://chiikawa-info.jp/ck_pocket.html"
 _CHIIKAWA_SUSHI = "https://chiikawa-info.jp/ck_sushi.html"
+CHIIKAWA_KYOTO_POPUP_URL = "https://chiikawa-info.jp/p26/pus_ktsc/index.html"
+CHIIKAWA_KYOTO_SUSHI_URL = f"{_CHIIKAWA_SUSHI}#kyoto_tk-2026-12-23"
+_CHIIKAWA_KYOTO_POPUP_DATES = ("2026-12-23", "2027-01-06")
 _CHIIKAWA_PARK_HALLOWEEN = "https://chiikawapark-tokyo.jp/news/9lofnm5f5wy/"
 _CHIIKAWA_INFO_TOP = "https://chiikawa-info.jp/"
 _CHIIKAWA_MOGUMOGU_CASTELLA = "https://www.chiikawamogumogu.jp/stores/castella/"
@@ -652,6 +655,26 @@ def fetch_chiikawa_sushi_popups(correct_city=None) -> list[dict]:
             f"吉伊卡哇壽司排程未解析到任何場次列：{_CHIIKAWA_SUSHI}"
         )
     return _chiikawa_sushi_events_from_text(md, correct_city=correct_city)
+
+
+def is_chiikawa_kyoto_combined_popup(event: dict) -> bool:
+    return (
+        event.get("sourceUrl") == CHIIKAWA_KYOTO_SUSHI_URL
+        and (event.get("startDate"), event.get("endDate")) == _CHIIKAWA_KYOTO_POPUP_DATES
+    )
+
+
+def coalesce_chiikawa_official_popups(events: list[dict]) -> list[dict]:
+    """Use the sushi listing for the two official pages that share one Kyoto hall."""
+    if not any(is_chiikawa_kyoto_combined_popup(event) for event in events):
+        return events
+    return [
+        event for event in events
+        if not (
+            event.get("sourceUrl") == CHIIKAWA_KYOTO_POPUP_URL
+            and (event.get("startDate"), event.get("endDate")) == _CHIIKAWA_KYOTO_POPUP_DATES
+        )
+    ]
 
 
 def _chiikawa_park_halloween_event_from_text(
@@ -1234,6 +1257,8 @@ def _pokemon_jp_goods_events_from_payload(payload: dict, fetch_page=None,
             cue in text for cue in ("販売店舗", "発売日", "ポケモンセンターに登場")
         ):
             continue
+        if "ポケモンセンター、ポケモンストア店頭では、発売日時点での取り扱い予定はございません" in text:
+            continue
         start = str(entry.get("event_date_start") or "")
         if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", start):
             start = _pokemon_jp_goods_sale_date(text, published)
@@ -1269,7 +1294,8 @@ def _pokemon_jp_goods_events_from_payload(payload: dict, fetch_page=None,
 def fetch_pokemon_jp_goods(fresh_days: int = 75) -> list[dict]:
     """Fetch Pokémon Center original goods directly from the official JSON feed."""
     try:
-        response = requests.get(_POKE_JP_GOODS_API, headers={"User-Agent": HEADERS_UA}, timeout=30)
+        response = requests.get(_POKE_JP_GOODS_API, params={"pokecen": 1},
+                                headers={"User-Agent": HEADERS_UA}, timeout=30)
         response.raise_for_status()
         payload = response.json()
     except Exception as exc:
@@ -1745,9 +1771,17 @@ def _kiddy_type(title: str) -> str:
 
 
 def _kiddy_is_out_of_scope_product(title: str) -> bool:
-    return _kiddy_type(title) == "new_product" and any(
-        keyword.lower() in (title or "").lower()
-        for keyword in _KIDDY_OUT_OF_SCOPE_PRODUCT
+    if _kiddy_type(title) != "new_product":
+        return False
+    product = re.sub(r"miffy\s*style", "", title, flags=re.I)
+    # Black Bear is Dick Bruna's separate book-cover character. A shop-branded
+    # heading alone does not make its standalone goods a Miffy release.
+    black_bear_only = bool(
+        re.search(r"ブラック\s*・?\s*ベア|\bBlack\s*Bear\b", product, re.I)
+        and not re.search(r"ミッフィー|\bmiffy\b", product, re.I)
+    )
+    return black_bear_only or any(
+        keyword.lower() in title.lower() for keyword in _KIDDY_OUT_OF_SCOPE_PRODUCT
     )
 
 

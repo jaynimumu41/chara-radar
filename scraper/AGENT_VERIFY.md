@@ -13,8 +13,9 @@ automation unless a human explicitly re-enables the brand.
 
 ## Schedule
 
-- Run daily at 16:45 Asia/Taipei, after `scraper/run_daily.ps1` finishes its
-  16:00 scrape and push.
+- Start daily verification at 16:45 Asia/Taipei. Allow up to 45 minutes for
+  `scraper/run_daily.ps1` to finish its 16:00 scrape and push if Windows woke late
+  or the scraper is still running.
 - Work in `C:\Users\USER\Documents\claude\chara-radar`.
 - Do not use Gemini or `scraper/.env`; use Codex web search/fetch capability.
 
@@ -28,12 +29,12 @@ Read these before editing:
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
-& 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\agent_preflight.py
+& 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\agent_preflight.py --wait-seconds 2700
 & 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\data_lint.py
 ```
 
-Stop if preflight or lint fails; report the reason instead of editing old or
-dirty data.
+Wait for the preflight process to exit before running lint or editing data. Stop
+and report the reason if preflight or lint fails.
 
 Read `data/health.json` after preflight. Report `pendingArticleCount`,
 `extractionFailureCount`, `structuredSourceFailureCount`, key count/rotations,
@@ -52,7 +53,14 @@ from that prior-date Git snapshot before reporting the new-event count as clean.
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 & 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\agent_verify_candidates.py --format markdown
+& 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\agent_verify_candidates.py --media-translations --format markdown --limit 40
 ```
+
+The second list contains media extractions withheld for incomplete Traditional
+Chinese copy. Check dates, venues, products and scope against each source.
+Approve the display only after verification, and publish only rows that pass
+the usual duplicate and display checks. Leave unresolved articles eligible for
+retry. The local list is a review input and must stay out of Git and GitHub Pages.
 
 The candidate script is only a triage tool. It does not prove correctness and it
 does not replace web verification.

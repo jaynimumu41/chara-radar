@@ -33,8 +33,10 @@ from urllib.parse import urlparse
 import requests
 
 from display_zh import apply_event_display, carry_event_display, event_display_errors
+from translation_pending import write_pending
 from verify_links import check_url, page_mentions  # 存檔前驗證來源連結：連得過去 + 內容與品牌相關
 from official_sources import (fetch_official, fetch_chiikawa_popups,
+                              coalesce_chiikawa_official_popups,
                               fetch_chiikawa_campaign_popups, fetch_chiikawa_clinic,
                               fetch_chiikawa_sushi_popups,
                               fetch_chiikawa_park_events,
@@ -586,9 +588,10 @@ PRESS_RELEASE_DOMAINS = ("prtimes.jp", "atpress.ne.jp", "dreamnews.jp")
 
 
 def source_type_for_url(url: str) -> str:
-    """Classify evidence by its actual host, never by words in the headline."""
+    """Classify evidence by the source URL rather than the headline."""
     try:
-        host = (urlparse(url).hostname or "").lower()
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
     except Exception:
         return "media"
     if host.startswith("www."):
@@ -596,6 +599,10 @@ def source_type_for_url(url: str) -> str:
     if any(host == domain or host.endswith("." + domain)
            for domain in PRESS_RELEASE_DOMAINS):
         return "official_social"
+    if host == "yz-store.com" and parsed.path.rstrip("/") in {
+        "/pages/9090-chiikawa", "/en-tw/pages/9090-chiikawa",
+    }:
+        return "official_site"
     if is_first_party_product_source(url) or is_trusted_date_source(url):
         return "official_site"
     return "media"
@@ -1049,6 +1056,30 @@ def theme_tokens(*texts) -> list[str]:
                 toks.add(m)
     return list(toks)
 
+def google_news_result_url(response: str) -> str | None:
+    """Read the nested garturlres JSON without truncating escaped URL queries."""
+    for line in response.splitlines():
+        if not line.startswith("["):
+            continue
+        try:
+            entries = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        for entry in entries:
+            if not isinstance(entry, list) or len(entry) < 3 or entry[:2] != ["wrb.fr", "Fbv4je"]:
+                continue
+            if not isinstance(entry[2], str):
+                continue
+            try:
+                result = json.loads(entry[2])
+            except json.JSONDecodeError:
+                continue
+            if (isinstance(result, list) and len(result) >= 2 and result[0] == "garturlres"
+                    and isinstance(result[1], str) and result[1].startswith(("https://", "http://"))):
+                return result[1]
+    return None
+
+
 def decode_google_news_url(gurl: str) -> str | None:
     """把 Google News 加密網址解回真實文章 URL；失敗回 None。"""
     try:
@@ -1072,6 +1103,9 @@ def decode_google_news_url(gurl: str) -> str | None:
             "https://news.google.com/_/DotsSplashUi/data/batchexecute",
             headers={**HEADERS, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
             data=body, timeout=15)
+        decoded = google_news_result_url(br.text)
+        if decoded:
+            return decoded
         urls = [u for u in re.findall(r'https?://[^\\"]+', br.text)
                 if "google.com" not in u and "gstatic" not in u]
         return urls[0] if urls else None
@@ -1205,7 +1239,7 @@ def translated_events_only(
     pending_urls: set[str] = set()
     pending_count = 0
     for event in events:
-        if _is_past(event):
+        if _is_past(event) or structured_scope_rejected(event):
             continue
         normalize_display_terms(event)
         previous = previous_by_id.get(event.get("id"))
@@ -1963,6 +1997,43 @@ STRONG_EVENT_IDENTITY_RULES += ({
     "patterns": ((("Flower Miffy Pop-Up Marche",),
                   ("横浜赤レンガ", "橫濱赤煉瓦", "橫濱紅磚")),),
     "scope": "date",
+}, {
+    "brand": "chiikawa", "types": {"popup", "campaign", "new_product"},
+    "concept": "chiikawa-taichung-railway-popup", "country": True,
+    "patterns": ((("臺中驛鐵道文化園區", "台中驛鐵道文化園區", "pus_ticg",
+                   "chiikawa-pop-up-store-taichung-2026"),),),
+    "scope": "date",
+}, {
+    "brand": "pokemon", "types": {"new_product"},
+    "concept": "pokemon-snowman-plush", "country": True,
+    "patterns": (
+        (("ゆきだるまぬいぐるみ", "261120_to01"),),
+        (("雪人玩偶", "雪人造型絨毛玩偶"), ("阿羅拉六尾",), ("可達鴨",), ("百變怪",)),
+    ),
+    "scope": "date",
+}, {
+    "brand": "pokemon", "types": {"new_product"},
+    "concept": "pokemon-wind-wave-first-partner-plush", "country": True,
+    "patterns": ((("ウインド・ウェーブ", "寶可夢 風與波", "寶可夢 風之浪潮"),
+                  ("最初のパートナー", "御三家", "最初的夥伴"),
+                  ("ぬいぐるみ", "玩偶")),),
+    "scope": "date",
+}, {
+    "brand": "pokemon", "types": {"new_product"},
+    "concept": "pokemon-fresh-farm", "country": True,
+    "patterns": ((("PIKA PIKA Fresh Farm", "とある農場でお手伝いするポケモンたち", "pokemon-goods-261123-02"),),),
+    "scope": "date",
+}, {
+    "brand": "chiikawa", "types": {"popup", "campaign"},
+    "concept": "chiikawa-9090-taipei", "country": True,
+    "patterns": ((("9090",), ("台北", "臺北", "南港")),),
+    "match_fields": ("title", "locationName", "sourceTitle"),
+    "scope": "date",
+}, {
+    "brand": "pokemon", "types": {"popup", "campaign"},
+    "concept": "pokemon-taipei-metro-anniversary", "country": True,
+    "patterns": ((("30週年", "30周年"), ("忠孝復興",), ("商品館", "快閃店", "快閃專館")),),
+    "scope": "date",
 },)
 
 
@@ -2266,6 +2337,10 @@ def normalize_source_event(event: dict, *, source_url: str = "", page_text: str 
     url = source_url or data.get("sourceUrl", "")
     if url:
         data["sourceType"] = source_type_for_url(url)
+    if (data.get("brand") == "chiikawa"
+            and url.split("?", 1)[0].rstrip("/") == "https://cafe.parco.jp/event/chiikawarestaurant_drinkT_shizuoka"):
+        data.update(sourceUrl="https://prtimes.jp/main/html/rd/p/000004138.000003639.html",
+                    sourceType="official_social")
     visible = _source_visible_text(page_text)
     evidence = " ".join([
         data.get("title", ""), data.get("summaryZh", ""),
@@ -2522,7 +2597,13 @@ def is_same_event_for_update_diff(old: dict, new: dict) -> bool:
         old_loc, new_loc = old.get("locationName", ""), new.get("locationName", "")
         location_match = location_compatibility(
             old_loc, new_loc, old.get("title", ""), new.get("title", ""))
-        if location_match is False:
+        same_center_chain = (
+            old_url.startswith("https://www.pokemon.co.jp/goods/")
+            and all(ev.get("type") == "new_product" and ev.get("country") == "JP" and not ev.get("city")
+                    for ev in (old, new))
+            and {_norm(old_loc), _norm(new_loc)} == {_norm("ポケモンセンター"), _norm("日本全國 Pokémon Center")}
+        )
+        if location_match is False and not same_center_chain:
             return False
         old_start, new_start = old.get("startDate", ""), new.get("startDate", "")
         if old_start and new_start:
@@ -2800,17 +2881,18 @@ def dedup_events(events: list[dict]) -> tuple[list[dict], int]:
 
     return result, removed
 
+def structured_scope_rejected(event: dict) -> bool:
+    url = event.get("sourceUrl", "")
+    source_title = event.get("sourceTitle", "")
+    if "kiddyland.co.jp/event/miffy" in url:
+        return _kiddy_is_out_of_scope_product(source_title)
+    if "pokemon.co.jp/goods/" in url and event.get("type") in SELLING_TYPES:
+        return is_noise(source_title) or "クッキー" in source_title
+    return False
+
+
 def clean_events(events: list[dict]) -> tuple[list[dict], int, int, int]:
     """Remove blocked sources, expired records, and duplicates."""
-    def structured_scope_rejected(event: dict) -> bool:
-        url = event.get("sourceUrl", "")
-        source_title = event.get("sourceTitle", "")
-        if "kiddyland.co.jp/event/miffy" in url:
-            return _kiddy_is_out_of_scope_product(source_title)
-        if "pokemon.co.jp/goods/" in url and event.get("type") in SELLING_TYPES:
-            return is_noise(source_title) or "クッキー" in source_title
-        return False
-
     expanded = list(events)
     dining_url = "https://prtimes.jp/main/html/rd/p/000000334.000086964.html"
     if any(e.get("sourceUrl") == dining_url for e in events) and not any(
@@ -3100,7 +3182,7 @@ def extract_event(rotator: "KeyRotator", brand: str, item: dict) -> dict | None:
         display_errors = event_display_errors(data)
         if display_errors:
             print("    ⚠️  繁中顯示欄位不完整，保留隔天重試：" + "；".join(display_errors))
-            return {"_skipNoProcess": True}
+            return {"_skipNoProcess": True, "_translationPending": data}
         return data
     except RateLimitError:
         raise  # 讓主程式接住、乾淨收工
@@ -3144,7 +3226,7 @@ def run(brands: list[str], official_only: bool = False):
                 + fetch_chiikawa_movie_popups(correct_city=correct_city)
             )
             structured, _, _ = translated_events_only(
-                structured_raw, events, "吉伊卡哇官方來源", metrics
+                coalesce_chiikawa_official_popups(structured_raw), events, "吉伊卡哇官方來源", metrics
             )
             if structured:
                 surls = {e["sourceUrl"] for e in structured}
@@ -3282,6 +3364,7 @@ def run(brands: list[str], official_only: bool = False):
         metrics["todayNewCount"] = update_diff["newEventCount"]
         metrics["removedCount"] = past_removed + dup_removed + rejected_removed
         save_run_metrics(metrics)
+        write_pending(TODAY, [])
         print("\n✨  官方來源更新完成（媒體 AI 萃取已略過）")
         print(f"    今日新增檢視：相對前次版本新增 {update_diff['newEventCount']} 筆")
         if past_removed or dup_removed or rejected_removed:
@@ -3296,6 +3379,7 @@ def run(brands: list[str], official_only: bool = False):
     rate_limited = False
     visited_brands: set[str] = set()
     eligible_by_brand: dict[str, list[dict]] = {}
+    media_translation_pending: list[dict] = []
 
     for brand in brands:
         print(f"\n🔍  {BRAND_LABELS[brand]}")
@@ -3399,6 +3483,8 @@ def run(brands: list[str], official_only: bool = False):
                 print("略過")
                 continue
             if ev.get("_skipNoProcess"):
+                if pending_event := ev.get("_translationPending"):
+                    media_translation_pending.append(pending_event)
                 brand_metrics["retryableFailures"] += 1
                 metrics["extractionFailureCount"] += 1
                 print("略過")
@@ -3450,6 +3536,7 @@ def run(brands: list[str], official_only: bool = False):
     metrics["todayNewCount"] = update_diff["newEventCount"]
     metrics["removedCount"] = past_removed + dup_removed + ai_removed + rejected_removed
     save_run_metrics(metrics)
+    write_pending(TODAY, media_translation_pending)
 
     status = "中途因配額停止" if rate_limited else "完成"
     print(f"\n✨  {status}！本次新增 {new_count} 筆")

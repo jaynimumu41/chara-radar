@@ -19,10 +19,12 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse, urlunparse
 
 from official_sources import (
+    CHIIKAWA_KYOTO_POPUP_URL,
     _CHIIKAWA_MOVIE_POPUP,
     _chiikawa_movie_popup_events_from_text,
     _chiikawa_popup_detail_fields,
     _document_title,
+    is_chiikawa_kyoto_combined_popup,
 )
 from verify_links import fetch_html
 
@@ -234,6 +236,8 @@ def load_parsed_event_pages(events_path: Path = EVENTS_JSON) -> dict[str, list[s
     for event in events:
         if event.get("brand") != "chiikawa":
             continue
+        if is_chiikawa_kyoto_combined_popup(event):
+            parsed.setdefault(CHIIKAWA_KYOTO_POPUP_URL, []).append(event.get("id", ""))
         source_url = event.get("sourceUrl", "")
         source_parts = urlparse(source_url)
         if source_parts.path == urlparse(clinic_parent).path:

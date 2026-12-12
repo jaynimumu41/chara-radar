@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -19,6 +20,7 @@ TODAY_UPDATES_JSON = ROOT / "data" / "today_updates.json"
 EVENTS_JSON = ROOT / "data" / "events.json"
 HEALTH_JSON = ROOT / "data" / "health.json"
 TW = timezone(timedelta(hours=8))
+SCRAPE_START = re.compile(r"^\ufeff?=+ START [^\r\n]+ =+[ \t]*$", re.MULTILINE)
 
 
 def fail(message: str, errors: list[str]) -> None:
@@ -48,16 +50,42 @@ def parse_date(value: str):
         return None
 
 
+def latest_run_exit_codes(log_text: str) -> tuple[str | None, str | None]:
+    latest = SCRAPE_START.split(log_text)[-1]
+    scrape_exits = re.findall(r"^SCRAPE EXIT CODE:[ \t]*(-?\d+)\b", latest, re.MULTILINE)
+    daily_exits = re.findall(r"^DAILY EXIT CODE:[ \t]*(-?\d+)\b", latest, re.MULTILINE)
+    return (scrape_exits[-1] if scrape_exits else None, daily_exits[-1] if daily_exits else None)
+
+
+def wait_for_daily_log(path: Path, wait_seconds: int) -> tuple[str | None, str | None] | None:
+    deadline = time.monotonic() + wait_seconds
+    while True:
+        try:
+            exits = latest_run_exit_codes(path.read_text(encoding="utf-8-sig", errors="replace"))
+        except FileNotFoundError:
+            exits = None
+        remaining = deadline - time.monotonic()
+        if (exits and exits[1] is not None) or remaining <= 0:
+            return exits
+        time.sleep(min(15, remaining))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check whether daily scrape finished before agent verification.")
     parser.add_argument("--min-hour", type=int, default=16, help="Minimum local hour expected in last_updated.json.")
     parser.add_argument("--allow-dirty", action="store_true", help="Do not fail on a dirty git worktree.")
+    parser.add_argument("--wait-seconds", type=int, default=0,
+                        help="Wait up to this many seconds for today's latest daily scrape to finish.")
     args = parser.parse_args()
+    if args.wait_seconds < 0:
+        parser.error("--wait-seconds must be nonnegative")
 
     errors: list[str] = []
     now = datetime.now(TW)
     today = now.strftime("%Y-%m-%d")
-    print(f"preflight date={today} now={now.strftime('%H:%M:%S %z')}")
+    print(f"preflight date={today} now={now.strftime('%H:%M:%S %z')} wait_seconds={args.wait_seconds}", flush=True)
+    scrape_log = LOG_DIR / f"scrape-{today}.log"
+    exit_codes = wait_for_daily_log(scrape_log, args.wait_seconds)
 
     if not LAST_UPDATED_JSON.exists():
         fail("data/last_updated.json is missing", errors)
@@ -133,23 +161,20 @@ def main() -> int:
         except Exception as exc:
             fail(f"cannot read data/health.json: {exc}", errors)
 
-    scrape_log = LOG_DIR / f"scrape-{today}.log"
-    if not scrape_log.exists():
+    if exit_codes is None:
         fail(f"today scrape log is missing: {scrape_log}", errors)
     else:
-        text = scrape_log.read_text(encoding="utf-8", errors="replace")
-        matches = re.findall(r"SCRAPE EXIT CODE:\s*(-?\d+)", text)
-        if not matches:
+        scrape_exit, daily_exit = exit_codes
+        if scrape_exit is None:
             fail("today scrape log has no SCRAPE EXIT CODE", errors)
-        elif matches[-1] != "0":
-            fail(f"latest scrape exit code is {matches[-1]}", errors)
+        elif scrape_exit != "0":
+            fail(f"latest scrape exit code is {scrape_exit}", errors)
         else:
             print("scrape_exit_code=0")
-        daily_matches = re.findall(r"DAILY EXIT CODE:\s*(-?\d+)", text)
-        if not daily_matches:
+        if daily_exit is None:
             fail("today scrape log has no DAILY EXIT CODE", errors)
-        elif daily_matches[-1] != "0":
-            fail(f"latest daily exit code is {daily_matches[-1]}", errors)
+        elif daily_exit != "0":
+            fail(f"latest daily exit code is {daily_exit}", errors)
         else:
             print("daily_exit_code=0")
 

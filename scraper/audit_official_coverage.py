@@ -43,6 +43,9 @@ OFFICIAL_HOSTS = {
 # Pages here are official but either duplicate a richer canonical event source,
 # or are known out-of-scope after human review.
 IGNORED_OFFICIAL_PAGES: dict[str, str] = {
+    "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-megatokyo/events/202612/000744.html": (
+        "Sunshine City December 24–25 character greeting, bingo and workshop; the announcement lists no limited merchandise sale or menu"
+    ),
     "https://dickbruna.jp/news/202610/49227/": (
         "Sapporo venue-specific duplicate of the parsed official three-city page 48222"
     ),

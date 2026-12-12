@@ -10,11 +10,14 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
+import agent_preflight
 import scrape
 import source_reputation
+import translation_pending
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -306,11 +309,61 @@ def print_markdown(candidates: list[dict], total_events: int, limit: int) -> Non
         print(f"Showing top {limit}; rerun without --limit for all candidates.")
 
 
+def load_media_translations(today: str, log_path: Path) -> list[dict]:
+    rows, marker = translation_pending.read_pending(today)
+    if marker is None:
+        return []
+    try:
+        log_text = log_path.read_text(encoding="utf-8-sig", errors="replace")
+    except FileNotFoundError:
+        raise ValueError("today's daily scrape log is missing") from None
+    latest = agent_preflight.SCRAPE_START.split(log_text)[-1]
+    if agent_preflight.latest_run_exit_codes(log_text) != ("0", "0") or marker not in latest.splitlines():
+        raise ValueError("media translation batch does not match today's latest successful daily scrape")
+    return rows
+
+
+def print_media_translations(rows: list[dict], today: str, limit: int) -> None:
+    shown = rows[:limit] if limit else rows
+    print("# Media candidates awaiting Traditional Chinese review")
+    print()
+    print(f"- Date: {today}")
+    print(f"- Candidates: {len(rows)} (cap {translation_pending.PENDING_LIMIT})")
+    print()
+    print("| ID | Brand | Type | Title | Venue | Dates | Source |")
+    print("| -- | -- | -- | -- | -- | -- | -- |")
+    for row in shown:
+        dates = f"{row.get('startDate') or '?'} to {row.get('endDate') or '?'}"
+        columns = [row["id"], row["brand"], row.get("type"), row["title"], row.get("locationName"), dates, row["sourceUrl"]]
+        print("| " + " | ".join(clean_cell(column) for column in columns) + " |")
+    if len(rows) > len(shown):
+        print()
+        print(f"Showing {len(shown)} of {len(rows)} candidates.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="List high-risk events for agent verification.")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
     parser.add_argument("--limit", type=int, default=0, help="Maximum candidates to print; 0 means all.")
+    parser.add_argument("--media-translations", action="store_true",
+                        help="Show today's private media candidates awaiting Traditional Chinese review.")
     args = parser.parse_args()
+
+    if args.media_translations:
+        if args.limit < 0:
+            parser.error("--limit must be nonnegative")
+        today = datetime.now(agent_preflight.TW).date().isoformat()
+        try:
+            rows = load_media_translations(today, agent_preflight.LOG_DIR / f"scrape-{today}.log")
+        except OSError as exc:
+            parser.exit(1, f"ERROR Cannot read media translation batch: {type(exc).__name__}\n")
+        except ValueError as exc:
+            parser.exit(1, f"ERROR {exc}\n")
+        if args.format == "json":
+            print(json.dumps(rows[:args.limit] if args.limit else rows, ensure_ascii=False, indent=2))
+        else:
+            print_media_translations(rows, today, args.limit)
+        return 0
 
     events = load_events()
     candidates = build_candidates(events)

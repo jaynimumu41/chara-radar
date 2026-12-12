@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T00:39:21+00:00",
+  "updatedAt": "2026-12-12T05:43:24+00:00",
   "sources": {
     "domain:nownews.com": {
-      "confirmed": 21,
+      "confirmed": 22,
       "rejected": 4,
       "uncertain": 0,
-      "crossChecked": 25,
+      "crossChecked": 28,
       "score": 95,
       "label": "nownews.com",
       "kind": "news",
       "host": "nownews.com",
       "handle": "",
       "firstSeen": "2026-06-11",
-      "lastReviewed": "2026-12-05",
+      "lastReviewed": "2026-12-12",
       "lastOutcome": "confirmed",
-      "notes": "NOWnews and UDN identify the two Nov 28 Taipei physical store merchandise series, with official store product artwork.",
+      "notes": "窩客島、TVBS、緯來交叉確認忠孝復興站商品館為實體快閃，販售初代皮卡丘玩偶。",
       "byBrand": {
         "pokemon": {
-          "confirmed": 21,
+          "confirmed": 22,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 24,
+          "crossChecked": 27,
           "score": 95
         },
         "chiikawa": {
@@ -48,11 +48,11 @@
           "score": 34
         },
         "popup": {
-          "confirmed": 0,
+          "confirmed": 1,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
+          "crossChecked": 4,
+          "score": 54
         },
         "store": {
           "confirmed": 0,
@@ -64,10 +64,10 @@
       },
       "byCountry": {
         "tw": {
-          "confirmed": 21,
+          "confirmed": 22,
           "rejected": 4,
           "uncertain": 0,
-          "crossChecked": 25,
+          "crossChecked": 28,
           "score": 95
         }
       },
@@ -321,6 +321,16 @@
           "eventId": "po-taipei-pokopia-alola-20261128",
           "evidenceCount": 2,
           "notes": "NOWnews and UDN identify the two Nov 28 Taipei physical store merchandise series, with official store product artwork."
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-ddac70",
+          "evidenceCount": 3,
+          "notes": "窩客島、TVBS、緯來交叉確認忠孝復興站商品館為實體快閃，販售初代皮卡丘玩偶。"
         }
       ]
     },
@@ -2776,35 +2786,35 @@
       ]
     },
     "domain:ndw.jp": {
-      "confirmed": 7,
-      "rejected": 8,
+      "confirmed": 8,
+      "rejected": 9,
       "uncertain": 0,
-      "crossChecked": 18,
-      "score": 21,
+      "crossChecked": 24,
+      "score": 17,
       "label": "ndw.jp",
       "kind": "site",
       "host": "ndw.jp",
       "handle": "",
       "firstSeen": "2026-07-19",
-      "lastReviewed": "2026-11-02",
-      "lastOutcome": "rejected",
-      "notes": "Accurate article, duplicate of existing official My Pokemon Party goods record; official goods and Center pages confirm November 7 release.",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "confirmed",
+      "notes": "已由主辦或品牌官方核對，發布資料改用第一手來源。",
       "byBrand": {
         "pokemon": {
-          "confirmed": 7,
-          "rejected": 8,
+          "confirmed": 8,
+          "rejected": 9,
           "uncertain": 0,
-          "crossChecked": 18,
-          "score": 21
+          "crossChecked": 24,
+          "score": 17
         }
       },
       "byType": {
         "new_product": {
-          "confirmed": 6,
-          "rejected": 7,
+          "confirmed": 7,
+          "rejected": 8,
           "uncertain": 0,
-          "crossChecked": 16,
-          "score": 25
+          "crossChecked": 22,
+          "score": 21
         },
         "campaign": {
           "confirmed": 1,
@@ -2816,11 +2826,11 @@
       },
       "byCountry": {
         "jp": {
-          "confirmed": 7,
-          "rejected": 8,
+          "confirmed": 8,
+          "rejected": 9,
           "uncertain": 0,
-          "crossChecked": 18,
-          "score": 21
+          "crossChecked": 24,
+          "score": 17
         }
       },
       "history": [
@@ -2973,6 +2983,26 @@
           "eventId": "po-07954f",
           "evidenceCount": 1,
           "notes": "Accurate article, duplicate of existing official My Pokemon Party goods record; official goods and Center pages confirm November 7 release."
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "rejected",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "JP",
+          "eventId": "po-1aa4a8",
+          "evidenceCount": 2,
+          "notes": "同為 11/28 起於日本寶可夢中心開賣的阿羅拉六尾、可達鴨、百變怪雪人造型絨毛玩偶。官方列連鎖各門市，二手資料把城市寫成 Tokyo。"
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "JP",
+          "eventId": "po-07b561",
+          "evidenceCount": 4,
+          "notes": "已由主辦或品牌官方核對，發布資料改用第一手來源。"
         }
       ]
     },
@@ -4677,25 +4707,25 @@
     },
     "domain:sounova.com": {
       "confirmed": 2,
-      "rejected": 0,
+      "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 2,
-      "score": 68,
+      "crossChecked": 5,
+      "score": 63,
       "label": "sounova.com",
       "kind": "site",
       "host": "sounova.com",
       "handle": "",
       "firstSeen": "2026-11-02",
-      "lastReviewed": "2026-11-12",
-      "lastOutcome": "confirmed",
-      "notes": "Full indexed original text agrees with official clinic kazan venue metadata: 2026-12-18 to 2027-01-10 Huashan Hall 2. Corrected extraction; replaced by official structured venue record. Web direct/reader unavailable; native official HTML fetched successfully.",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "rejected",
+      "notes": "相同的吉伊卡哇臺中驛快閃店，2026-12-12～2027-02-14，臺中驛鐵道文化園區鐵鹿大街 A2。二手報導將媒體品牌 SouNova 存成場館。",
       "byBrand": {
         "chiikawa": {
           "confirmed": 2,
-          "rejected": 0,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 2,
-          "score": 68
+          "crossChecked": 5,
+          "score": 63
         }
       },
       "byType": {
@@ -4708,10 +4738,10 @@
         },
         "popup": {
           "confirmed": 1,
-          "rejected": 0,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
+          "crossChecked": 4,
+          "score": 54
         }
       },
       "byCountry": {
@@ -4724,10 +4754,10 @@
         },
         "tw": {
           "confirmed": 1,
-          "rejected": 0,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
+          "crossChecked": 4,
+          "score": 54
         }
       },
       "history": [
@@ -4750,6 +4780,16 @@
           "eventId": "ch-84e635",
           "evidenceCount": 1,
           "notes": "Full indexed original text agrees with official clinic kazan venue metadata: 2026-12-18 to 2027-01-10 Huashan Hall 2. Corrected extraction; replaced by official structured venue record. Web direct/reader unavailable; native official HTML fetched successfully."
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "rejected",
+          "brand": "chiikawa",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "ch-29d89b",
+          "evidenceCount": 3,
+          "notes": "相同的吉伊卡哇臺中驛快閃店，2026-12-12～2027-02-14，臺中驛鐵道文化園區鐵鹿大街 A2。二手報導將媒體品牌 SouNova 存成場館。"
         }
       ]
     },
@@ -5410,6 +5450,215 @@
           "eventId": "po-mandy30-caoya-2026",
           "evidenceCount": 1,
           "notes": "Dates and venue taken from organizer Mighty Media's signed release on UDN, cross-checked with the Taiwan Comics Publishers Association publication of its schedule."
+        }
+      ]
+    },
+    "domain:news.denfaminicogamer.jp": {
+      "confirmed": 0,
+      "rejected": 1,
+      "uncertain": 0,
+      "crossChecked": 3,
+      "score": 45,
+      "label": "news.denfaminicogamer.jp",
+      "kind": "news",
+      "host": "news.denfaminicogamer.jp",
+      "handle": "",
+      "firstSeen": "2026-12-12",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "rejected",
+      "notes": "同為 12/5 起於日本寶可夢中心開賣的《寶可夢 風與波》最初夥伴玩偶。二手資料的作品及角色中文名稱有誤。",
+      "byBrand": {
+        "pokemon": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 3,
+          "score": 45
+        }
+      },
+      "byType": {
+        "new_product": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 3,
+          "score": 45
+        }
+      },
+      "byCountry": {
+        "jp": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 3,
+          "score": 45
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "outcome": "rejected",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "JP",
+          "eventId": "po-185877",
+          "evidenceCount": 3,
+          "notes": "同為 12/5 起於日本寶可夢中心開賣的《寶可夢 風與波》最初夥伴玩偶。二手資料的作品及角色中文名稱有誤。"
+        }
+      ]
+    },
+    "domain:applealmond.com": {
+      "confirmed": 1,
+      "rejected": 0,
+      "uncertain": 0,
+      "crossChecked": 4,
+      "score": 65,
+      "label": "applealmond.com",
+      "kind": "site",
+      "host": "applealmond.com",
+      "handle": "",
+      "firstSeen": "2026-12-12",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "confirmed",
+      "notes": "已由主辦或品牌官方核對，發布資料改用第一手來源。",
+      "byBrand": {
+        "chiikawa": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 4,
+          "score": 65
+        }
+      },
+      "byType": {
+        "popup": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 4,
+          "score": 65
+        }
+      },
+      "byCountry": {
+        "tw": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 4,
+          "score": 65
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "chiikawa",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "ch-8046ef",
+          "evidenceCount": 4,
+          "notes": "已由主辦或品牌官方核對，發布資料改用第一手來源。"
+        }
+      ]
+    },
+    "domain:yz-store.com": {
+      "confirmed": 5,
+      "rejected": 0,
+      "uncertain": 0,
+      "crossChecked": 2,
+      "score": 89,
+      "label": "yz-store.com",
+      "kind": "site",
+      "host": "yz-store.com",
+      "handle": "",
+      "firstSeen": "2026-12-12",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "confirmed",
+      "notes": "主辦方列台北南港 LaLaport 6 樓 1/22 至 1/31，台灣官方社群另有入場抽選公告。",
+      "byBrand": {
+        "chiikawa": {
+          "confirmed": 5,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 2,
+          "score": 89
+        }
+      },
+      "byType": {
+        "popup": {
+          "confirmed": 5,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 2,
+          "score": 89
+        }
+      },
+      "byCountry": {
+        "jp": {
+          "confirmed": 4,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 0,
+          "score": 78
+        },
+        "tw": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 2,
+          "score": 61
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "chiikawa",
+          "type": "popup",
+          "country": "JP",
+          "eventId": "ch-7c1716",
+          "evidenceCount": 0,
+          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "chiikawa",
+          "type": "popup",
+          "country": "JP",
+          "eventId": "ch-31e217",
+          "evidenceCount": 0,
+          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "chiikawa",
+          "type": "popup",
+          "country": "JP",
+          "eventId": "ch-445ccd",
+          "evidenceCount": 0,
+          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "chiikawa",
+          "type": "popup",
+          "country": "JP",
+          "eventId": "ch-b4798e",
+          "evidenceCount": 0,
+          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "chiikawa",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "ch-8046ef",
+          "evidenceCount": 2,
+          "notes": "主辦方列台北南港 LaLaport 6 樓 1/22 至 1/31，台灣官方社群另有入場抽選公告。"
         }
       ]
     }
