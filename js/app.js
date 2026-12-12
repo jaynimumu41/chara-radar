@@ -32,14 +32,8 @@ const DAY_FORMAT = Object.fromEntries([
 const UPDATE_FORMAT = new Intl.DateTimeFormat('zh-TW', {
   timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
 });
-const VIEWS = {
-  events: ['角色活動情報', '寶可夢與米飛兔的快閃、門市新品和限定餐飲'],
-  stores: ['常設店', '依品牌與地區查找寶可夢和米飛兔的官方據點'],
-  saved: ['我的收藏', '回看想去的活動與門市販售情報']
-};
-
 const state = {
-  view: 'events', brand: 'all', country: 'all', area: 'all',
+  view: 'events', brand: BRAND_ORDER[0],
   todayOnly: false, window: '', type: 'all', sort: 'recommended'
 };
 const feeds = { events: null, stores: null, updates: null };
@@ -171,16 +165,11 @@ function loadSaved() {
   }
 }
 
-function selectByRegion(item, ignoreBrand) {
-  return (ignoreBrand || state.brand === 'all' || item.brand === state.brand)
-    && (state.country === 'all' || item.country === state.country);
-}
-
 function filteredEvents({ ignoreBrand = false, ignoreToday = false } = {}) {
   const updateIds = getTodayUpdateIds();
   return (feeds.events || []).filter(event => {
-    if (!selectByRegion(event, ignoreBrand)) return false;
     if (state.view === 'saved') return saved.has(event.id);
+    if (!ignoreBrand && event.brand !== state.brand) return false;
     if (!isActive(event)) return false;
     if (!ignoreToday && state.todayOnly && !updateIds?.has(event.id)) return false;
     if (state.type === 'limited' && !event.hasLimitedGoods) return false;
@@ -192,15 +181,11 @@ function filteredEvents({ ignoreBrand = false, ignoreToday = false } = {}) {
   });
 }
 
-function storeRegion(store) {
-  return (store.area || '').split(/[・·]/, 1)[0].trim();
-}
-
-function filteredStores({ ignoreBrand = false, ignoreArea = false } = {}) {
-  return BRAND_ORDER.flatMap(brand => (feeds.stores?.[brand]?.groups || []).flatMap(group =>
+function filteredStores({ ignoreBrand = false } = {}) {
+  const brands = ignoreBrand ? BRAND_ORDER : [state.brand];
+  return brands.flatMap(brand => (feeds.stores?.[brand]?.groups || []).flatMap(group =>
     (group.stores || []).map(store => ({ ...store, brand, groupLabel: group.label }))
-  )).filter(store => selectByRegion(store, ignoreBrand)
-    && (ignoreArea || state.area === 'all' || storeRegion(store) === state.area));
+  ));
 }
 
 function buttonState(button, selected) {
@@ -220,50 +205,36 @@ function renderControls() {
   const eventControls = state.view === 'events';
   document.querySelectorAll('[data-view]').forEach(button => buttonState(button, button.dataset.view === state.view));
   document.querySelectorAll('.brand-pill').forEach(button => buttonState(button, button.dataset.brand === state.brand));
-  document.querySelectorAll('.country-pill').forEach(button => buttonState(button, button.dataset.country === state.country));
   document.querySelectorAll('[data-window]').forEach(button => buttonState(button, button.dataset.window === state.window));
 
-  const [title, description] = VIEWS[state.view];
-  element('page-title').textContent = title;
-  element('page-description').textContent = description;
-  element('event-quick-filters').hidden = !eventControls;
-  element('event-selects').hidden = !eventControls;
-  element('store-area-filter').hidden = !stores;
-  element('workspace-toolbar').classList.toggle('single-row', state.view === 'saved');
+  element('workspace-toolbar').hidden = state.view === 'saved';
+  element('event-filters').hidden = !eventControls;
   element('event-type').value = state.type;
   element('event-sort').value = state.sort;
   element('reset-filters').hidden = !hasActiveFilters();
 
-  const pool = stores ? filteredStores({ ignoreBrand: true }) : filteredEvents({ ignoreBrand: true });
-  const counts = Object.fromEntries(BRAND_ORDER.map(brand => [brand, 0]));
-  pool.forEach(item => { counts[item.brand] += 1; });
-  element('brand-count-all').textContent = loading ? '' : pool.length;
-  BRAND_ORDER.forEach(brand => { element(`brand-count-${brand}`).textContent = loading ? '' : counts[brand]; });
+  if (state.view !== 'saved') {
+    const pool = stores ? filteredStores({ ignoreBrand: true }) : filteredEvents({ ignoreBrand: true });
+    const counts = Object.fromEntries(BRAND_ORDER.map(brand => [brand, 0]));
+    pool.forEach(item => { counts[item.brand] += 1; });
+    BRAND_ORDER.forEach(brand => { element(`brand-count-${brand}`).textContent = loading ? '' : counts[brand]; });
+  }
 
   if (eventControls) {
     const updateIds = getTodayUpdateIds();
     const todayButton = element('filter-today');
     todayButton.disabled = !updateIds;
-    todayButton.querySelector('span').textContent = updateIds || loading ? '今日新增' : '今日更新待同步';
+    todayButton.title = updateIds || loading ? '' : '今日更新待同步（台灣時間）';
     buttonState(todayButton, state.todayOnly);
     const count = element('today-filter-count');
     count.hidden = !updateIds;
     if (updateIds) count.textContent = filteredEvents({ ignoreToday: true }).filter(event => updateIds.has(event.id)).length;
   }
-  if (stores) {
-    const regions = [...new Set(filteredStores({ ignoreArea: true }).map(storeRegion).filter(Boolean))];
-    regions.sort((a, b) => a.localeCompare(b, 'zh-TW'));
-    const area = element('store-area');
-    area.replaceChildren(new Option('全部所在地', 'all'), ...regions.map(region => new Option(region, region)));
-    area.value = state.area;
-  }
   syncSavedCount();
 }
 
 function hasActiveFilters() {
-  return state.brand !== 'all' || state.country !== 'all'
-    || (state.view === 'stores' && state.area !== 'all')
-    || (state.view === 'events' && (state.todayOnly || state.window || state.type !== 'all' || state.sort !== 'recommended'));
+  return state.view === 'events' && (state.todayOnly || state.window || state.type !== 'all' || state.sort !== 'recommended');
 }
 
 function renderBadges(event, grouped = false) {
@@ -420,10 +391,9 @@ function renderBrandStores(brand, items) {
     groups.get(store.groupLabel).push(store);
   });
   return `<section class="store-section" data-brand="${brand}">
-    <header class="store-brand-head"><h3 class="store-brand-title">${BRAND_LABELS[brand]}</h3><span class="store-total">${items.length} 間</span></header>
     <div class="store-groups">${[...groups].map(([label, stores]) => `
       <div class="store-group">
-        <h4 class="store-group-label">${escapeHtml(label)}</h4>
+        <h3 class="store-group-label">${escapeHtml(label)}</h3>
         <div class="store-items">${stores.map(renderStore).join('')}</div>
       </div>`).join('')}</div>
   </section>`;
@@ -453,15 +423,11 @@ function renderStores() {
     return;
   }
   const stores = filteredStores();
-  const sections = BRAND_ORDER.map(brand => {
-    const items = stores.filter(store => store.brand === brand);
-    if (items.length) return renderBrandStores(brand, items);
-    const inScope = (state.brand === 'all' || state.brand === brand) && state.country === 'all' && state.area === 'all';
-    return inScope && feeds.stores[brand]?.linksOnly ? renderStoreLinks(brand) : '';
-  }).join('');
-  element('events-count').textContent = !stores.length && sections ? '官方店鋪連結' : `${stores.length} 間常設店`;
-  wrap.innerHTML = sections || renderEmpty({
-    label: '找不到符合條件的常設店', symbol: 'building', action: 'reset', actionLabel: '清除篩選'
+  const section = stores.length ? renderBrandStores(state.brand, stores)
+    : feeds.stores[state.brand]?.linksOnly ? renderStoreLinks(state.brand) : '';
+  element('events-count').textContent = !stores.length && section ? '官方店鋪連結' : `${stores.length} 間常設店`;
+  wrap.innerHTML = section || renderEmpty({
+    label: '這個品牌暫無常設店資料', symbol: 'store'
   });
 }
 
@@ -539,12 +505,9 @@ async function loadData() {
 }
 
 function resetFilters() {
-  state.brand = 'all';
-  state.country = 'all';
-  if (state.view === 'stores') state.area = 'all';
-  if (state.view === 'events') Object.assign(state, { todayOnly: false, window: '', type: 'all', sort: 'recommended' });
+  Object.assign(state, { todayOnly: false, window: '', type: 'all', sort: 'recommended' });
   renderHome();
-  document.querySelector('.brand-pill[data-brand="all"]').focus();
+  document.querySelector('.brand-pill[aria-pressed="true"]').focus();
 }
 
 function changeView(view) {
@@ -591,13 +554,8 @@ function init() {
     button.addEventListener('click', () => changeView(button.dataset.view));
   });
   document.querySelectorAll('.brand-pill').forEach(button => button.addEventListener('click', () => {
-    state.brand = state.brand === button.dataset.brand ? 'all' : button.dataset.brand;
-    state.area = 'all';
-    renderHome();
-  }));
-  document.querySelectorAll('.country-pill').forEach(button => button.addEventListener('click', () => {
-    state.country = button.dataset.country;
-    state.area = 'all';
+    if (state.brand === button.dataset.brand) return;
+    state.brand = button.dataset.brand;
     renderHome();
   }));
   document.querySelectorAll('[data-window]').forEach(button => button.addEventListener('click', () => {
@@ -608,7 +566,7 @@ function init() {
     state.todayOnly = !state.todayOnly;
     renderHome();
   });
-  for (const [id, key] of [['event-type', 'type'], ['event-sort', 'sort'], ['store-area', 'area']]) {
+  for (const [id, key] of [['event-type', 'type'], ['event-sort', 'sort']]) {
     element(id).addEventListener('change', event => {
       state[key] = event.target.value;
       renderHome();
