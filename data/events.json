@@ -1463,12 +1463,10 @@
   {
     "brand": "pokemon",
     "title": "Pokémon Center ピカチュウとウールー、ダルマッカとガラルダルマッカの「陶飾り」が、ポケモンセンターに登場",
-    "titleZh": "寶可夢藥師窯陶瓷擺飾｜皮卡丘與毛辮羊、火紅不倒翁",
     "type": "new_product",
     "country": "JP",
     "city": "",
     "locationName": "日本全國 Pokémon Center",
-    "locationNameZh": "日本寶可夢中心門市",
     "startDate": "2026-11-28",
     "endDate": "",
     "summaryZh": "藥師窯陶瓷擺飾有皮卡丘與毛辮羊、火紅不倒翁與伽勒爾火紅不倒翁兩款，均附金屏風，每款 3,080 日圓。橫濱衛星店是否販售未定。",
@@ -1481,10 +1479,12 @@
       "新年"
     ],
     "id": "po-da7f36",
-    "sourceTitle": "ピカチュウとウールー、ダルマッカとガラルダルマッカの「陶飾り」が、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
     "sourceType": "official_site",
     "createdAt": "2026-11-24",
+    "sourceTitle": "ピカチュウとウールー、ダルマッカとガラルダルマッカの「陶飾り」が、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
     "sourceUrl": "https://www.pokemon.co.jp/goods/2026/11/261120_go01.html",
+    "titleZh": "寶可夢藥師窯陶瓷擺飾｜皮卡丘與毛辮羊、火紅不倒翁",
+    "locationNameZh": "日本寶可夢中心門市",
     "displaySourceHash": "9d47d9cc7ba8c8b95653"
   },
   {
@@ -1840,7 +1840,6 @@
     "displaySourceHash": "6ba657788f0f63b72234"
   },
   {
-    "id": "po-307b10",
     "brand": "pokemon",
     "title": "Pokémon Center 「ゆきだるまぬいぐるみ」の新作が、ポケモンセンターに登場",
     "type": "new_product",
@@ -1849,15 +1848,9 @@
     "locationName": "日本全國 Pokémon Center",
     "startDate": "2026-11-28",
     "endDate": "",
-    "sourceType": "official_site",
-    "sourceTitle": "「ゆきだるまぬいぐるみ」の新作が、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
-    "sourceUrl": "https://www.pokemon.co.jp/goods/2026/11/261120_to01.html",
-    "createdAt": "2026-12-05",
+    "summaryZh": "雪人造型絨毛玩偶推出阿羅拉六尾、可達鴨、百變怪三款，每款含稅 2,310 日圓。各店品項與庫存依現場為準，橫濱衛星店是否販售未定。",
     "needReservation": false,
     "hasLimitedGoods": true,
-    "titleZh": "寶可夢雪人造型絨毛玩偶新品",
-    "locationNameZh": "日本寶可夢中心門市",
-    "summaryZh": "雪人造型絨毛玩偶推出阿羅拉六尾、可達鴨、百變怪三款，每款含稅 2,310 日圓。各店品項與庫存依現場為準，橫濱衛星店是否販售未定。",
     "tags": [
       "寶可夢",
       "雪人",
@@ -1865,6 +1858,13 @@
       "門市新品",
       "日本"
     ],
+    "id": "po-307b10",
+    "sourceType": "official_site",
+    "createdAt": "2026-12-05",
+    "sourceTitle": "「ゆきだるまぬいぐるみ」の新作が、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
+    "sourceUrl": "https://www.pokemon.co.jp/goods/2026/11/261120_to01.html",
+    "titleZh": "寶可夢雪人造型絨毛玩偶新品",
+    "locationNameZh": "日本寶可夢中心門市",
     "displaySourceHash": "70e76e7bddc3c801ff19"
   },
   {
@@ -2303,12 +2303,10 @@
   {
     "brand": "pokemon",
     "title": "Pokémon Center とある農場でお手伝いするポケモンたちをテーマにしたグッズが、ポケモンセンターに登場",
-    "titleZh": "寶可夢樹果農場系列｜皮卡丘玩偶與周邊",
     "type": "new_product",
     "country": "JP",
     "city": "",
     "locationName": "日本全國 Pokémon Center",
-    "locationNameZh": "日本寶可夢中心門市",
     "startDate": "2026-11-28",
     "endDate": "",
     "summaryZh": "推出農場裝皮卡丘絨毛玩偶、可翻面變成樹果的貪心栗鼠和電飛鼠玩偶，以及可拆換外衣的結草兒吊飾。橫濱衛星店是否販售未定。",
@@ -2321,10 +2319,12 @@
       "門市新品"
     ],
     "id": "po-da20ef",
-    "sourceTitle": "とある農場でお手伝いするポケモンたちをテーマにしたグッズが、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
     "sourceType": "official_site",
     "createdAt": "2026-12-09",
+    "sourceTitle": "とある農場でお手伝いするポケモンたちをテーマにしたグッズが、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
     "sourceUrl": "https://www.pokemon.co.jp/goods/2026/11/261120_to02.html",
+    "titleZh": "寶可夢樹果農場系列｜皮卡丘玩偶與周邊",
+    "locationNameZh": "日本寶可夢中心門市",
     "displaySourceHash": "600eec0fbd3e5c89296f"
   },
   {
@@ -2357,7 +2357,6 @@
     "displaySourceHash": "587c30550eef4a48e91f"
   },
   {
-    "id": "ch-8eeb72",
     "brand": "chiikawa",
     "title": "吉伊卡哇壽司快閃店 まるひろ川越店",
     "type": "popup",
@@ -2375,6 +2374,7 @@
       "快閃店",
       "限定商品"
     ],
+    "id": "ch-8eeb72",
     "sourceType": "official_site",
     "createdAt": "2026-12-12",
     "sourceTitle": "むちゃうま!!ちいかわ寿司 POP UP STORE まるひろ川越店（2026-12-23～2027-01-11） - ちいかわ公式",
@@ -2384,7 +2384,6 @@
     "displaySourceHash": "9e1b15d286c061d07af1"
   },
   {
-    "id": "ch-8b886b",
     "brand": "chiikawa",
     "title": "吉伊卡哇壽司快閃店 京都高島屋S.C.(百貨店)",
     "type": "popup",
@@ -2402,6 +2401,7 @@
       "快閃店",
       "限定商品"
     ],
+    "id": "ch-8b886b",
     "sourceType": "official_site",
     "createdAt": "2026-12-12",
     "sourceTitle": "むちゃうま!!ちいかわ寿司 POP UP STORE 京都高島屋S.C.(百貨店)（2026-12-23～2027-01-06） - ちいかわ公式",
@@ -2411,7 +2411,6 @@
     "displaySourceHash": "3eeb5d3d13f8e1063741"
   },
   {
-    "id": "mi-44246f",
     "brand": "miffy",
     "title": "Miffy miffy style orignal DREAM TOMICA ミッフィー(レッド)",
     "type": "new_product",
@@ -2420,25 +2419,25 @@
     "locationName": "miffy style 各店＋一部キデイランド店舗",
     "startDate": "2026-11-07",
     "endDate": "",
+    "summaryZh": "miffy style 自 2026 年 11 月 7 日推出原創 DREAM TOMICA 米飛兔紅色模型車。每筆交易限購 1 輛，現貨依各門市為準。",
     "needReservation": false,
     "hasLimitedGoods": true,
-    "sourceType": "official_site",
-    "createdAt": "2026-12-12",
-    "sourceTitle": "2026年11月7日(土)発売予定!miffy style orignal DREAM TOMICA ミッフィー(レッド) - キデイランド",
-    "sourceUrl": "https://www.kiddyland.co.jp/event/miffy_tomica20261107/",
-    "titleZh": "miffy style 原創 DREAM TOMICA 米飛兔紅色模型車",
-    "locationNameZh": "miffy style 日本各門市",
-    "summaryZh": "miffy style 自 2026 年 11 月 7 日推出原創 DREAM TOMICA 米飛兔紅色模型車。每筆交易限購 1 輛，現貨依各門市為準。",
     "tags": [
       "米飛兔",
       "miffy style",
       "模型車",
       "日本門市新品"
     ],
+    "id": "mi-44246f",
+    "sourceType": "official_site",
+    "createdAt": "2026-12-12",
+    "sourceTitle": "2026年11月7日(土)発売予定!miffy style orignal DREAM TOMICA ミッフィー(レッド) - キデイランド",
+    "sourceUrl": "https://www.kiddyland.co.jp/event/miffy_tomica20261107/",
+    "titleZh": "miffy style 原創 DREAM TOMICA 米飛兔紅色模型車",
+    "locationNameZh": "miffy style 日本各門市",
     "displaySourceHash": "463c061eeeb4e5621d0a"
   },
   {
-    "id": "mi-fa8246",
     "brand": "miffy",
     "title": "Miffy miffy style限定 クリスマスアイテム",
     "type": "new_product",
@@ -2447,21 +2446,22 @@
     "locationName": "miffy style 各店",
     "startDate": "2026-11-07",
     "endDate": "",
+    "summaryZh": "miffy style 自 2026 年 11 月 7 日推出聖誕米飛兔布偶、臉型吊飾等周邊，其中不鏽鋼隨行杯只在實體門市販售。現貨依各門市為準。",
     "needReservation": false,
     "hasLimitedGoods": true,
-    "sourceType": "official_site",
-    "createdAt": "2026-12-12",
-    "sourceTitle": "2026年11月7日(土)発売予定!miffy style限定 クリスマスアイテム - キデイランド",
-    "sourceUrl": "https://www.kiddyland.co.jp/event/miffy_xmas20261107/",
-    "titleZh": "miffy style 米飛兔聖誕限定周邊",
-    "locationNameZh": "miffy style 日本各門市",
-    "summaryZh": "miffy style 自 2026 年 11 月 7 日推出聖誕米飛兔布偶、臉型吊飾等周邊，其中不鏽鋼隨行杯只在實體門市販售。現貨依各門市為準。",
     "tags": [
       "米飛兔",
       "miffy style",
       "聖誕節",
       "日本門市新品"
     ],
+    "id": "mi-fa8246",
+    "sourceType": "official_site",
+    "createdAt": "2026-12-12",
+    "sourceTitle": "2026年11月7日(土)発売予定!miffy style限定 クリスマスアイテム - キデイランド",
+    "sourceUrl": "https://www.kiddyland.co.jp/event/miffy_xmas20261107/",
+    "titleZh": "miffy style 米飛兔聖誕限定周邊",
+    "locationNameZh": "miffy style 日本各門市",
     "displaySourceHash": "acc139a4d88c73bdf737"
   },
   {

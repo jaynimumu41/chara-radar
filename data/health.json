@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "status": "limited",
-  "generatedAt": "2026-12-12T13:43:24+08:00",
+  "generatedAt": "2026-12-12T16:19:49+08:00",
   "dataDate": "2026-12-12",
   "metrics": {
     "eventCount": 97,
     "todayNewCount": 9,
     "agentCandidateCount": 0,
-    "pendingArticleCount": 25,
-    "extractionFailureCount": 17,
+    "pendingArticleCount": 4,
+    "extractionFailureCount": 4,
     "translationPendingCount": 0,
     "structuredSourceFailureCount": 0,
     "aiBackend": "gemini",
     "aiUnavailable": false,
     "keyCount": 3,
-    "exhaustedKeyCount": 1,
-    "keyRotationCount": 1,
+    "exhaustedKeyCount": 0,
+    "keyRotationCount": 0,
     "rateLimited": false
   },
   "brands": {
     "miffy": {
       "articlesFound": 209,
-      "eligibleArticles": 4,
-      "processedArticles": 4,
+      "eligibleArticles": 1,
+      "processedArticles": 1,
       "pendingArticles": 0,
       "retryableFailures": 0,
       "addedRecords": 0,
@@ -31,22 +31,22 @@
     },
     "pokemon": {
       "articlesFound": 208,
-      "eligibleArticles": 4,
-      "processedArticles": 4,
-      "pendingArticles": 2,
-      "retryableFailures": 2,
-      "addedRecords": 0,
+      "eligibleArticles": 7,
+      "processedArticles": 7,
+      "pendingArticles": 4,
+      "retryableFailures": 4,
+      "addedRecords": 1,
       "capReached": false,
       "skippedDueRateLimit": false
     },
     "chiikawa": {
-      "articlesFound": 205,
-      "eligibleArticles": 39,
-      "processedArticles": 31,
-      "pendingArticles": 23,
-      "retryableFailures": 15,
+      "articlesFound": 107,
+      "eligibleArticles": 7,
+      "processedArticles": 7,
+      "pendingArticles": 0,
+      "retryableFailures": 0,
       "addedRecords": 0,
-      "capReached": true,
+      "capReached": false,
       "skippedDueRateLimit": false
     }
   },
@@ -55,6 +55,5 @@
     "smoke": "ok",
     "similarity": "ok",
     "lint": "ok"
-  },
-  "scrapeDate": "2026-12-11"
+  }
 }
