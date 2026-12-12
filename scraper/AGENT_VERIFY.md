@@ -37,10 +37,15 @@ Wait for the preflight process to exit before running lint or editing data. Stop
 and report the reason if preflight or lint fails.
 
 Read `data/health.json` after preflight. Report `pendingArticleCount`,
-`extractionFailureCount`, `structuredSourceFailureCount`, key count/rotations,
+`extractionFailureCount`, `structuredSourceFailureCount`, `rssSourceFailureCount`, key count/rotations,
 and per-brand `capReached` values. A `limited` run is not automatically wrong:
 verify its pending/retry signals and continue the audit. Never expose key values;
 the health file intentionally contains counts only.
+When an RSS feed fails, the pending count covers only the feeds that were read.
+Use the current-date ignored `scraper/run_metrics.json` to see which feed failed
+and the exact titles/URLs in `unattemptedArticles`. Older pending articles are
+listed as `unattempted_rss` in their dated scrape log. A queue from a partial
+fetch covers the available feeds only.
 
 The daily diff must use the latest public snapshot whose `last_updated` date is
 strictly earlier than today's Asia/Taipei date. Never accept a same-day manual
@@ -60,7 +65,9 @@ The second list contains media extractions withheld for incomplete Traditional
 Chinese copy. Check dates, venues, products and scope against each source.
 Approve the display only after verification, and publish only rows that pass
 the usual duplicate and display checks. Leave unresolved articles eligible for
-retry. The local list is a review input and must stay out of Git and GitHub Pages.
+retry. After verifying the publication, use the original RSS title to record
+decisions in the local processed cache. The local list is a review input and
+must stay out of Git and GitHub Pages.
 
 The candidate script is only a triage tool. It does not prove correctness and it
 does not replace web verification.
@@ -215,6 +222,13 @@ expiry, add a stable URL fragment to `scraper/rejected.json` under
 
 ## Edits
 
+- Run the official event and permanent-store audits from the clean preflight
+  snapshot before editing. If a fetch still fails after the bounded retry,
+  record candidate decisions in the ignored audit note and leave Git clean.
+- If a post-edit gate fails, preserve your candidate decisions, evidence and
+  patch in `scraper/logs/`. Verify the patch before restoring only the tracked
+  paths you edited from the preflight commit. Restore them only when HEAD still
+  matches that commit and you can account for every change in those paths.
 - Edit only the necessary files, usually `data/events.json` and
   `scraper/rejected.json`; when verification changes source trust, also edit
   `data/source_reputation.json` via `scraper/source_reputation.py record`.
@@ -242,7 +256,8 @@ Set-Location scraper
 & 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' data_lint.py
 ```
 
-Run `python verify_links.py` if any `sourceUrl` is changed.
+Run `python -u verify_links.py` if any `sourceUrl` is changed. Poll the same
+process through completion so slow links have time to return a result.
 
 Before publishing, run the generic duplicate release gate. Any row is a blocker
 that must be resolved or proven to be a legitimate parent/child pair:
@@ -264,7 +279,7 @@ If files changed and tests pass, commit and push:
 
 ```powershell
 Set-Location 'C:\Users\USER\Documents\claude\chara-radar'
-git add data/events.json scraper/rejected.json data/source_reputation.json
+git add -- data/events.json data/health.json data/last_updated.json data/today_updates.json data/source_reputation.json scraper/rejected.json
 git commit -m "agent verify events YYYY-MM-DD"
 git push --porcelain --no-progress origin main
 & 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\verify_publish.py

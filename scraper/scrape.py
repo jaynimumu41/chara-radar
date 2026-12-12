@@ -91,6 +91,8 @@ def new_run_metrics(brands: list[str], official_only: bool, backend) -> dict:
         "keyRotationCount": 0,
         "rateLimited": False,
         "structuredSourceFailures": [],
+        "rssSourceFailures": [],
+        "unattemptedArticles": [],
         "translationPendingCount": 0,
         "extractionFailureCount": 0,
         "newRecordCount": 0,
@@ -572,11 +574,14 @@ def is_trusted_date_source(url: str) -> bool:
     u = (url or "").strip().lower()
     if not u or "google.com/search" in u:
         return False
-    host = urlparse(u).netloc
+    parsed = urlparse(u)
+    host = parsed.netloc
     if host.startswith("www."):
         host = host[4:]
     if not host:
         return False
+    if host == "skm.com.tw" and parsed.path.rstrip("/") == "/skmmedia/lifestyleandfood/living/pokemonholidayhelpers":
+        return True
     return any(host == d or host.endswith("." + d) for d in TRUSTED_DATE_DOMAINS)
 
 def is_unstable_source_url(url: str) -> bool:
@@ -811,15 +816,37 @@ class KeyRotator:
 
 # ── RSS 抓取 ──────────────────────────────────────────────────────────────────
 
+class RSSFetchError(RuntimeError):
+    """The news feed could not be read, as opposed to containing zero items."""
+
+
 def fetch_rss(query: str, is_tw: bool) -> list[dict]:
     url = (GN_RSS_TW if is_tw else GN_RSS).format(q=requests.utils.quote(query))
+    for attempt in range(2):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            resp.raise_for_status()
+            break
+        except requests.RequestException as exc:
+            response = exc.response
+            status = response.status_code if response is not None else None
+            retry_after = response.headers.get("Retry-After", "") if response is not None else ""
+            delay = 5
+            if retry_after:
+                delay = int(retry_after) if retry_after.isdecimal() and len(retry_after) <= 2 else 31
+            transient = status in {408, 429, 500, 502, 503, 504} or isinstance(
+                exc, (requests.Timeout, requests.ConnectionError)
+            )
+            if attempt or not transient or delay > 30:
+                reason = f"HTTP {status}" if status else type(exc).__name__
+                raise RSSFetchError(reason) from exc
+            time.sleep(max(1, delay))
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
         root = ET.fromstring(resp.content)
-    except Exception as e:
-        print(f"  ⚠️  RSS 失敗：{e}")
-        return []
+    except ET.ParseError as exc:
+        raise RSSFetchError("invalid RSS XML") from exc
+    if root.tag != "rss" or root.find("channel") is None:
+        raise RSSFetchError("response is not an RSS feed")
 
     items = []
     for item in root.findall(".//item"):
@@ -2033,6 +2060,11 @@ STRONG_EVENT_IDENTITY_RULES += ({
     "brand": "pokemon", "types": {"popup", "campaign"},
     "concept": "pokemon-taipei-metro-anniversary", "country": True,
     "patterns": ((("30週年", "30周年"), ("忠孝復興",), ("商品館", "快閃店", "快閃專館")),),
+    "scope": "date",
+}, {
+    "brand": "pokemon", "types": {"new_product"},
+    "concept": "pokemon-taipei-holiday-helpers", "country": True,
+    "patterns": ((("Holiday Helpers", "pokemonholidayhelpers"), ("台北", "臺北", "Taipei")),),
     "scope": "date",
 },)
 
@@ -3379,6 +3411,7 @@ def run(brands: list[str], official_only: bool = False):
     rate_limited = False
     visited_brands: set[str] = set()
     eligible_by_brand: dict[str, list[dict]] = {}
+    attempted_articles: set[tuple[str, str]] = set()
     media_translation_pending: list[dict] = []
 
     for brand in brands:
@@ -3392,7 +3425,13 @@ def run(brands: list[str], official_only: bool = False):
         all_items.extend(official)
 
         for query, is_tw in RSS_QUERIES[brand]:
-            items = fetch_rss(query, is_tw)
+            try:
+                items = fetch_rss(query, is_tw)
+            except RSSFetchError as exc:
+                locale = "TW" if is_tw else "JP"
+                metrics["rssSourceFailures"].append({"brand": brand, "locale": locale, "query": query, "reason": str(exc)})
+                print(f"    ⚠️  {locale} RSS 未取得「{query}」：{exc}")
+                continue
             print(f"    「{query[:38]}」→ {len(items)} 筆")
             all_items.extend(items)
 
@@ -3466,6 +3505,7 @@ def run(brands: list[str], official_only: bool = False):
                 continue
 
             processed += 1
+            attempted_articles.add((brand, item["title"]))
             print(f"    → {item['title'][:55]}", end=" … ")
             try:
                 ev = extract_event(rotator, brand, item)
@@ -3519,6 +3559,17 @@ def run(brands: list[str], official_only: bool = False):
                 metrics["brands"][brand]["skippedDueRateLimit"] = True
                 metrics["brands"][brand]["pendingArticles"] = len(eligible_by_brand[brand])
 
+    metrics["unattemptedArticles"] = [
+        {"brand": brand, "title": item["title"], "url": item.get("link", ""),
+         "publishedAt": item.get("pubDate", "")}
+        for brand, eligible in eligible_by_brand.items()
+        for item in eligible
+        if (brand, item["title"]) not in attempted_articles
+        and item["title"] not in processed_cache
+        and item.get("link") not in seen_urls
+    ]
+    for article in metrics["unattemptedArticles"]:
+        print("    unattempted_rss " + json.dumps(article, ensure_ascii=False))
     save_processed(processed_cache)
     # 收尾：移除過期 + 啟發式去重
     events, past_removed, dup_removed, rejected_removed = clean_events(events)

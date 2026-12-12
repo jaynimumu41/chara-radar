@@ -20,10 +20,14 @@ from urllib.parse import urljoin, urlparse, urlunparse
 
 from official_sources import (
     CHIIKAWA_KYOTO_POPUP_URL,
+    CLINIC_BASE,
+    CLINIC_VENUES,
     _CHIIKAWA_MOVIE_POPUP,
     _chiikawa_movie_popup_events_from_text,
     _chiikawa_popup_detail_fields,
+    _date_range_to_iso,
     _document_title,
+    _today_iso,
     is_chiikawa_kyoto_combined_popup,
 )
 from verify_links import fetch_html
@@ -34,6 +38,13 @@ HOME_URL = "https://chiikawa-info.jp/index.html"
 PUS_URL = "https://chiikawa-info.jp/pus.html"
 PUS_FALLBACK_URL = "https://chiikawa-info.jp/pus"
 EVENTS_JSON = Path(__file__).parent.parent / "data" / "events.json"
+CLINIC_INDEX_URL = CLINIC_BASE + "index.html"
+CLINIC_VENUE_URLS = {slug: CLINIC_BASE + slug + ".html" for slug in CLINIC_VENUES}
+_CLINIC_VENUE_TITLE_RE = re.compile(
+    r"^ちいかわクリニック\s+(?:POP UP STORE\s+)?.+?\("
+    r"(20\d{2})/(\d{1,2})/(\d{1,2})\([^()]*\)[〜～]\s*"
+    r"(?:(20\d{2})/)?(\d{1,2})/(\d{1,2})\([^()]*\)\)$"
+)
 
 # Add pages here only after a human has checked that they are out of scope for
 # this project, e.g. pure online content, non-JP/TW, no physical sale/event, or
@@ -229,10 +240,9 @@ def load_parsed_event_pages(events_path: Path = EVENTS_JSON) -> dict[str, list[s
     parsed: dict[str, list[str]] = {}
     if not events_path.exists():
         return parsed
-    from official_sources import CLINIC_BASE, CLINIC_VENUES
     events = json.loads(events_path.read_text(encoding="utf-8"))
     clinic_ids: dict[str, list[str]] = {}
-    clinic_parent = CLINIC_BASE + "index.html"
+    clinic_prefix = urlparse(CLINIC_BASE).path
     for event in events:
         if event.get("brand") != "chiikawa":
             continue
@@ -240,15 +250,15 @@ def load_parsed_event_pages(events_path: Path = EVENTS_JSON) -> dict[str, list[s
             parsed.setdefault(CHIIKAWA_KYOTO_POPUP_URL, []).append(event.get("id", ""))
         source_url = event.get("sourceUrl", "")
         source_parts = urlparse(source_url)
-        if source_parts.path == urlparse(clinic_parent).path:
+        clinic_host = (source_parts.hostname or "").removeprefix("www.") == "chiikawa-info.jp"
+        if clinic_host and source_parts.path == urlparse(CLINIC_INDEX_URL).path:
             slug = source_parts.fragment
             if slug in CLINIC_VENUES:
                 clinic_ids.setdefault(slug, []).append(event.get("id", ""))
             # A parent URL represents full coverage only when every venue
             # fragment is present; never let one fragment mark it parsed.
             continue
-        clinic_prefix = urlparse(CLINIC_BASE).path
-        if source_parts.path.startswith(clinic_prefix) and source_parts.path.endswith(".html"):
+        if clinic_host and source_parts.path.startswith(clinic_prefix) and source_parts.path.endswith(".html"):
             slug = source_parts.path.rsplit("/", 1)[-1][:-5]
             if slug in CLINIC_VENUES:
                 clinic_ids.setdefault(slug, []).append(event.get("id", ""))
@@ -256,13 +266,46 @@ def load_parsed_event_pages(events_path: Path = EVENTS_JSON) -> dict[str, list[s
         if not url:
             continue
         parsed.setdefault(url, []).append(event.get("id", ""))
+    for slug, ids in clinic_ids.items():
+        parsed[CLINIC_VENUE_URLS[slug]] = ids
     if set(clinic_ids) == set(CLINIC_VENUES):
-        parsed[clinic_parent] = [
+        parsed[CLINIC_INDEX_URL] = [
             event_id
             for slug in sorted(CLINIC_VENUES)
             for event_id in clinic_ids[slug]
         ]
     return parsed
+
+
+def _clinic_venue_end_date(detail: str) -> str:
+    """Use only the official venue title's full date range."""
+    match = _CLINIC_VENUE_TITLE_RE.fullmatch(_document_title(detail))
+    if not match:
+        return ""
+    start, end = _date_range_to_iso(*match.groups())
+    try:
+        if datetime.fromisoformat(start) <= datetime.fromisoformat(end):
+            return end
+    except ValueError:
+        pass
+    return ""
+
+
+def _clinic_partial_coverage(
+    parsed_pages: dict[str, list[str]], details: dict[str, str], today: str,
+) -> tuple[list[str], list[str], bool]:
+    event_ids, missing_current = [], []
+    unverified = False
+    for url in CLINIC_VENUE_URLS.values():
+        if url in parsed_pages:
+            event_ids.extend(parsed_pages[url])
+            continue
+        end = _clinic_venue_end_date(details.get(url, ""))
+        if not end:
+            unverified = True
+        elif end >= today:
+            missing_current.append(url)
+    return event_ids, missing_current, unverified
 
 
 def strip_visible_text(page_text: str) -> str:
@@ -316,9 +359,10 @@ def audit_links(
     parsed_pages = parsed_pages or {}
     ignored_pages = ignored_pages or {}
     details_by_url = details_by_url or {}
-    today = today or datetime.now().astimezone().date().isoformat()
+    today = today or _today_iso()
     rows: list[AuditRow] = []
     for link in links:
+        event_ids = parsed_pages.get(link.url, [])
         detail = details_by_url.get(link.url, link.title)
         detail_title = _document_title(detail)
         display_title = detail_title or link.title
@@ -341,14 +385,25 @@ def audit_links(
             status = "needs_review"
             reason = "homepage links this official p26 page, but no current event sourceUrl covers it"
         signals = detect_signals(detail)
+        risk = _risk_for(status, signals)
+        if link.url == CLINIC_INDEX_URL and status == "needs_review":
+            clinic_ids, missing_venues, unverified = _clinic_partial_coverage(
+                parsed_pages, details_by_url, today)
+            if clinic_ids and not missing_venues and not unverified:
+                status, event_ids = "parsed", clinic_ids
+                risk = _risk_for(status, signals)
+                reason = "current clinic venues represented; remaining official venue schedules ended"
+            elif missing_venues:
+                risk = "high"
+                reason = "missing current clinic venue: " + ", ".join(missing_venues)
         rows.append(AuditRow(
             status=status,
             url=link.url,
             title=display_title,
             reason=reason,
-            risk=_risk_for(status, signals),
+            risk=risk,
             signals=signals,
-            event_ids=tuple(parsed_pages.get(link.url, ())),
+            event_ids=tuple(event_ids),
         ))
     return rows
 
@@ -391,7 +446,7 @@ def fetch_review_details(
     *,
     today: str | None = None,
 ) -> dict[str, str]:
-    today = today or datetime.now().astimezone().date().isoformat()
+    today = today or _today_iso()
     details: dict[str, str] = {}
     for link in links:
         if link.url in parsed_pages or link.url in IGNORED_P26_PAGES:
@@ -410,6 +465,10 @@ def fetch_review_details(
                 f"failed to fetch unclassified Chiikawa official detail: {link.url}"
             )
         details[link.url] = detail
+        if link.url == CLINIC_INDEX_URL and any(url in parsed_pages for url in CLINIC_VENUE_URLS.values()):
+            for venue_url in CLINIC_VENUE_URLS.values():
+                if venue_url not in parsed_pages:
+                    details[venue_url] = fetch_html(venue_url)
     return details
 
 

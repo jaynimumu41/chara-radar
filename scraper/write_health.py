@@ -73,6 +73,9 @@ def build_health(
     source_failures = run_metrics.get("structuredSourceFailures", [])
     if not isinstance(source_failures, list):
         source_failures = []
+    rss_failures = run_metrics.get("rssSourceFailures", [])
+    if not isinstance(rss_failures, list):
+        rss_failures = []
     candidates = agent_verify_candidates.build_candidates(events)
     ai_unavailable = bool(run_metrics.get("aiUnavailable", False))
     rate_limited = bool(run_metrics.get("rateLimited", False))
@@ -82,6 +85,7 @@ def build_health(
         or failures
         or translation_pending
         or source_failures
+        or rss_failures
         or ai_unavailable
         or rate_limited
     )
@@ -99,6 +103,7 @@ def build_health(
             "extractionFailureCount": failures,
             "translationPendingCount": translation_pending,
             "structuredSourceFailureCount": len(source_failures),
+            "rssSourceFailureCount": len(rss_failures),
             "aiBackend": str(run_metrics.get("aiBackend", "unknown")),
             "aiUnavailable": ai_unavailable,
             "keyCount": _nonnegative(run_metrics.get("keyCount")),
@@ -140,7 +145,7 @@ def main() -> int:
         f"health={health['status']} events={metrics['eventCount']} "
         f"new={metrics['todayNewCount']} candidates={metrics['agentCandidateCount']} "
         f"pending={metrics['pendingArticleCount']} translations={metrics['translationPendingCount']} "
-        f"failures={metrics['extractionFailureCount']}"
+        f"failures={metrics['extractionFailureCount']} rss_failures={metrics['rssSourceFailureCount']}"
     )
     return 0
 

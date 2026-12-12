@@ -228,11 +228,13 @@ HEADERS_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 _CHIIKAWA_PUS = "https://chiikawa-info.jp/pus.html"
 _CHIIKAWA_BABY = "https://chiikawa-info.jp/ckbaby.html"
 _CHIIKAWA_POCKET = "https://chiikawa-info.jp/ck_pocket.html"
+_CHIIKAWA_POCKET_TOUR_PR = "https://prtimes.jp/main/html/rd/p/000000049.000156996.html"
 _CHIIKAWA_SUSHI = "https://chiikawa-info.jp/ck_sushi.html"
 CHIIKAWA_KYOTO_POPUP_URL = "https://chiikawa-info.jp/p26/pus_ktsc/index.html"
 CHIIKAWA_KYOTO_SUSHI_URL = f"{_CHIIKAWA_SUSHI}#kyoto_tk-2026-12-23"
 _CHIIKAWA_KYOTO_POPUP_DATES = ("2026-12-23", "2027-01-06")
 _CHIIKAWA_PARK_HALLOWEEN = "https://chiikawapark-tokyo.jp/news/9lofnm5f5wy/"
+_CHIIKAWA_PARK_WINTER_GIFT = "https://chiikawapark-tokyo.jp/news/3d0vlu8v1egb/"
 _CHIIKAWA_INFO_TOP = "https://chiikawa-info.jp/"
 _CHIIKAWA_MOGUMOGU_CASTELLA = "https://www.chiikawamogumogu.jp/stores/castella/"
 _CHIIKAWA_MOVIE_GOODS = "https://chiikawa-info.jp/p26/ck_movie/index.html"
@@ -591,7 +593,63 @@ def fetch_chiikawa_campaign_popups(correct_city=None) -> list[dict]:
             continue
         out.extend(_chiikawa_campaign_events_from_text(
             md, campaign, correct_city=correct_city))
+    # The Pocket tour on the index carries an open-ended nationwide date.
+    # Its image-only brand pages are often inaccessible to the scraper. The
+    # organizer's release has a bounded, text schedule for every physical venue.
+    out.extend(_chiikawa_pocket_tour_events_from_text(
+        _page_text(_CHIIKAWA_POCKET_TOUR_PR, max_bytes=1000000)))
     return out
+
+
+_POCKET_TOUR_CITIES = {
+    "東京": "Tokyo", "仙台": "Sendai", "大阪": "Osaka",
+    "名古屋": "Nagoya", "福岡": "Fukuoka",
+}
+_POCKET_TOUR_ROW = re.compile(
+    r"[＜<]([^<＜>＞]+)[＞>]\s*"
+    r"(20\d{2})年(\d{1,2})月(\d{1,2})日[（(][^）)]+[）)]\s*[〜～]\s*"
+    r"(?:(20\d{2})年)?(\d{1,2})月(\d{1,2})日[（(][^）)]+[）)]\s*"
+    r"\d{1,2}:\d{2}\s*[〜～]\s*\d{1,2}:\d{2}\s+"
+    r"([^<＜>＞]+)"
+)
+
+
+def _chiikawa_pocket_tour_events_from_text(text: str, *, today: str | None = None) -> list[dict]:
+    today = today or _today_iso()
+    body = _plain_text(text)
+    header = re.search(r"全国(\d+)箇所で『ちいかわぽけっと\s*POP UP STORE』を開催", body)
+    section = body.partition("開催期間・場所")[2].partition("※販売商品")[0]
+    rows = _POCKET_TOUR_ROW.findall(section)
+    if not header or len(rows) != int(header[1]):
+        return []
+    events = []
+    for label, sy, sm, sd, ey, em, ed, venue in rows:
+        city = _POCKET_TOUR_CITIES.get(label)
+        if not city:
+            return []
+        start, end = _date_range_to_iso(sy, sm, sd, ey, em, ed)
+        try:
+            if date.fromisoformat(start) > date.fromisoformat(end):
+                return []
+        except ValueError:
+            return []
+        if end < today:
+            continue
+        venue = venue.strip()
+        source_url = f"{_CHIIKAWA_POCKET_TOUR_PR}#venue-{city.lower()}"
+        events.append({
+            "brand": "chiikawa", "title": f"吉伊卡哇袋著走第5彈快閃店 {venue}",
+            "type": "popup", "country": "JP", "city": city,
+            "locationName": venue, "startDate": start, "endDate": end,
+            "summaryZh": "吉伊卡哇袋著走第五彈快閃店販售白雪公主、馬戲團與野餐主題周邊。",
+            "needReservation": True, "hasLimitedGoods": True,
+            "tags": ["吉伊卡哇", "吉伊卡哇袋著走", "快閃店"],
+            "id": _stable_id("ch", source_url), "sourceType": "official_social",
+            "createdAt": today,
+            "sourceTitle": f"ちいかわぽけっと POP UP STORE 第5弾 {label}（{start}～{end}） - アプリボット",
+            "sourceUrl": source_url,
+        })
+    return events
 
 
 def _chiikawa_sushi_events_from_text(md: str, correct_city=None,
@@ -714,14 +772,63 @@ def _chiikawa_park_halloween_event_from_text(
     }
 
 
+def _chiikawa_park_winter_gift_event_from_text(
+    text: str, correct_city=None, *, today: str | None = None,
+) -> dict | None:
+    # The official page lists a shorter greeting promotion and a separate
+    # apparel launch. Only the physical purchase gift sets this event's dates.
+    purchase = re.search(
+        r"「ちいかわパーク」にて、?\s*1会計につき、?\s*税込10,000円以上"
+        r".{0,140}?全身ぬいぐるみバッジ",
+        text, re.S,
+    )
+    if not purchase:
+        return None
+    gift_details = text[purchase.end():]
+    first = re.search(rf"前半[】〗\]\s]*{_JP_DATE_RANGE}", gift_details)
+    second = re.search(rf"後半[】〗\]\s]*{_JP_DATE_RANGE}", gift_details)
+    if not first or not second:
+        return None
+    start, first_end = _date_range_to_iso(*first.groups())
+    second_start, end = _date_range_to_iso(*second.groups())
+    if not (start <= first_end < second_start <= end) or end < (today or _today_iso()):
+        return None
+    location = "ちいかわパーク（東京・池袋 サンシャインシティ アネックス 1F）"
+    city = correct_city(location, "池袋") if correct_city else "Tokyo"
+    return {
+        "id": _stable_id("ch", _CHIIKAWA_PARK_WINTER_GIFT),
+        "brand": "chiikawa",
+        "title": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ 購入特典",
+        "type": "campaign",
+        "country": "JP",
+        "city": city or "Tokyo",
+        "locationName": location,
+        "startDate": start,
+        "endDate": end,
+        "needReservation": True,
+        "hasLimitedGoods": True,
+        "sourceType": "official_site",
+        "createdAt": _today_iso(),
+        "sourceTitle": "12月26日(土)より開催 グリーティングエリアに新キャラクターが登場！ - ちいかわパーク",
+        "sourceUrl": _CHIIKAWA_PARK_WINTER_GIFT,
+    }
+
+
 def fetch_chiikawa_park_events(correct_city=None) -> list[dict]:
-    page = fetch_html(_CHIIKAWA_PARK_HALLOWEEN) or _proxy_markdown(_CHIIKAWA_PARK_HALLOWEEN)
-    if not page:
-        print("    ⚠️  ちいかわパーク官方活動頁抓取失敗")
-        return []
-    event = _chiikawa_park_halloween_event_from_text(
-        _visible_text(page), correct_city=correct_city)
-    return [event] if event else []
+    sources = (
+        (_CHIIKAWA_PARK_HALLOWEEN, _chiikawa_park_halloween_event_from_text),
+        (_CHIIKAWA_PARK_WINTER_GIFT, _chiikawa_park_winter_gift_event_from_text),
+    )
+    events = []
+    for url, parse in sources:
+        page = fetch_html(url) or _proxy_markdown(url)
+        if not page:
+            print(f"    ⚠️  ちいかわパーク官方活動頁抓取失敗：{url}")
+            continue
+        event = parse(_visible_text(page), correct_city=correct_city)
+        if event:
+            events.append(event)
+    return events
 
 
 def _chiikawa_otaru_castella_event(info_text: str, shop_text: str, correct_city=None) -> dict | None:

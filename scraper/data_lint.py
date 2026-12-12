@@ -381,6 +381,9 @@ def health_data_errors(
         value = metrics.get(field)
         if not isinstance(value, int) or isinstance(value, bool) or value < 0:
             errors.append(f"health.json metrics.{field} must be a non-negative integer")
+    rss_failures = metrics.get("rssSourceFailureCount", 0)
+    if not isinstance(rss_failures, int) or isinstance(rss_failures, bool) or rss_failures < 0:
+        errors.append("health.json metrics.rssSourceFailureCount must be a non-negative integer")
     if metrics.get("eventCount") != len(events):
         errors.append(
             f"health.json eventCount mismatch: expected {len(events)}, "
@@ -404,6 +407,7 @@ def health_data_errors(
         or metrics.get("extractionFailureCount")
         or metrics.get("translationPendingCount")
         or metrics.get("structuredSourceFailureCount")
+        or rss_failures
         or metrics.get("aiUnavailable")
         or metrics.get("rateLimited")
     )

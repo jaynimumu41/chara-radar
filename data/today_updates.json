@@ -1,14 +1,14 @@
 {
   "date": "2026-12-12",
   "baselineDate": "2026-12-11",
-  "generatedAt": "2026-12-12T08:19:33.661929+00:00",
+  "generatedAt": "2026-12-12T12:43:40.805939+00:00",
   "baselineEventCount": 91,
-  "currentEventCount": 97,
-  "newEventCount": 9,
+  "currentEventCount": 104,
+  "newEventCount": 16,
   "countsByBrand": {
     "miffy": 2,
-    "pokemon": 1,
-    "chiikawa": 6
+    "pokemon": 2,
+    "chiikawa": 12
   },
   "newEventIds": [
     "ch-8eeb72",
@@ -19,7 +19,14 @@
     "ch-31e217",
     "ch-445ccd",
     "ch-b4798e",
-    "po-ddac70"
+    "po-ddac70",
+    "po-taipei-holiday-helpers-20261121",
+    "ch-965b6d",
+    "ch-f459a6",
+    "ch-47ffef",
+    "ch-4779cc",
+    "ch-934cd4",
+    "ch-a06092"
   ],
   "replacements": [
     {

@@ -37,12 +37,16 @@ def _is_challenge_page(text: str) -> bool:
     return any(marker in low for marker in _CHALLENGE_MARKERS)
 
 
-def _is_unusable_reader_page(text: str) -> bool:
-    """Reject reader challenges and terminal upstream 404/410 responses."""
-    return _is_challenge_page(text) or bool(re.search(
+def _is_terminal_reader_page(text: str) -> bool:
+    return bool(re.search(
         r"(?im)^Warning:\s*Target URL returned error (?:404|410)\b",
         text or "",
     ))
+
+
+def _is_unusable_reader_page(text: str) -> bool:
+    """Reject reader challenges and terminal upstream 404/410 responses."""
+    return _is_challenge_page(text) or _is_terminal_reader_page(text)
 
 
 def _markdown_inline_html(text: str) -> str:
@@ -78,14 +82,15 @@ def _reader_markdown_as_html(text: str) -> str:
     return "\n".join(result)
 
 
-def _reader_markdown_fetch(url: str, timeout: int) -> str:
+def _reader_markdown_fetch(url: str, timeout: int, *, retry_transient: bool = False) -> str:
     """Fetch reader markdown, retrying a cached challenge only for Chiikawa."""
     # The unmodified canonical URL is intentionally requested without
     # X-No-Cache: Jina's canonical cache is often the only copy that survives
     # an origin-side Cloudflare challenge.  Only the cache-busted target asks
     # the reader to refresh its cache.
     targets: list[tuple[str, bool]] = [(url, False)]
-    if (urllib.parse.urlparse(url).hostname or "") == "chiikawa-info.jp":
+    chiikawa_source = urllib.parse.urlparse(url).hostname == "chiikawa-info.jp"
+    if chiikawa_source:
         separator = "&" if "?" in url else "?"
         fresh = f"{url}{separator}chara_radar={int(time.time())}"
         targets.extend(((fresh, True), (url, False)))
@@ -93,6 +98,13 @@ def _reader_markdown_fetch(url: str, timeout: int) -> str:
             targets.append((url[:-len("index.html")], False))
         if url.startswith("https://"):
             targets.append(("http://" + url[len("https://"):], False))
+    retry_index = len(targets)
+    if retry_transient and chiikawa_source:
+        # A failed reader response can be cached for the first refresh target.
+        # Give the same official page one independent lookup for this audit.
+        targets.append((f"{url}{separator}chara_radar={time.time_ns()}", False))
+    transient_failure = False
+    terminal_failure = False
     for attempt, (target, no_cache) in enumerate(targets):
         reader_url = READER_PROXY + target
         try:
@@ -103,16 +115,30 @@ def _reader_markdown_fetch(url: str, timeout: int) -> str:
             response = requests.get(
                 reader_url,
                 headers=headers,
-                timeout=max(timeout, 45),
+                timeout=min(timeout, 20) if attempt == retry_index else max(timeout, 45),
             )
-            if 200 <= response.status_code < 400:
+            status = response.status_code
+            if 200 <= status < 400:
                 result = response.content[:500000].decode("utf-8", "replace")
-                if result.strip() and not _is_unusable_reader_page(result):
+                challenge = _is_challenge_page(result)
+                terminal = _is_terminal_reader_page(result)
+                if result.strip() and not challenge and not terminal:
                     return _reader_markdown_as_html(result)
+                transient_failure |= challenge
+                terminal_failure |= terminal
+            elif status in {408, 500, 502, 503, 504}:
+                transient_failure = True
+            elif status in {404, 410}:
+                terminal_failure = True
+        except requests.exceptions.Timeout:
+            transient_failure = True
         except Exception:
             pass
-        if attempt < len(targets) - 1:
-            time.sleep(2 * (attempt + 1))
+        next_attempt = attempt + 1
+        if next_attempt == retry_index and (terminal_failure or not transient_failure):
+            break
+        if next_attempt < len(targets):
+            time.sleep(2 * next_attempt)
     return ""
 
 
@@ -266,8 +292,12 @@ def check_url(url, timeout=20, return_text=False):
 
     # 被擋或失敗 → reader 代理 fallback（代理回純文字，當作可達且取得內容）
     if blocked:
-        if (urllib.parse.urlparse(net_url).hostname or "") == "chiikawa-info.jp":
-            markdown_html = _reader_markdown_fetch(net_url, timeout)
+        source = urllib.parse.urlparse(net_url)
+        if source.hostname == "chiikawa-info.jp":
+            if source.path == "/ck_sushi.html":
+                markdown_html = _reader_markdown_fetch(net_url, timeout, retry_transient=True)
+            else:
+                markdown_html = _reader_markdown_fetch(net_url, timeout)
             if markdown_html:
                 cached_text = markdown_html if return_text else ""
                 _CHECK_CACHE[cache_key] = (True, 200, cached_text)
@@ -290,7 +320,7 @@ def check_url(url, timeout=20, return_text=False):
     return pack(False, code)
 
 
-def fetch_html(url, timeout=20):
+def fetch_html(url, timeout=20, *, retry_transient=False):
     """取得頁面原始 HTML（含 <meta og:>）字串；被 bot 防護擋住或失敗時，改用 reader 代理
     並要求回 HTML 格式（X-Return-Format: html，保留 meta tag 供 regex 解析）。失敗回 ''。"""
     if not url:
@@ -308,8 +338,8 @@ def fetch_html(url, timeout=20):
         # Chiikawa's challenge is reproduced by the reader's HTML renderer.
         # Its markdown renderer is independently cached and remains usable;
         # convert that structured text back to lightweight compatible HTML.
-        if (urllib.parse.urlparse(url).hostname or "") == "chiikawa-info.jp":
-            return _reader_markdown_fetch(url, timeout)
+        if urllib.parse.urlparse(url).hostname == "chiikawa-info.jp":
+            return _reader_markdown_fetch(url, timeout, retry_transient=retry_transient)
         try:
             response = requests.get(
                 READER_PROXY + url,

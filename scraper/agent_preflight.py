@@ -143,6 +143,7 @@ def main() -> int:
                 f"events={metrics.get('eventCount')} "
                 f"pending={metrics.get('pendingArticleCount')} "
                 f"failures={metrics.get('extractionFailureCount')} "
+                f"rss_failures={metrics.get('rssSourceFailureCount', 0)} "
                 f"key_rotations={metrics.get('keyRotationCount')}"
             )
             if status not in {"healthy", "limited"}:

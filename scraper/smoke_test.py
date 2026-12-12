@@ -2471,6 +2471,32 @@ check("Chiikawa Park Halloween官方頁結構化",
       (park_event["city"], park_event["startDate"], park_event["endDate"], park_event["sourceType"]),
       ("Tokyo", "2026-09-25", "2026-10-31", "official_site"))
 
+park_winter_promotion_sample = """
+期間限定グリーティング 2026年12月26日(土)より開催
+2027年1月13日(水)までの期間限定
+新商品のご紹介 2026年12月18日(金)より順次発売
+購入特典 フラッグな全身ぬいぐるみバッジ
+2026年12月26日(土)より、「ちいかわパーク」にて、1会計につき、税込10,000円以上
+お買い上げいただいたお客様を対象に、「フラッグなみんなの全身ぬいぐるみバッジ(全8種)」をランダムでプレゼント。
+〖前半〗2026年12月26日(土)～2027年3月31日(水)
+〖後半〗2027年4月1日(木)～2027年6月30日(水)
+"""
+park_winter_gift = official_sources._chiikawa_park_winter_gift_event_from_text(
+    park_winter_promotion_sample, correct_city=scrape.correct_city, today="2026-12-12",
+)
+check("吉伊卡哇樂園滿額贈採兩期活動日期",
+      (park_winter_gift["startDate"], park_winter_gift["endDate"],
+       park_winter_gift["city"], park_winter_gift["needReservation"]),
+      ("2026-12-26", "2027-06-30", "Tokyo", True))
+check("吉伊卡哇樂園滿額贈有核准的繁中顯示",
+      display_zh.event_display_errors(display_zh.apply_event_display(park_winter_gift)), [])
+check("僅有見面活動與新品時不生成滿額贈",
+      official_sources._chiikawa_park_winter_gift_event_from_text(
+          park_winter_promotion_sample.split("購入特典")[0], today="2026-12-12"), None)
+check("吉伊卡哇樂園滿額贈不恢復過期活動",
+      official_sources._chiikawa_park_winter_gift_event_from_text(
+          park_winter_promotion_sample, today="2027-07-01"), None)
+
 pokemon_payload = {"results": [{
     "model": "goods", "type": "body", "pokecen": 1,
     "title": "ハロウィンをテーマにしたグッズ「Pokémon Magic Hour Illusion!」が、ポケモンセンターに登場！",
@@ -3096,6 +3122,39 @@ with (
     scrape.run(["miffy"])
 check("模擬執行不觸碰正式翻譯待辦且空執行生成空清單",
       staged_media.call_args_list, [mock.call(scrape.TODAY, [])])
+check("超出每日額度的候選保留原始標題、來源與品牌供核對",
+      [(item["brand"], item["title"], bool(item["url"])) for item in captured_metrics[0]["unattemptedArticles"]],
+      [("miffy", "ミッフィー期間限定候補8", True), ("miffy", "ミッフィー期間限定候補9", True)])
+
+rss_limit_response = scrape.requests.Response()
+rss_limit_response.status_code = 429
+rss_limit_response.headers["Retry-After"] = "2"
+rss_ok_response = mock.Mock(content=b"<rss><channel/></rss>")
+with mock.patch.object(scrape.requests, "get", side_effect=[rss_limit_response, rss_ok_response]) as fetch, \
+        mock.patch.object(scrape.time, "sleep") as pause:
+    check("新聞來源短暫限流後只重試一次，合法空資料仍是成功",
+          (scrape.fetch_rss("ちいかわ", False), fetch.call_count, pause.call_args.args), ([], 2, (2,)))
+rss_limit_response.headers["Retry-After"] = "3600"
+with mock.patch.object(scrape.requests, "get", return_value=rss_limit_response) as fetch:
+    try:
+        scrape.fetch_rss("ちいかわ", False)
+    except scrape.RSSFetchError as error:
+        limited_feed = str(error)
+    else:
+        limited_feed = "missing error"
+    check("長時間限流保留失敗訊號並尊重 Retry-After", (limited_feed, fetch.call_count), ("HTTP 429", 1))
+failed_rss_metrics = {
+    "runDate": "2026-12-12", "rssSourceFailures": [{"brand": "chiikawa", "locale": "JP", "reason": "HTTP 429"}],
+}
+failed_rss_health = write_health.build_health([], {"date": "2026-12-12"}, failed_rss_metrics)
+check("新聞來源抓取失敗即使待處理歸零也維持 limited",
+      (failed_rss_health["status"], failed_rss_health["metrics"]["rssSourceFailureCount"]), ("limited", 1))
+with (mock.patch.object(verify_links, "_CHECK_CACHE", {}),
+      mock.patch.object(verify_links, "_raw_fetch", return_value=(False, 403, "")),
+      mock.patch.object(verify_links, "_reader_markdown_fetch", return_value="むちゃうま!!ちいかわ寿司") as retry_reader):
+    check("吉伊卡哇壽司官方總表遇防爬時啟用有限重抓",
+          (verify_links.check_url("https://chiikawa-info.jp/ck_sushi.html#new_chitose-2026-11-27"),
+           retry_reader.call_args.kwargs), ((True, 200), {"retry_transient": True}))
 metric_brand = captured_metrics[0]["brands"]["miffy"]
 check("單品牌處理上限留下可見積壓而不標記processed",
       (
@@ -3449,6 +3508,34 @@ check("Reader terminal 404 rejected", vl._is_unusable_reader_page(
 check("Reader terminal 410 rejected", vl._is_unusable_reader_page(
     "Warning: Target URL returned error 410: Gone"
 ), True)
+magical_store_url = "https://chiikawa-info.jp/magical_s.html"
+cached_store_challenge = mock.Mock(status_code=200, content=b"Title: Just a moment...")
+valid_magical_store = mock.Mock(
+    status_code=200,
+    content="## まじかるちいかわストア(常設店)\n### まじかるちいかわストア名古屋パルコ店".encode(),
+)
+with (
+    mock.patch.object(vl, "_raw_fetch", return_value=(False, 403, "")),
+    mock.patch.object(vl, "_polite_wait"),
+    mock.patch.object(vl.time, "sleep"),
+    mock.patch.object(vl.requests, "get", side_effect=[cached_store_challenge] * 4 + [valid_magical_store]) as get,
+):
+    magical_page = vl.fetch_html(magical_store_url, timeout=30, retry_transient=True)
+    check("Chiikawa store audit retries a cached reader challenge once",
+          ([store.name for store in audit_chiikawa_stores.extract_info_permanent_stores(magical_page)],
+           get.call_count, get.call_args.kwargs["timeout"]),
+          (["まじかるちいかわストア名古屋パルコ店"], 5, 20))
+gone_magical_store = mock.Mock(
+    status_code=200, content=b"Warning: Target URL returned error 410: Gone",
+)
+with (
+    mock.patch.object(vl, "_raw_fetch", return_value=(False, 403, "")),
+    mock.patch.object(vl, "_polite_wait"),
+    mock.patch.object(vl.time, "sleep"),
+    mock.patch.object(vl.requests, "get", side_effect=[cached_store_challenge] * 3 + [gone_magical_store]) as get,
+):
+    check("Chiikawa store audit does not retry a permanently unavailable listing",
+          (vl.fetch_html(magical_store_url, retry_transient=True), get.call_count), ("", 4))
 check("Reader rate warning with cached content remains usable", vl._is_unusable_reader_page(
     "Warning: Target URL returned error 429: Too Many Requests\n## Current official schedule"
 ), False)
@@ -3996,6 +4083,59 @@ check("池袋陽光城聖誕見面會及工作坊不計入限定商品情報",
       audit_official_coverage.audit_candidates(
           [megatokyo_holiday], ignored_pages=audit_official_coverage.IGNORED_OFFICIAL_PAGES,
       )[0].status, "ignored")
+
+clinic_index = audit_chiikawa_subpages.CLINIC_INDEX_URL
+clinic_link = audit_chiikawa_subpages.ChiikawaLink(clinic_index, "ちいかわクリニック")
+clinic_child = audit_chiikawa_subpages.CLINIC_VENUE_URLS["umeda"]
+clinic_published = {
+    url: [slug] for slug, url in audit_chiikawa_subpages.CLINIC_VENUE_URLS.items()
+    if slug != "umeda"
+}
+clinic_ended_title = "<title>ちいかわクリニック 大阪梅田(2026/11/27(金)～12/9(水))</title>"
+with mock.patch.object(audit_chiikawa_subpages, "fetch_html", side_effect={
+    clinic_index: "<title>ちいかわクリニック 第1弾＆第2弾</title>",
+    clinic_child: clinic_ended_title,
+}.get) as clinic_fetch:
+    clinic_details = audit_chiikawa_subpages.fetch_review_details([clinic_link], clinic_published)
+    check("診所總頁稽核只補抓未有資料的官方分會場",
+          [entry.args[0] for entry in clinic_fetch.call_args_list], [clinic_index, clinic_child])
+clinic_row = audit_chiikawa_subpages.audit_links(
+    [clinic_link], clinic_published, details_by_url=clinic_details, today="2026-12-12")[0]
+check("診所總頁其餘現行活動齊全時，已結束的會場不算缺漏",
+      (clinic_row.status, len(clinic_row.event_ids)), ("parsed", len(clinic_published)))
+for clinic_detail, clinic_risk in ((clinic_ended_title.replace("12/9", "12/12"), "high"), ("", "low")):
+    clinic_row = audit_chiikawa_subpages.audit_links(
+        [clinic_link], clinic_published, details_by_url={clinic_child: clinic_detail}, today="2026-12-12")[0]
+    check("未發布的診所會場仍待查，僅按可核實的日期判風險 " + clinic_risk,
+          (clinic_row.status, clinic_row.risk), ("needs_review", clinic_risk))
+
+pocket_release = """
+全国5箇所で『ちいかわぽけっと POP UP STORE』を開催
+開催期間・場所
+＜東京＞ 2026年12月19日（土）〜2027年1月17日（日）10:00〜20:00 西武池袋本店 1階 特設会場（明治通り側）
+＜仙台＞ 2026年12月25日（金）〜2027年1月11日（月・祝）10:00〜20:00 仙台PARCO1/5F PARCO FACTORY SENDAI
+＜大阪＞ 2026年12月26日（土）〜2027年1月12日（火）10:30〜20:30 天王寺ミオ 本館6F ミオラボ
+＜名古屋＞ 2027年1月16日（土）〜2027年1月31日（日）10:00〜20:00 名古屋PARCO 西館8F イベントスペース
+＜福岡＞ 2027年1月29日（金）〜2027年2月14日（日）10:00〜19:00 博多マルイ 7F イベントスペース
+※販売商品、各会場の入場について公式ページをご確認ください。
+"""
+pocket_tour = official_sources._chiikawa_pocket_tour_events_from_text(pocket_release, today="2026-12-12")
+check("吉伊卡哇袋著走五站各用主辦方的實體會場檔期", [
+    (row["city"], row["startDate"], row["endDate"]) for row in pocket_tour
+], [
+    ("Tokyo", "2026-12-19", "2027-01-17"), ("Sendai", "2026-12-25", "2027-01-11"),
+    ("Osaka", "2026-12-26", "2027-01-12"), ("Nagoya", "2027-01-16", "2027-01-31"),
+    ("Fukuoka", "2027-01-29", "2027-02-14"),
+])
+check("袋著走檔期缺列時不套用整個巡迴日期", official_sources._chiikawa_pocket_tour_events_from_text(
+    pocket_release.replace("2026年12月25日（金）", "2026年12月下旬"), today="2026-12-12"), [])
+check("袋著走逐站依結束日過濾", [row["city"] for row in
+    official_sources._chiikawa_pocket_tour_events_from_text(pocket_release, today="2027-01-18")],
+    ["Nagoya", "Fukuoka"])
+check("袋著走五站繁中譯文可發布且互不蓋掉", (
+    [display_zh.event_display_errors(display_zh.apply_event_display(row)) for row in pocket_tour],
+    scrape.dedup_events(pocket_tour)[1],
+), ([[], [], [], [], []], 0))
 
 print(f"\n{'=' * 40}\n結果：{_passed} 通過、{_failed} 失敗")
 sys.exit(1 if _failed else 0)

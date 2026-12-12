@@ -359,6 +359,8 @@ def main() -> int:
             parser.exit(1, f"ERROR Cannot read media translation batch: {type(exc).__name__}\n")
         except ValueError as exc:
             parser.exit(1, f"ERROR {exc}\n")
+        processed = scrape.load_processed()
+        rows = [row for row in rows if row["sourceTitle"] not in processed]
         if args.format == "json":
             print(json.dumps(rows[:args.limit] if args.limit else rows, ensure_ascii=False, indent=2))
         else:

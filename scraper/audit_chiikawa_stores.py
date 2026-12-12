@@ -259,7 +259,7 @@ def _dedupe(stores: list[OfficialStore]) -> list[OfficialStore]:
 def fetch_official_stores(timeout: int = 30) -> list[OfficialStore]:
     stores: list[OfficialStore] = []
     for url in INFO_SECTION_URLS:
-        page = fetch_html(url, timeout=timeout)
+        page = fetch_html(url, timeout=timeout, retry_transient=True)
         if not page:
             raise RuntimeError(f"could not fetch {url}")
         parsed = extract_info_permanent_stores(page)

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T05:43:24+00:00",
+  "updatedAt": "2026-12-12T12:43:40+00:00",
   "sources": {
     "domain:nownews.com": {
       "confirmed": 22,
@@ -336,34 +336,34 @@
     },
     "domain:pokemonhubs.com": {
       "confirmed": 3,
-      "rejected": 6,
+      "rejected": 7,
       "uncertain": 0,
-      "crossChecked": 12,
-      "score": 15,
+      "crossChecked": 14,
+      "score": 5,
       "label": "pokemonhubs.com",
       "kind": "news",
       "host": "pokemonhubs.com",
       "handle": "",
       "firstSeen": "2026-06-11",
-      "lastReviewed": "2026-11-18",
+      "lastReviewed": "2026-12-12",
       "lastOutcome": "rejected",
-      "notes": "Original explicitly Japan Crocs channels, no Taipei Center sale; apparel out of scope. Official atmos product launch corroborates footwear.",
+      "notes": "報導彙整日本寶可夢中心的商品。御三家玩偶在 po-7870b3 已有官方資料，未有台北販售證據。",
       "byBrand": {
         "pokemon": {
           "confirmed": 3,
-          "rejected": 6,
+          "rejected": 7,
           "uncertain": 0,
-          "crossChecked": 12,
-          "score": 15
+          "crossChecked": 14,
+          "score": 5
         }
       },
       "byType": {
         "new_product": {
           "confirmed": 3,
-          "rejected": 4,
+          "rejected": 5,
           "uncertain": 0,
-          "crossChecked": 9,
-          "score": 37
+          "crossChecked": 11,
+          "score": 26
         },
         "popup": {
           "confirmed": 0,
@@ -390,10 +390,10 @@
         },
         "jp": {
           "confirmed": 0,
-          "rejected": 1,
+          "rejected": 2,
           "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
+          "crossChecked": 4,
+          "score": 36
         }
       },
       "history": [
@@ -486,6 +486,16 @@
           "eventId": "po-a31b0c",
           "evidenceCount": 1,
           "notes": "Original explicitly Japan Crocs channels, no Taipei Center sale; apparel out of scope. Official atmos product launch corroborates footwear."
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "rejected",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "JP",
+          "eventId": "po-47e4ab",
+          "evidenceCount": 2,
+          "notes": "報導彙整日本寶可夢中心的商品。御三家玩偶在 po-7870b3 已有官方資料，未有台北販售證據。"
         }
       ]
     },
@@ -3872,19 +3882,19 @@
       ]
     },
     "domain:walkerland.com.tw": {
-      "confirmed": 0,
+      "confirmed": 1,
       "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 1,
-      "score": 41,
+      "crossChecked": 3,
+      "score": 52,
       "label": "walkerland.com.tw",
       "kind": "site",
       "host": "walkerland.com.tw",
       "handle": "",
       "firstSeen": "2026-08-21",
-      "lastReviewed": "2026-08-21",
-      "lastOutcome": "rejected",
-      "notes": "Broad exhibition roundup duplicated existing official CHIIKAWA DAYS coverage and used wrong dates",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "confirmed",
+      "notes": "與既有忠孝復興站寶可夢快閃的地址、日期與促銷吻合，沿用既有卡片。",
       "byBrand": {
         "chiikawa": {
           "confirmed": 0,
@@ -3892,6 +3902,13 @@
           "uncertain": 0,
           "crossChecked": 1,
           "score": 41
+        },
+        "pokemon": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 2,
+          "score": 61
         }
       },
       "byType": {
@@ -3901,15 +3918,22 @@
           "uncertain": 0,
           "crossChecked": 1,
           "score": 41
+        },
+        "popup": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 2,
+          "score": 61
         }
       },
       "byCountry": {
         "tw": {
-          "confirmed": 0,
+          "confirmed": 1,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
+          "crossChecked": 3,
+          "score": 52
         }
       },
       "history": [
@@ -3922,6 +3946,16 @@
           "eventId": "ch-e9c452",
           "evidenceCount": 1,
           "notes": "Broad exhibition roundup duplicated existing official CHIIKAWA DAYS coverage and used wrong dates"
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-ddac70",
+          "evidenceCount": 2,
+          "notes": "與既有忠孝復興站寶可夢快閃的地址、日期與促銷吻合，沿用既有卡片。"
         }
       ]
     },
@@ -4848,26 +4882,26 @@
       ]
     },
     "domain:n.yam.com": {
-      "confirmed": 0,
+      "confirmed": 1,
       "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 0,
-      "score": 41,
+      "crossChecked": 2,
+      "score": 50,
       "label": "n.yam.com",
       "kind": "site",
       "host": "n.yam.com",
       "handle": "",
       "firstSeen": "2026-11-06",
-      "lastReviewed": "2026-11-06",
-      "lastOutcome": "rejected",
-      "notes": "Original full article has no standalone Pokemon popup details; organizer page search consulted but full fetch403 and reader unavailable, so no independent corroboration counted.",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "confirmed",
+      "notes": "新光三越與緯來資料確認台北門市 11 月 21 日開賣。公開卡片沿用已核實的商場來源。",
       "byBrand": {
         "pokemon": {
-          "confirmed": 0,
+          "confirmed": 1,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 0,
-          "score": 41
+          "crossChecked": 2,
+          "score": 50
         }
       },
       "byType": {
@@ -4877,15 +4911,22 @@
           "uncertain": 0,
           "crossChecked": 0,
           "score": 41
+        },
+        "new_product": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 2,
+          "score": 61
         }
       },
       "byCountry": {
         "tw": {
-          "confirmed": 0,
+          "confirmed": 1,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 0,
-          "score": 41
+          "crossChecked": 2,
+          "score": 50
         }
       },
       "history": [
@@ -4898,6 +4939,16 @@
           "eventId": "po-2ab8b2",
           "evidenceCount": 0,
           "notes": "Original full article has no standalone Pokemon popup details; organizer page search consulted but full fetch403 and reader unavailable, so no independent corroboration counted."
+        },
+        {
+          "date": "2026-12-12",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-taipei-holiday-helpers-20261121",
+          "evidenceCount": 2,
+          "notes": "新光三越與緯來資料確認台北門市 11 月 21 日開賣。公開卡片沿用已核實的商場來源。"
         }
       ]
     },
@@ -5659,6 +5710,60 @@
           "eventId": "ch-8046ef",
           "evidenceCount": 2,
           "notes": "主辦方列台北南港 LaLaport 6 樓 1/22 至 1/31，台灣官方社群另有入場抽選公告。"
+        }
+      ]
+    },
+    "domain:upmedia.mg": {
+      "confirmed": 0,
+      "rejected": 1,
+      "uncertain": 0,
+      "crossChecked": 1,
+      "score": 41,
+      "label": "upmedia.mg",
+      "kind": "site",
+      "host": "upmedia.mg",
+      "handle": "",
+      "firstSeen": "2026-12-12",
+      "lastReviewed": "2026-12-12",
+      "lastOutcome": "rejected",
+      "notes": "原頁拒絕存取。RSS 標題為巡迴總覽，主辦新聞稿所列八站皆分別有既有資料。",
+      "byBrand": {
+        "pokemon": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 41
+        }
+      },
+      "byType": {
+        "popup": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 41
+        }
+      },
+      "byCountry": {
+        "tw": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 41
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-12",
+          "outcome": "rejected",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-0ae310",
+          "evidenceCount": 1,
+          "notes": "原頁拒絕存取。RSS 標題為巡迴總覽，主辦新聞稿所列八站皆分別有既有資料。"
         }
       ]
     }

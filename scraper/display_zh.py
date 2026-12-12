@@ -33,9 +33,54 @@ SIMPLIFIED_DISPLAY_RE = re.compile(
     r"钥饮厅预约购赠实场点结网链馆广后个种线华万两页历时对从仅于并该况]"
 )
 
+_POCKET_TOUR_FIFTH_SUMMARY_ZH = (
+    "現場販售白雪公主造型布偶、馬戲團主題壓克力立牌與野餐系列貼紙。"
+    "部分日期須事前透過 LINE 申請入場號碼牌。"
+)
+_POCKET_TOUR_TAGS_ZH = ["吉伊卡哇", "吉伊卡哇袋著走", "快閃店", "限定周邊"]
+
 # Future structured-source translations may be added here only under the exact
 # source fingerprint printed by the scraper. Never key an override by ID alone.
 STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
+    "c74bfdfc0523f33238fa": {
+        "titleZh": "吉伊卡哇袋著走第五彈快閃店｜東京池袋",
+        "locationNameZh": "西武池袋本店 1 樓特設會場（靠明治通）",
+        "summaryZh": _POCKET_TOUR_FIFTH_SUMMARY_ZH,
+        "tags": _POCKET_TOUR_TAGS_ZH,
+    },
+    "91ccce7a3171c71a7c1f": {
+        "titleZh": "吉伊卡哇袋著走第五彈快閃店｜仙台",
+        "locationNameZh": "仙台 PARCO 1 館 5 樓 PARCO FACTORY SENDAI",
+        "summaryZh": _POCKET_TOUR_FIFTH_SUMMARY_ZH,
+        "tags": _POCKET_TOUR_TAGS_ZH,
+    },
+    "d01733e8f2fc6f2ced57": {
+        "titleZh": "吉伊卡哇袋著走第五彈快閃店｜大阪天王寺",
+        "locationNameZh": "天王寺 MIO 本館 6 樓 MIO Lab",
+        "summaryZh": _POCKET_TOUR_FIFTH_SUMMARY_ZH,
+        "tags": _POCKET_TOUR_TAGS_ZH,
+    },
+    "3245b517e34a170e679f": {
+        "titleZh": "吉伊卡哇袋著走第五彈快閃店｜名古屋",
+        "locationNameZh": "名古屋 PARCO 西館 8 樓活動會場",
+        "summaryZh": _POCKET_TOUR_FIFTH_SUMMARY_ZH,
+        "tags": _POCKET_TOUR_TAGS_ZH,
+    },
+    "8eb524edb897e5765e60": {
+        "titleZh": "吉伊卡哇袋著走第五彈快閃店｜福岡博多",
+        "locationNameZh": "博多丸井百貨 7 樓活動會場",
+        "summaryZh": _POCKET_TOUR_FIFTH_SUMMARY_ZH,
+        "tags": _POCKET_TOUR_TAGS_ZH,
+    },
+    "82127cd163b8cafdfc16": {
+        "titleZh": "東京池袋吉伊卡哇樂園｜滿額贈絨毛徽章",
+        "locationNameZh": "東京池袋 Sunshine City Annex 1 樓園內商店",
+        "summaryZh": (
+            "在園內商店單筆消費含稅滿 10,000 日圓，隨機贈一枚手持小旗的角色絨毛徽章。"
+            "分兩期各推出四款，每期送完為止。入園需事先購票。"
+        ),
+        "tags": ["吉伊卡哇", "東京池袋", "滿額贈", "絨毛徽章"],
+    },
     "600eec0fbd3e5c89296f": {
         "titleZh": "寶可夢樹果農場系列｜皮卡丘玩偶與周邊",
         "locationNameZh": "日本寶可夢中心門市",
