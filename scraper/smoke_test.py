@@ -651,13 +651,6 @@ store_lint_fixture = {
             {"name": "Pokemon", "officialName": "公式 Pokemon", "area": "東京", "country": "JP"},
         ]}],
     },
-    "chiikawa": {
-        "sourceUrls": sorted(data_lint.STORE_SOURCE_URLS["chiikawa"]),
-        "sourceCheckedAt": "2026-10-23",
-        "groups": [{"label": "test", "stores": [
-            {"name": "Chiikawa", "officialName": "公式 Chiikawa", "area": "東京", "country": "JP"},
-        ]}],
-    },
     "miffy": {
         "sourceUrl": "https://dickbruna.jp/shop/",
         "sourceCheckedAt": "2026-10-23",
@@ -3144,11 +3137,29 @@ with mock.patch.object(scrape.requests, "get", return_value=rss_limit_response) 
         limited_feed = "missing error"
     check("長時間限流保留失敗訊號並尊重 Retry-After", (limited_feed, fetch.call_count), ("HTTP 429", 1))
 failed_rss_metrics = {
-    "runDate": "2026-12-12", "rssSourceFailures": [{"brand": "chiikawa", "locale": "JP", "reason": "HTTP 429"}],
+    "runDate": "2026-12-12", "rssSourceFailures": [{"brand": "pokemon", "locale": "JP", "reason": "HTTP 429"}],
 }
 failed_rss_health = write_health.build_health([], {"date": "2026-12-12"}, failed_rss_metrics)
 check("新聞來源抓取失敗即使待處理歸零也維持 limited",
       (failed_rss_health["status"], failed_rss_health["metrics"]["rssSourceFailureCount"]), ("limited", 1))
+retired_rss_metrics = {
+    "runDate": "2026-12-12", "rssSourceFailures": [{"brand": "chiikawa", "locale": "JP", "reason": "HTTP 429"}],
+    "structuredSourceFailures": ["chiikawa"],
+}
+retired_rss_health = write_health.build_health([], {"date": "2026-12-12"}, retired_rss_metrics)
+check("舊吉伊卡哇來源失敗不列入現行兩品牌健康紀錄",
+      (retired_rss_health["status"], set(retired_rss_health["brands"]), retired_rss_health["metrics"]["rssSourceFailureCount"],
+       retired_rss_health["metrics"]["structuredSourceFailureCount"]), ("healthy", {"miffy", "pokemon"}, 0, 0))
+check("常設店稽核拒絕已停用品牌",
+      "stores.json inactive brands: chiikawa" in data_lint.store_data_errors({"chiikawa": {}}), True)
+with mock.patch.object(scrape, "load_env", side_effect=AssertionError):
+    try:
+        scrape.run(["chiikawa"])
+    except ValueError:
+        inactive_brand_rejected = True
+    else:
+        inactive_brand_rejected = False
+check("直接呼叫抓取停用品牌會在讀取環境前拒絕", inactive_brand_rejected, True)
 with (mock.patch.object(verify_links, "_CHECK_CACHE", {}),
       mock.patch.object(verify_links, "_raw_fetch", return_value=(False, 403, "")),
       mock.patch.object(verify_links, "_reader_markdown_fetch", return_value="むちゃうま!!ちいかわ寿司") as retry_reader):

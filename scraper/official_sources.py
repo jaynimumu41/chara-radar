@@ -19,6 +19,7 @@ from email.utils import format_datetime
 from urllib.parse import urljoin
 
 import requests
+from active_brands import ACTIVE_BRANDS
 from verify_links import (  # 抓頁；被 bot 防護擋住時自動改用 reader 代理硬取
     _is_unusable_reader_page,
     _polite_wait,
@@ -29,15 +30,10 @@ from verify_links import (  # 抓頁；被 bot 防護擋住時自動改用 reade
 PRTIMES_KEYWORD = {
     "miffy":    "ミッフィー",
     "pokemon":  "ポケモンセンター",
-    "chiikawa": "ちいかわ",
-    "sanrio":   "サンリオ",
 }
 TITLE_MUST_INCLUDE = {
     "miffy":    ["ミッフィー", "miffy"],
     "pokemon":  ["ポケモン", "pokemon"],
-    "chiikawa": ["ちいかわ"],
-    "sanrio":   ["サンリオ", "ハローキティ", "クロミ", "シナモロール",
-                 "ポムポムプリン", "マイメロ"],
 }
 
 _REL_DATE = re.compile(r"（(20\d{2})年(\d{1,2})月(\d{1,2})日")
@@ -2447,13 +2443,13 @@ def fetch_miffy_events(extract_dates, correct_city, max_articles=16, fresh_days=
 
 # 官方來源總入口：PR TIMES（待萃取 item）+ 之後新增來源在這裡串接
 def fetch_official(brand: str) -> list[dict]:
-    return fetch_prtimes(brand)
+    return fetch_prtimes(brand) if brand in ACTIVE_BRANDS else []
 
 
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    for b in ["miffy", "pokemon", "chiikawa", "sanrio"]:
+    for b in ACTIVE_BRANDS:
         print(f"\n=== {b} ===")
         for it in fetch_official(b):
             print(f"  [{it['pubDate'][:16] or 'no-date'}] {it['title'][:60]}")

@@ -1,7 +1,7 @@
 # Codex 交接：把每日資料驗證自動化（agent 級多方驗證）
 
 > 寫給接手的 coding agent（codex）。你是冷啟動，沒有先前對話記憶，本檔自足。
-> 目前目標品牌：Pokémon / Miffy / Chiikawa，地區：日本＋台灣。Sanrio 暫停，見第 13 節。
+> 目前只追蹤日本與台灣的 Pokémon 和 Miffy。停用品牌見第 13 節。
 > **最高原則：準確 > 覆蓋。寧可漏，不可放錯／重複／過期／不符類型的資料。**
 
 ---
@@ -10,7 +10,7 @@
 
 建立一個**每天自動執行的 agent 驗證流程**，對 `data/events.json` 做「手動級多方查證」——
 補日期、剔除已過期、合併重複、刪掉不符類型（見面會／純展覽／量販上架）——
-**取代目前純 Python 排程做不到的語言級判斷**。Sanrio 暫停後，重點戰場是剩餘三品牌的「新聞段」資料。
+**補上 Python 排程做不到的語言級判斷**，優先核對 Pokémon 與 Miffy 的新聞候選。
 
 為什麼需要你：見第 4 節。你要複製的驗證演算法：見第 5 節（最重要）。
 
@@ -18,11 +18,11 @@
 
 ## 1. 專案概況
 
-- **目的**：自動蒐集 Pokémon／Miffy／Chiikawa 在日本＋台灣的快閃／特展／新品／限定餐飲情報，翻成中文，每天更新。
+- 自動蒐集 Pokémon 與 Miffy 在日本、台灣的快閃、特展現場商品、門市新品和限定餐飲，每日更新繁中資料。
 - **線上**：https://jaynimumu41.github.io/chara-radar/ （GitHub Pages，手機可看）
 - **Repo**：`jaynimumu41/chara-radar`（**公開**，main 為 Pages 來源）
 - **本機路徑**：`C:\Users\USER\Documents\claude\chara-radar`
-- **目前狀態**：Sanrio 暫停；最新資料量請以 `data/events.json` 為準。2026-06-17 更新後為 69 筆（Chiikawa 42、Miffy 13、Pokémon 14）。
+- 2026-12-12 停止追蹤吉伊卡哇。現行資料量以 `data/events.json` 為準。
 
 ---
 
@@ -32,7 +32,7 @@
 
 | 管線 | 來源 | 用 AI? | 品質 | 程式 |
 | -- | -- | -- | -- | -- |
-| **結構化官方頁** | 吉伊卡哇 `chiikawa-info.jp/pus.html`＋官方首頁卡片＋`p26/mck_scpus/index.html` 電影 POP UP 多會場頁、寶可夢 `oneheart65.net` 出張所排程＋`pokemon-cafe.jp`＋台灣官方商品頁 `tw.portal-pokemon.com/goods/`、Miffy `dickbruna.jp/event/`＋`dickbruna.jp/news/` 指定活動＋Kiddy Land / miffy style 站內搜尋 | 否（regex+模板） | **已達手動品質；另有官方 coverage audit 找漏接子頁** | `scraper/official_sources.py` / `scraper/audit_chiikawa_subpages.py` / `scraper/audit_official_coverage.py` |
+| **結構化官方頁** | 寶可夢 `oneheart65.net` 出張所排程、`pokemon-cafe.jp`、日本和台灣官方商品頁、Miffy `dickbruna.jp/event/`、`dickbruna.jp/news/`、Kiddy Land 與 miffy style 店頭公告 | 否（regex+模板） | 官方覆蓋稽核可追查漏抓的活動 | `scraper/official_sources.py` / `scraper/audit_official_coverage.py` |
 | **新聞段** | PR TIMES 關鍵字、Google News RSS（日＋中） | 是（Gemini 萃取） | **品質不穩，你的主戰場** | `scraper/scrape.py` |
 
 - 三麗鷗**沒有**可解析的結構化官方頁（`sanrio.co.jp` 503／JS 動態／REST 空，已確認不可行），且全靠新聞段＋Gemini，品質最弱；目前已暫停預設抓取與前端顯示。
@@ -68,8 +68,7 @@
   4. **類型不符**：見面會／握手會／LIVE SHOW／純展覽無商品被當活動收。
   5. **籠統低質**：「新商品續々登場」這類無地點無檔期綜述。
 
-**注意**：結構化 3 品牌（吉伊卡哇/寶可夢/Miffy 官方排程）已達手動品質。
-每日 agent 重點是剩餘 `sourceType == "official_social"` 且來源網域**非**可信清單的新聞段資料。
+每日 agent 優先核對寶可夢和米飛兔的次要來源，以及當日暫緩發布的繁中候選。
 
 ---
 
@@ -84,7 +83,7 @@
 - 來源網域**不在**可信清單 `TRUSTED_DATE_DOMAINS`（見 `scrape.py`；日期沒被程式驗證過）。
 - `type == "campaign"`（最容易混入展覽／見面會）。
 - 標題籠統（含「新商品登場」「新作グッズ」「續々」「大集合」等無檔期訊號）。
-- 結構化來源（chiikawa-info / oneheart65 / tw.portal-pokemon / dickbruna / kiddyland）若日期完整 → **可信，略過**。
+- 結構化來源（oneheart65 / tw.portal-pokemon / dickbruna / kiddyland）若日期完整，可略過個別複查。
 - 例外：`popup` / `cafe` / `campaign` 若有 `startDate` 但沒有 `endDate`，即使是結構化官方來源，也要進驗證隊列查是否其實有明確期間。
 
 ### 5.2 對每一筆，用 WebSearch + WebFetch 多方查證
@@ -153,7 +152,7 @@ python smoke_test.py      # 目前 53 項，exit 0 = 全過
 涵蓋：城市/場館/年份/彙整/日期擷取/過期判定/去重。
 **你新增任何規則，務必同步補一個正例＋一個「不可誤殺」反例。**
 另有 `python verify_links.py` 可稽核所有 sourceUrl 連得過去（不花配額）。
-Chiikawa 官方首頁子頁 coverage 可用 `python scraper/audit_chiikawa_subpages.py --format markdown` 稽核；`needs_review` 不代表可直接入庫，需人工確認或補結構化 parser。
+現行官方覆蓋可用 `python scraper/audit_official_coverage.py --format summary --fail-on-review` 稽核。遇到 `needs_review` 時先核對來源並檢查解析規則。
 
 ---
 
@@ -211,13 +210,11 @@ automation 的職責不是再跑一次爬蟲，而是依第 5 節對高風險筆
 
 ---
 
-## 13. Sanrio 暫停狀態
+## 13. 停用品牌
 
-- 2026-06-05 起 Sanrio 暫停，目的是節省 Gemini 與 agent 驗證時間，避免新聞段再污染。
-- `scraper/scrape.py` 的 `DEFAULT_BRANDS` 只保留 `miffy`, `pokemon`, `chiikawa`。
-- 前端品牌 filter 與 manifest 已移除 Sanrio；`data/events.json` 與 `data/stores.json` 也不保留 Sanrio 資料。
-- `scraper/data_lint.py` 會把 Sanrio 殘留視為錯誤，避免排程或人工誤加回來。
-- 如要恢復 Sanrio，需明確重開：恢復前端 filter、stores、`DEFAULT_BRANDS`，並先解決新聞段驗證成本。
+- Sanrio 自 2026-06-05 暫停，吉伊卡哇自 2026-12-12 停止追蹤。以下章節中的舊資料量與舊作法供查閱歷史。
+- `scraper/active_brands.py` 集中定義 `miffy` 與 `pokemon`。新聞抓取、翻譯待辦、發布資料和常設店稽核均使用現行品牌範圍。
+- `scraper/data_lint.py` 會擋下已停用品牌的活動、常設店、今日新增統計與公開健康資料。
 
 ---
 

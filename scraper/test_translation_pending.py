@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import tempfile
@@ -15,12 +16,12 @@ import translation_pending
 
 TODAY = "2026-12-11"
 EVENT = {
-    "id": "ch-52c857",
-    "brand": "chiikawa",
+    "id": "mi-52c857",
+    "brand": "miffy",
     "type": "popup",
     "country": "JP",
     "city": "Nara",
-    "title": "ちいかわ POPUP STORE",
+    "title": "miffy style POP UP STORE",
     "locationName": "近鉄百貨店 奈良店",
     "startDate": "2026-12-18",
     "endDate": "2027-01-04",
@@ -47,26 +48,35 @@ class MediaTranslationPendingTest(unittest.TestCase):
         return output.getvalue().strip()
 
     def test_exact_identity_is_preserved_without_unverified_display(self):
-        second_venue = dict(EVENT, id="ch-ac936a", locationName="京都髙島屋")
+        second_venue = dict(EVENT, id="mi-ac936a", locationName="京都髙島屋")
         self.write([
             dict(EVENT, titleZh="未審稿", displaySourceHash="old", unexpected="ignored"),
-            dict(EVENT, id="ch-ffd14a"),
+            dict(EVENT, id="mi-ffd14a"),
             second_venue,
             dict(EVENT, sourceUrl="https://www.google.com/search?q=popup"),
+            dict(EVENT, brand="chiikawa", id="ch-ffd14a"),
         ])
         rows, marker = translation_pending.read_pending(TODAY, path=self.path)
         self.assertEqual(rows, [EVENT, second_venue])
-        self.assertIn(f"date={TODAY} staged=2 cap=39", marker)
+        self.assertIn(f"date={TODAY} staged=2 cap=26", marker)
         self.assertEqual(translation_pending.read_pending("2026-12-12", path=self.path), ([], None))
 
     def test_batch_rotation_and_cap(self):
         self.write([dict(EVENT, sourceUrl=f"https://example.com/{number}") for number in range(41)])
         rows, _ = translation_pending.read_pending(TODAY, path=self.path)
-        self.assertEqual(len(rows), 39)
+        self.assertEqual(len(rows), 26)
         self.write([])
         rows, marker = translation_pending.read_pending(TODAY, path=self.path)
         self.assertEqual(rows, [])
         self.assertIn("staged=0", marker)
+
+    def test_previous_batch_retains_its_marker_and_hides_retired_rows(self):
+        retired = dict(EVENT, brand="chiikawa", id="ch-old")
+        raw = json.dumps({"date": TODAY, "events": [EVENT, retired]}).encode("utf-8")
+        self.path.write_bytes(raw)
+        rows, marker = translation_pending.read_pending(TODAY, path=self.path)
+        self.assertEqual(rows, [EVENT])
+        self.assertEqual(marker, f"media_translation_pending date={TODAY} staged=2 cap=39 digest={hashlib.sha256(raw).hexdigest()}")
 
     def test_only_latest_completed_attempt_can_supply_rows(self):
         marker = self.write([EVENT])

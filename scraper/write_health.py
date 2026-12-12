@@ -73,9 +73,17 @@ def build_health(
     source_failures = run_metrics.get("structuredSourceFailures", [])
     if not isinstance(source_failures, list):
         source_failures = []
+    source_failures = [
+        source for source in source_failures
+        if isinstance(source, str) and source.split("-", 1)[0] in scrape.DEFAULT_BRANDS
+    ]
     rss_failures = run_metrics.get("rssSourceFailures", [])
     if not isinstance(rss_failures, list):
         rss_failures = []
+    rss_failures = [
+        source for source in rss_failures
+        if isinstance(source, dict) and source.get("brand") in scrape.DEFAULT_BRANDS
+    ]
     candidates = agent_verify_candidates.build_candidates(events)
     ai_unavailable = bool(run_metrics.get("aiUnavailable", False))
     rate_limited = bool(run_metrics.get("rateLimited", False))

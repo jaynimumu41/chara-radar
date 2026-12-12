@@ -10,7 +10,7 @@
 
 用法：
   python scrape.py              # 抓取全部品牌
-  python scrape.py --brand chiikawa
+  python scrape.py --brand pokemon
 """
 
 import argparse
@@ -32,18 +32,11 @@ from urllib.parse import urlparse
 
 import requests
 
+from active_brands import ACTIVE_BRANDS, MAX_ARTICLES_PER_BRAND
 from display_zh import apply_event_display, carry_event_display, event_display_errors
 from translation_pending import write_pending
 from verify_links import check_url, page_mentions  # 存檔前驗證來源連結：連得過去 + 內容與品牌相關
-from official_sources import (fetch_official, fetch_chiikawa_popups,
-                              coalesce_chiikawa_official_popups,
-                              fetch_chiikawa_campaign_popups, fetch_chiikawa_clinic,
-                              fetch_chiikawa_sushi_popups,
-                              fetch_chiikawa_park_events,
-                              fetch_chiikawa_mogumogu,
-                              fetch_chiikawa_movie_goods,
-                              fetch_chiikawa_movie_popups,
-                              fetch_pokemon_popups, fetch_pokemon_cafe_events,
+from official_sources import (fetch_official, fetch_pokemon_popups, fetch_pokemon_cafe_events,
                               fetch_pokemon_store_events,
                               fetch_pokemon_jp_goods,
                               fetch_pokemon_tw_goods,
@@ -72,7 +65,7 @@ def taipei_today(now: datetime | None = None) -> str:
 
 
 TODAY = taipei_today()
-MAX_PER_BRAND = 13  # 每品牌單次最多用 AI 判斷幾筆（控制速度與額度）
+MAX_PER_BRAND = MAX_ARTICLES_PER_BRAND  # 空出的額度可供其他啟用品牌使用
 
 
 def new_run_metrics(brands: list[str], official_only: bool, backend) -> dict:
@@ -133,14 +126,6 @@ RSS_QUERIES = {
         ("ミッフィー グッズ OR ポップアップ OR カフェ OR 期間限定", False),
         ("miffy style OR ミッフィースタイル OR キデイランド ミッフィー 発売 OR フェア", False),
         ("Miffy 米飛 台灣 OR 台北 OR 台中 快閃 OR 展覧", True),
-    ],
-    "chiikawa": [
-        ("ちいかわ グッズ OR ポップアップ OR カフェ OR イベント OR 発売", False),
-        ("吉伊卡哇 台灣 OR 台北 快閃 OR 新品", True),
-    ],
-    "sanrio": [
-        ("サンリオ ポップアップ OR 新商品 OR カフェ OR イベント OR 期間限定", False),
-        ("三麗鷗 台灣 OR 台北 OR 高雄 快閃 OR 新品 OR 活動", True),
     ],
 }
 
@@ -236,9 +221,7 @@ def correct_city(*texts) -> str | None:
                     return city
     return None
 
-# 預設抓取的品牌與順序。Sanrio 先暫停：新聞/Gemini 來源品質不穩，
-# 會吃掉最多 agent 驗證時間；保留常數讓日後可用 --brand sanrio 手動復查。
-DEFAULT_BRANDS = ["miffy", "pokemon", "chiikawa"]
+DEFAULT_BRANDS = list(ACTIVE_BRANDS)
 
 # 標題含這些字 → 在打 AI 之前就先丟掉（明顯不是「專程去逛」的目標，省 API 額度）
 NOISE_KEYWORDS = [
@@ -1421,6 +1404,9 @@ def build_update_diff(previous: list[dict], current: list[dict], *,
         new_events.append(ev)
 
     counts = {brand: 0 for brand in DEFAULT_BRANDS}
+    present_brands = {event.get("brand") for snapshot in (previous, current) for event in snapshot}
+    for brand in sorted(BRAND_LABELS.keys() & present_brands):
+        counts.setdefault(brand, 0)
     for ev in new_events:
         brand = ev.get("brand", "")
         if brand in counts:
@@ -3226,9 +3212,11 @@ def extract_event(rotator: "KeyRotator", brand: str, item: dict) -> dict | None:
 
 def run(brands: list[str], official_only: bool = False):
     global _REJECTED
+    unsupported = set(brands).difference(ACTIVE_BRANDS)
+    if unsupported:
+        raise ValueError(f"Inactive scraper brands: {', '.join(sorted(unsupported))}")
     _REJECTED = load_rejected()
-    env = load_env()
-    backend = None if official_only else detect_ai_backend(env)
+    backend = None if official_only else detect_ai_backend(load_env())
     metrics = new_run_metrics(brands, official_only, backend)
     rotator = None
     if backend:
@@ -3240,38 +3228,12 @@ def run(brands: list[str], official_only: bool = False):
         reason = "指定 --official-only" if official_only else "找不到 API Key"
         print(f"ℹ️  {reason}；仍會更新結構化官方來源，媒體新聞留待有 Key 時處理。")
 
-    events = load_events()
+    events = [event for event in load_events() if event.get("brand") in ACTIVE_BRANDS]
     previous_events, baseline_date = load_published_baseline(events)
+    previous_events = [event for event in previous_events if event.get("brand") in ACTIVE_BRANDS]
 
     # ── 結構化官方來源（零 Gemini）：直接解析官方排程頁產生成品情報，每次跑都用官方最新版
     #    覆蓋同來源 URL 的舊資料；過期的由後面的 clean_events 自動移除。 ──────────────
-    if "chiikawa" in brands:
-        try:
-            structured_raw = (
-                fetch_chiikawa_popups(correct_city=correct_city)
-                + fetch_chiikawa_campaign_popups(correct_city=correct_city)
-                + fetch_chiikawa_sushi_popups(correct_city=correct_city)
-                + fetch_chiikawa_clinic()
-                + fetch_chiikawa_park_events(correct_city=correct_city)
-                + fetch_chiikawa_mogumogu(correct_city=correct_city)
-                + fetch_chiikawa_movie_goods(correct_city=correct_city)
-                + fetch_chiikawa_movie_popups(correct_city=correct_city)
-            )
-            structured, _, _ = translated_events_only(
-                coalesce_chiikawa_official_popups(structured_raw), events, "吉伊卡哇官方來源", metrics
-            )
-            if structured:
-                surls = {e["sourceUrl"] for e in structured}
-                events = replace_in_place(
-                    events,
-                    structured,
-                    lambda e: e.get("sourceUrl") in surls,
-                )
-                print(f"🏛️  吉伊卡哇官方排程/店鋪（結構化，免 AI）→ {len(structured)} 筆現行")
-                save_events(events)
-        except Exception as e:
-            metrics["structuredSourceFailures"].append("chiikawa")
-            print(f"    ⚠️  吉伊卡哇結構化來源失敗（略過）：{e}")
     if "pokemon" in brands:
         try:
             cafe_raw = fetch_pokemon_cafe_events(correct_city=correct_city)
@@ -3599,7 +3561,7 @@ def run(brands: list[str], official_only: bool = False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--brand", choices=list(BRAND_LABELS.keys()))
+    parser.add_argument("--brand", choices=ACTIVE_BRANDS)
     parser.add_argument("--official-only", action="store_true",
                         help="Update structured official sources without using AI keys.")
     args = parser.parse_args()

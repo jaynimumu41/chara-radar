@@ -14,9 +14,6 @@
   --miffy: #2d70b7;
   --miffy-ink: #23588e;
   --miffy-bg: #edf6ff;
-  --chiikawa: #c65e7d;
-  --chiikawa-ink: #8f3d59;
-  --chiikawa-bg: #fff0f4;
   --urgent: #c54447;
   --urgent-bg: #fff0f0;
   --reservation: #7a54a2;
@@ -396,7 +393,11 @@ summary:focus-visible {
 
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metrics-grid.store-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .metric {
@@ -414,7 +415,8 @@ summary:focus-visible {
   transition: background 0.16s ease, box-shadow 0.16s ease;
 }
 
-.metric:last-child {
+.metric:last-child,
+.store-metrics .metric:nth-child(3) {
   border-right: 0;
 }
 
@@ -446,11 +448,6 @@ summary:focus-visible {
 .metric-miffy.active {
   background: var(--miffy-bg);
   box-shadow: inset 0 0 0 2px rgba(45, 112, 183, 0.14);
-}
-
-.metric-chiikawa.active {
-  background: var(--chiikawa-bg);
-  box-shadow: inset 0 0 0 2px rgba(198, 94, 125, 0.14);
 }
 
 .metric::before {
@@ -505,10 +502,6 @@ summary:focus-visible {
   background: var(--miffy);
 }
 
-.metric-chiikawa::before {
-  background: var(--chiikawa);
-}
-
 .metric-value {
   font-size: 30px;
   font-variant-numeric: tabular-nums;
@@ -539,14 +532,9 @@ summary:focus-visible {
 
 .brand-filters {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.brand-filters::-webkit-scrollbar {
-  display: none;
 }
 
 .brand-pill {
@@ -579,10 +567,6 @@ summary:focus-visible {
   background: #f8fbff;
 }
 
-.brand-pill[data-brand="chiikawa"]:not(.active) {
-  background: #fff9fb;
-}
-
 .brand-pill.active {
   border-color: #242a32;
   background: #242a32;
@@ -599,12 +583,6 @@ summary:focus-visible {
   border-color: #9dc6ee;
   background: var(--miffy-bg);
   color: var(--miffy-ink);
-}
-
-.brand-pill[data-brand="chiikawa"].active {
-  border-color: #ebb5c5;
-  background: var(--chiikawa-bg);
-  color: var(--chiikawa-ink);
 }
 
 .brand-dot {
@@ -627,10 +605,6 @@ summary:focus-visible {
   background: var(--miffy);
 }
 
-.brand-dot-chiikawa {
-  background: var(--chiikawa);
-}
-
 .brand-filter-count {
   min-width: 21px;
   padding: 0 5px;
@@ -648,8 +622,7 @@ summary:focus-visible {
 }
 
 .brand-pill[data-brand="pokemon"].active .brand-filter-count,
-.brand-pill[data-brand="miffy"].active .brand-filter-count,
-.brand-pill[data-brand="chiikawa"].active .brand-filter-count {
+.brand-pill[data-brand="miffy"].active .brand-filter-count {
   background: rgba(24, 28, 34, 0.08);
 }
 
@@ -766,12 +739,6 @@ summary:focus-visible {
   color: var(--miffy-ink);
 }
 
-.today-chiikawa {
-  border-color: #efc0ce;
-  background: var(--chiikawa-bg);
-  color: var(--chiikawa-ink);
-}
-
 .events-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -809,10 +776,6 @@ summary:focus-visible {
 
 .event-card[data-brand="miffy"] {
   --brand-color: var(--miffy);
-}
-
-.event-card[data-brand="chiikawa"] {
-  --brand-color: var(--chiikawa);
 }
 
 .event-card:hover {
@@ -863,11 +826,6 @@ summary:focus-visible {
 .badge-brand-miffy {
   background: var(--miffy-bg);
   color: var(--miffy-ink);
-}
-
-.badge-brand-chiikawa {
-  background: var(--chiikawa-bg);
-  color: var(--chiikawa-ink);
 }
 
 .badge-type {
@@ -1371,20 +1329,16 @@ summary:focus-visible {
     margin-top: 22px;
   }
 
-  .metrics-grid {
+  .metrics-grid:not(.store-metrics) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .metric {
+  .metrics-grid:not(.store-metrics) .metric:nth-child(-n + 2) {
     border-bottom: 1px solid var(--border);
   }
 
-  .metric:nth-child(2n) {
+  .metrics-grid:not(.store-metrics) .metric:nth-child(2n) {
     border-right: 0;
-  }
-
-  .metric:nth-last-child(-n + 2) {
-    border-bottom: 0;
   }
 
   .events-grid {
@@ -1472,19 +1426,10 @@ summary:focus-visible {
     padding: 12px;
   }
 
-  .brand-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: visible;
-  }
-
   .brand-pill {
-    min-width: 0;
-  }
-
-  .brand-pill > span:nth-child(2) {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex: 1 0 auto;
+    padding: 0 4px;
+    gap: 3px;
   }
 
   .results-head {

@@ -7,9 +7,9 @@ language-level judgement that Python/Gemini cannot safely do.
 Core rule: accuracy over coverage. It is better to remove a doubtful record than
 to keep a wrong, duplicate, expired, or out-of-scope record.
 
-Sanrio is paused for now to save verification time. The active brands are
-Pokemon, Miffy, and Chiikawa. Do not add Sanrio records back during the daily
-automation unless a human explicitly re-enables the brand.
+Pokémon and Miffy are the only active brands. Chiikawa and Sanrio remain
+inactive. Skip their collection, candidates, store and coverage audits, and
+publication, including when reviewing older snapshots or run logs.
 
 ## Schedule
 
@@ -38,14 +38,15 @@ and report the reason if preflight or lint fails.
 
 Read `data/health.json` after preflight. Report `pendingArticleCount`,
 `extractionFailureCount`, `structuredSourceFailureCount`, `rssSourceFailureCount`, key count/rotations,
-and per-brand `capReached` values. A `limited` run is not automatically wrong:
+and per-brand `capReached` values for Pokémon and Miffy. A `limited` run is not automatically wrong:
 verify its pending/retry signals and continue the audit. Never expose key values;
 the health file intentionally contains counts only.
 When an RSS feed fails, the pending count covers only the feeds that were read.
 Use the current-date ignored `scraper/run_metrics.json` to see which feed failed
 and the exact titles/URLs in `unattemptedArticles`. Older pending articles are
 listed as `unattempted_rss` in their dated scrape log. A queue from a partial
-fetch covers the available feeds only.
+fetch covers the available feeds only. Exclude inactive-brand failures and
+backlog from the current coverage report.
 
 The daily diff must use the latest public snapshot whose `last_updated` date is
 strictly earlier than today's Asia/Taipei date. Never accept a same-day manual
@@ -81,20 +82,7 @@ add or correct its exact source-fingerprint mapping in `scraper/display_zh.py`
 and add a smoke regression; never key the mapping by event ID alone, and do not
 patch only the generated JSON.
 
-5. Chiikawa official homepage subpage audit:
-
-```powershell
-$env:PYTHONIOENCODING='utf-8'
-& 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\audit_chiikawa_subpages.py --format markdown
-```
-
-Treat `needs_review` rows as official-source coverage gaps. A high-risk row
-means the page appears to contain dates, venue/location signals, and collectible
-or store/cafe signals, so check it before concluding the daily data is complete.
-Do not add it automatically; either add a structured parser, mark it explicitly
-out of scope in the auditor, or leave it as an open risk in the daily note.
-
-6. Pokemon / Miffy official coverage audit:
+5. Pokémon and Miffy official coverage audit:
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
@@ -107,13 +95,12 @@ page, a broad schedule page, a store-entry notice, or out of scope. If it has a
 clear JP/TW physical venue, date range, and goods/store/cafe signal, add or fix
 a structured parser before reporting that official coverage is clean.
 
-7. Permanent-store coverage audits:
+6. Permanent-store coverage audits:
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 & 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\audit_pokemon_stores.py --format summary --fail-on-review
 & 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\audit_miffy_stores.py --format summary --fail-on-review
-& 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' scraper\audit_chiikawa_stores.py --format summary --fail-on-review
 ```
 
 These compare every local `officialName` with the current official physical-shop
@@ -140,7 +127,7 @@ For each high-risk candidate:
    reading dates; those sidebars can contain other events and will corrupt the
    period.
 5. Confirm all of these:
-   - Brand is one of Pokemon, Miffy, Chiikawa.
+   - Brand is Pokémon or Miffy.
    - Location is in Japan or Taiwan.
    - It is one of the accepted four classes: popup/store event, physical-store
      new product sale, event-limited goods, or limited cafe/menu.
@@ -150,16 +137,8 @@ For each high-risk candidate:
      Treat a blank city on one side as still duplicate-prone when the venue text
      and complete date range clearly match.
 
-Chiikawa official structured sources include `chiikawa-info.jp/pus.html`,
-`chiikawa-info.jp/` homepage cards, `chiikawa-info.jp/p26/mck_scpus/index.html`
-movie POP UP venue schedules, and `chiikawamogumogu.jp` shop pages.
-Do not assume the Chiikawa official index is fully covered: use
-`audit_chiikawa_subpages.py` to find any `p26/.../index.html` page not currently
-represented by `events.json`, then audit whether `official_sources.py` already
-parses it or add a structured parser.
-Permanent or semi-permanent shop openings such as `ちいかわベビーカステラ` should
-use `type=store`; an empty `endDate` is expected when the source presents an
-opening date rather than a limited run.
+Permanent shop openings can use `type=store` with an empty `endDate` when the
+source presents an opening date without a limited run.
 
 Taiwan Pokemon Center goods need special handling. Official goods pages are
 often incomplete for Taiwan, while the first public signal may be a news article
@@ -233,8 +212,8 @@ expiry, add a stable URL fragment to `scraper/rejected.json` under
   `scraper/rejected.json`; when verification changes source trust, also edit
   `data/source_reputation.json` via `scraper/source_reputation.py record`.
 - Preserve event field names and JSON formatting.
-- Do not modify the structured official-source pipeline for Chiikawa, Pokemon,
-  or Miffy unless a separate task explicitly asks for it.
+- Do not modify the structured official-source pipelines unless a separate
+  task explicitly asks for it.
 - Write a local daily audit note to
   `scraper/logs/agent-verify-YYYY-MM-DD.md`. This directory is gitignored, so do
   not stage the log. Include:

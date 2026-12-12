@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T12:43:40+00:00",
+  "updatedAt": "2026-12-12T12:55:21+00:00",
   "sources": {
     "domain:nownews.com": {
       "confirmed": 22,
-      "rejected": 4,
+      "rejected": 3,
       "uncertain": 0,
-      "crossChecked": 28,
+      "crossChecked": 27,
       "score": 95,
       "label": "nownews.com",
       "kind": "news",
@@ -23,13 +23,6 @@
           "uncertain": 0,
           "crossChecked": 27,
           "score": 95
-        },
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
         }
       },
       "byType": {
@@ -47,27 +40,27 @@
           "crossChecked": 3,
           "score": 34
         },
-        "popup": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 4,
-          "score": 54
-        },
         "store": {
           "confirmed": 0,
           "rejected": 1,
           "uncertain": 0,
           "crossChecked": 2,
           "score": 43
+        },
+        "popup": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 3,
+          "score": 63
         }
       },
       "byCountry": {
         "tw": {
           "confirmed": 22,
-          "rejected": 4,
+          "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 28,
+          "crossChecked": 27,
           "score": 95
         }
       },
@@ -171,16 +164,6 @@
           "eventId": "po-25daa5",
           "evidenceCount": 0,
           "notes": "Kept under Taiwan Pokemon Center goods policy after 2026-07-09 review: the article text explicitly states Taiwan Pokemon Center scope, the 博士助手皮卡丘 product, and the delayed in-store sale date of 2026-07-18; no conflicting official source was found, but no independent corroboration was available."
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "TW",
-          "eventId": "ch-ad53ae",
-          "evidenceCount": 1,
-          "notes": "Duplicate of structured official Taichung POP UP STORE record"
         },
         {
           "date": "2026-08-21",
@@ -520,10 +503,10 @@
     },
     "domain:chiba-tv.com": {
       "confirmed": 1,
-      "rejected": 2,
+      "rejected": 0,
       "uncertain": 0,
       "crossChecked": 1,
-      "score": 37,
+      "score": 59,
       "label": "chiba-tv.com",
       "kind": "site",
       "host": "chiba-tv.com",
@@ -533,13 +516,6 @@
       "lastOutcome": "confirmed",
       "notes": "Matched official Kiddy Land event page for same Tokyo Station limited release and sale date.",
       "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 28
-        },
         "miffy": {
           "confirmed": 1,
           "rejected": 0,
@@ -551,42 +527,22 @@
       "byType": {
         "new_product": {
           "confirmed": 1,
-          "rejected": 2,
+          "rejected": 0,
           "uncertain": 0,
           "crossChecked": 1,
-          "score": 37
+          "score": 59
         }
       },
       "byCountry": {
         "jp": {
           "confirmed": 1,
-          "rejected": 2,
+          "rejected": 0,
           "uncertain": 0,
           "crossChecked": 1,
-          "score": 37
+          "score": 59
         }
       },
       "history": [
-        {
-          "date": "2026-06-13",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-9ef8a0",
-          "evidenceCount": 0,
-          "notes": "Generic merchandise article with no physical venue; removed as out-of-scope new_product."
-        },
-        {
-          "date": "2026-06-14",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-04fe9b",
-          "evidenceCount": 0,
-          "notes": "Generic merchandise article with no physical venue; removed as out-of-scope new_product."
-        },
         {
           "date": "2026-06-28",
           "outcome": "confirmed",
@@ -600,10 +556,10 @@
       ]
     },
     "domain:news.yahoo.co.jp": {
-      "confirmed": 3,
-      "rejected": 16,
+      "confirmed": 1,
+      "rejected": 7,
       "uncertain": 0,
-      "crossChecked": 21,
+      "crossChecked": 11,
       "score": 5,
       "label": "news.yahoo.co.jp",
       "kind": "news",
@@ -614,13 +570,6 @@
       "lastOutcome": "rejected",
       "notes": "Duplicate of existing mi-b04e35 and structured alias mi-eb7bed. Operator news-356 and Dick Bruna 49311 confirm same Yokohama venue, 2026-11-06 to 12-08 and goods. Removed both aliases; retained original canonical ID with official source. Original Yahoo and reader inaccessible.",
       "byBrand": {
-        "chiikawa": {
-          "confirmed": 2,
-          "rejected": 9,
-          "uncertain": 0,
-          "crossChecked": 10,
-          "score": 5
-        },
         "miffy": {
           "confirmed": 1,
           "rejected": 6,
@@ -637,35 +586,21 @@
         }
       },
       "byType": {
-        "store": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
-        },
-        "new_product": {
-          "confirmed": 1,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 3,
-          "score": 41
-        },
         "cafe": {
           "confirmed": 0,
-          "rejected": 5,
+          "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 7,
-          "score": 5
+          "crossChecked": 5,
+          "score": 27
         },
         "popup": {
           "confirmed": 1,
-          "rejected": 7,
+          "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 8,
-          "score": 5
+          "crossChecked": 5,
+          "score": 34
         },
-        "campaign": {
+        "new_product": {
           "confirmed": 0,
           "rejected": 1,
           "uncertain": 0,
@@ -675,44 +610,14 @@
       },
       "byCountry": {
         "jp": {
-          "confirmed": 3,
-          "rejected": 16,
+          "confirmed": 1,
+          "rejected": 7,
           "uncertain": 0,
-          "crossChecked": 21,
+          "crossChecked": 11,
           "score": 5
         }
       },
       "history": [
-        {
-          "date": "2026-06-15",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-119d19",
-          "evidenceCount": 1,
-          "notes": "Matched official chiikawa-info.jp ck_land listing with 2026-06-19 opening date."
-        },
-        {
-          "date": "2026-06-18",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-2aff9a",
-          "evidenceCount": 0,
-          "notes": "Removed in 2026-06-18 agent verify: Yahoo/Inside article had no verifiable physical venue and did not meet physical-store scope."
-        },
-        {
-          "date": "2026-06-20",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-bc2d4d",
-          "evidenceCount": 1,
-          "notes": "Removed as duplicate of official chiikawa-info.jp LakeTown store record ch-119d19 with the same 2026-06-19 opening date."
-        },
         {
           "date": "2026-06-21",
           "outcome": "rejected",
@@ -722,66 +627,6 @@
           "eventId": "mi-67ed19",
           "evidenceCount": 0,
           "notes": "Roundup sweets article with no single physical venue; out of scope for CharaRadar."
-        },
-        {
-          "date": "2026-07-05",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-133d70",
-          "evidenceCount": 0,
-          "notes": "Removed under accuracy-over-coverage: Yahoo/Pia goods roundup gave only a 2026-07-24 launch signal and no authoritative page with an explicit event period was confirmed."
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-f12827",
-          "evidenceCount": 1,
-          "notes": "Duplicate secondary coverage of official Kura Sushi collaboration"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-c709d0",
-          "evidenceCount": 1,
-          "notes": "Duplicate secondary coverage of official Kura Sushi collaboration"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-7e2a69",
-          "evidenceCount": 1,
-          "notes": "Broad multi-venue aggregate without venue-specific structured rows"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-507505",
-          "evidenceCount": 1,
-          "notes": "Duplicate secondary coverage of official Kura Sushi collaboration"
-        },
-        {
-          "date": "2026-08-26",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-3b1251",
-          "evidenceCount": 1,
-          "notes": "Duplicate of the same Akita Topico popup retained from the company PR TIMES release; candidate also had wrong Tokyo city and missing venue"
         },
         {
           "date": "2026-08-29",
@@ -802,16 +647,6 @@
           "eventId": "mi-d8aaf2",
           "evidenceCount": 1,
           "notes": "Duplicate of existing PR TIMES Dick Bruna TABLE Abeno Harukas record mi-c23623"
-        },
-        {
-          "date": "2026-08-30",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-cf9b8b",
-          "evidenceCount": 1,
-          "notes": "Duplicate of existing official PR TIMES Akita Station Topico record ch-034d6e"
         },
         {
           "date": "2026-09-01",
@@ -852,16 +687,6 @@
           "eventId": "po-19d234",
           "evidenceCount": 1,
           "notes": "Accurate syndication, but duplicate of Pokemon official po-4307fc for Pokemon Timeless Adventure nemuru goods on 2026-09-05"
-        },
-        {
-          "date": "2026-10-23",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-22b7e6",
-          "evidenceCount": 2,
-          "notes": "Original Yahoo image page inaccessible after reader retry. ANA company launch release, purchase-limit release and ANA FESTA reservation confirm 10/23 store goods; replaced with company release; cleared Tokyo-only city."
         },
         {
           "date": "2026-10-29",
@@ -940,10 +765,10 @@
       ]
     },
     "domain:dtimes.jp": {
-      "confirmed": 2,
-      "rejected": 7,
+      "confirmed": 1,
+      "rejected": 6,
       "uncertain": 0,
-      "crossChecked": 13,
+      "crossChecked": 10,
       "score": 5,
       "label": "dtimes.jp",
       "kind": "news",
@@ -967,13 +792,6 @@
           "uncertain": 0,
           "crossChecked": 1,
           "score": 41
-        },
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 3,
-          "score": 52
         }
       },
       "byType": {
@@ -990,21 +808,14 @@
           "uncertain": 0,
           "crossChecked": 8,
           "score": 23
-        },
-        "popup": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 3,
-          "score": 52
         }
       },
       "byCountry": {
         "jp": {
-          "confirmed": 2,
-          "rejected": 7,
+          "confirmed": 1,
+          "rejected": 6,
           "uncertain": 0,
-          "crossChecked": 13,
+          "crossChecked": 10,
           "score": 5
         }
       },
@@ -1040,16 +851,6 @@
           "notes": "Accurate menu report but duplicate of existing official Huis Ten Bosch Miffy Halloween record mi-6e44af covering the identical 2026-09-18 to 2026-11-03 event, limited food, and goods"
         },
         {
-          "date": "2026-10-08",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-3fe5e3",
-          "evidenceCount": 2,
-          "notes": "Duplicate of the official Christmas Market event and generated with a false Tokyo Solamachi venue; official venue is Toyosuna Park in Chiba"
-        },
-        {
           "date": "2026-10-25",
           "outcome": "rejected",
           "brand": "miffy",
@@ -1058,16 +859,6 @@
           "eventId": "mi-e60d7b",
           "evidenceCount": 2,
           "notes": "Weekly audit 2026-10-25: duplicate of mi-378506 Tokyo dining event, not a separate venue. Dtimes and organizer PR TIMES 000000334.000086964 both specify BOX cafe&space Tokyo Solamachi, 2026-10-31 to 2027-01-24. Osaka remains separate."
-        },
-        {
-          "date": "2026-11-04",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-44466f",
-          "evidenceCount": 1,
-          "notes": "Grapestone official PR TIMES release confirms period, physical PARCO CITY venue and bags; corrected Tokyo city and brand-only venue. Original web and reader fetch inaccessible; authoritative full release checked."
         },
         {
           "date": "2026-11-06",
@@ -1165,222 +956,6 @@
         }
       ]
     },
-    "domain:supertaste.tvbs.com.tw": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 61,
-      "label": "supertaste.tvbs.com.tw",
-      "kind": "news",
-      "host": "supertaste.tvbs.com.tw",
-      "handle": "",
-      "firstSeen": "2026-06-22",
-      "lastReviewed": "2026-06-22",
-      "lastOutcome": "confirmed",
-      "notes": "Supertaste dates matched the Huashan official event calendar and the linked Ticket Plus ticket page for CHIIKAWA DAYS Taipei.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byCountry": {
-        "tw": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "history": [
-        {
-          "date": "2026-06-22",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "TW",
-          "eventId": "ch-da7c01",
-          "evidenceCount": 2,
-          "notes": "Supertaste dates matched the Huashan official event calendar and the linked Ticket Plus ticket page for CHIIKAWA DAYS Taipei."
-        }
-      ]
-    },
-    "domain:traicy.com": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 0,
-      "score": 39,
-      "label": "traicy.com",
-      "kind": "site",
-      "host": "traicy.com",
-      "handle": "",
-      "firstSeen": "2026-06-22",
-      "lastReviewed": "2026-06-22",
-      "lastOutcome": "rejected",
-      "notes": "Fresh article gave only an end date and no corroborating official source was found; removed as unverifiable/incomplete.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "history": [
-        {
-          "date": "2026-06-22",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-54881e",
-          "evidenceCount": 0,
-          "notes": "Fresh article gave only an end date and no corroborating official source was found; removed as unverifiable/incomplete."
-        }
-      ]
-    },
-    "domain:fukuishimbun.co.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 41,
-      "label": "fukuishimbun.co.jp",
-      "kind": "site",
-      "host": "fukuishimbun.co.jp",
-      "handle": "",
-      "firstSeen": "2026-06-22",
-      "lastReviewed": "2026-06-22",
-      "lastOutcome": "rejected",
-      "notes": "Removed as a duplicate of the existing Chiikawa Park anniversary record kept from another source with the same venue and 2026-07-28 to 2026-08-03 period.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byType": {
-        "campaign": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "history": [
-        {
-          "date": "2026-06-22",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-2e1355",
-          "evidenceCount": 1,
-          "notes": "Removed as a duplicate of the existing Chiikawa Park anniversary record kept from another source with the same venue and 2026-07-28 to 2026-08-03 period."
-        }
-      ]
-    },
-    "domain:parcocity.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 0,
-      "score": 39,
-      "label": "parcocity.jp",
-      "kind": "site",
-      "host": "parcocity.jp",
-      "handle": "",
-      "firstSeen": "2026-06-27",
-      "lastReviewed": "2026-06-27",
-      "lastOutcome": "rejected",
-      "notes": "Removed on 2026-06-27: record pointed only to generic PARCO CITY homepage and no verifiable page/search signal for the claimed シーサーのかき氷 period was found.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byType": {
-        "cafe": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "history": [
-        {
-          "date": "2026-06-27",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-d16fd8",
-          "evidenceCount": 0,
-          "notes": "Removed on 2026-06-27: record pointed only to generic PARCO CITY homepage and no verifiable page/search signal for the claimed シーサーのかき氷 period was found."
-        }
-      ]
-    },
     "domain:uptodate.tokyo": {
       "confirmed": 1,
       "rejected": 0,
@@ -1436,27 +1011,20 @@
       ]
     },
     "domain:collabo-cafe.com": {
-      "confirmed": 11,
-      "rejected": 17,
+      "confirmed": 0,
+      "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 33,
-      "score": 5,
+      "crossChecked": 1,
+      "score": 41,
       "label": "collabo-cafe.com",
       "kind": "site",
       "host": "collabo-cafe.com",
       "handle": "",
       "firstSeen": "2026-06-30",
-      "lastReviewed": "2026-11-16",
-      "lastOutcome": "confirmed",
-      "notes": "Codex official full-page verification 2026-11-16; official organizer schedule for all nine Flowering venues; clinic and Hanyu duplicate existing official records; sushi corrected airport venue and removed unsupported dining.",
+      "lastReviewed": "2026-08-21",
+      "lastOutcome": "rejected",
+      "notes": "Misclassified mass-retail product launch and not an accepted cafe event",
       "byBrand": {
-        "chiikawa": {
-          "confirmed": 11,
-          "rejected": 16,
-          "uncertain": 0,
-          "crossChecked": 32,
-          "score": 5
-        },
         "miffy": {
           "confirmed": 0,
           "rejected": 1,
@@ -1468,96 +1036,22 @@
       "byType": {
         "cafe": {
           "confirmed": 0,
-          "rejected": 6,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 7,
-          "score": 5
-        },
-        "popup": {
-          "confirmed": 9,
-          "rejected": 11,
-          "uncertain": 0,
-          "crossChecked": 24,
-          "score": 5
-        },
-        "new_product": {
-          "confirmed": 2,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 68
+          "crossChecked": 1,
+          "score": 41
         }
       },
       "byCountry": {
         "jp": {
-          "confirmed": 11,
-          "rejected": 17,
+          "confirmed": 0,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 33,
-          "score": 5
+          "crossChecked": 1,
+          "score": 41
         }
       },
       "history": [
-        {
-          "date": "2026-06-30",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-7fe414",
-          "evidenceCount": 0,
-          "notes": "Removed as out-of-scope mass-retail shake product page; no physical cafe venue or accepted popup/store signal."
-        },
-        {
-          "date": "2026-07-05",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-618644",
-          "evidenceCount": 1,
-          "notes": "Matched official chiikawa-info.jp Kyoto Takashimaya popup page with explicit 2026-07-08 to 2026-07-20 period and 7F venue."
-        },
-        {
-          "date": "2026-07-05",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-4f1855",
-          "evidenceCount": 1,
-          "notes": "Rejected after review against Panasonic special page: broad goods sale across market, land, theaters, and popups; no single cafe/menu or accepted venue-bounded event."
-        },
-        {
-          "date": "2026-07-19",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-176c02",
-          "evidenceCount": 1,
-          "notes": "Matched the official magical_s page: Perie Chiba 1F Street 1 event space, 2026-07-17 to 2026-07-28."
-        },
-        {
-          "date": "2026-07-21",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-fad6d6",
-          "evidenceCount": 1,
-          "notes": "Dates and popup confirmed by chiikawa-info.jp/ckbaby.html; replaced source with official page and removed unsupported cafe claim"
-        },
-        {
-          "date": "2026-07-29",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-2e1170",
-          "evidenceCount": 1,
-          "notes": "Kept after correction: Gray Parker Service release confirmed 2026-08-07 physical Okinawa store sales; not a cafe"
-        },
         {
           "date": "2026-08-21",
           "outcome": "rejected",
@@ -1567,241 +1061,24 @@
           "eventId": "mi-9b679b",
           "evidenceCount": 1,
           "notes": "Misclassified mass-retail product launch and not an accepted cafe event"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-8e2e46",
-          "evidenceCount": 1,
-          "notes": "Misclassified venue-less general product item"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-28a446",
-          "evidenceCount": 2,
-          "notes": "Chiikawa official page confirmed Entetsu venue and exact period"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-df22f4",
-          "evidenceCount": 1,
-          "notes": "Duplicate secondary coverage of official Kura Sushi collaboration"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-008cda",
-          "evidenceCount": 1,
-          "notes": "Duplicate of structured official Chubu Centrair POP UP STORE record"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-878f63",
-          "evidenceCount": 2,
-          "notes": "Chiikawa official page confirmed Maruhiro Kawagoe venue and exact period"
-        },
-        {
-          "date": "2026-08-23",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-971d31",
-          "evidenceCount": 3,
-          "notes": "Manufacturer and official shop pages show a July notebook product sold through nationwide stationery/online channels; no cafe or 2026-09-08 to 2026-10-05 event exists, so the candidate was out of scope and date-polluted."
-        },
-        {
-          "date": "2026-08-29",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-094516",
-          "evidenceCount": 1,
-          "notes": "Duplicate of official structured record ch-965712 for identical Kagoshima venue and dates; candidate also added unsupported collaboration-cafe claim"
-        },
-        {
-          "date": "2026-08-30",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-f127f5",
-          "evidenceCount": 2,
-          "notes": "Duplicate of official Chiikawa record ch-45dddd; unsupported theme-cafe claim absent from official and venue pages"
-        },
-        {
-          "date": "2026-09-01",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-e7461b",
-          "evidenceCount": 1,
-          "notes": "Dates and goods matched Chiikawa official magical store page; removed unsupported cafe tag and upgraded source"
-        },
-        {
-          "date": "2026-09-01",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-4538e3",
-          "evidenceCount": 2,
-          "notes": "Duplicate of official Future City Favore record ch-bc9a48; cafe claim unsupported"
-        },
-        {
-          "date": "2026-09-02",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-8102e4",
-          "evidenceCount": 1,
-          "notes": "United Arrows company release confirmed 2026-09-15 physical-store launch; corrected false cafe classification and polluted date range"
-        },
-        {
-          "date": "2026-09-02",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-7dfd81",
-          "evidenceCount": 1,
-          "notes": "Chiikawa official Oita page confirmed dates and venue; removed unsupported cafe claim"
-        },
-        {
-          "date": "2026-09-03",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-208ec5",
-          "evidenceCount": 2,
-          "notes": "Mixed two-venue roundup duplicated official Yagihashi and FKD Utsunomiya records and added unsupported cafe claim"
-        },
-        {
-          "date": "2026-09-14",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-fd1638",
-          "evidenceCount": 1,
-          "notes": "Duplicate of Chiikawa official ch-310b94 for Aeon Mall Niihama 2026-09-26 to 2026-10-12"
-        },
-        {
-          "date": "2026-09-28",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-82295a",
-          "evidenceCount": 1,
-          "notes": "Accurate popup dates but duplicate of official record ch-d1b68c; unsupported cafe claim"
-        },
-        {
-          "date": "2026-10-06",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-3f4f90",
-          "evidenceCount": 1,
-          "notes": "Duplicate of Chiikawa official record ch-3821ff for 2026-10-16 through 2026-11-03; secondary row also added an unsupported cafe claim"
-        },
-        {
-          "date": "2026-10-23",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-f55cd4",
-          "evidenceCount": 1,
-          "notes": "Duplicate official ch-650a2b Oita popup; no cafe supported."
-        },
-        {
-          "date": "2026-10-23",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-6cb20a",
-          "evidenceCount": 1,
-          "notes": "Chiikawa official Yokohama sushi popup confirms 10/22-11/01. Corrected concrete Sky Building 8F venue, removed unsupported food/cafe claim, upgraded official source."
-        },
-        {
-          "date": "2026-11-14",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-04e033",
-          "evidenceCount": 1,
-          "notes": "Duplicate official venue record"
-        },
-        {
-          "date": "2026-11-16",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-9d6dce",
-          "evidenceCount": 1,
-          "notes": "Codex official full-page verification 2026-11-16; official organizer schedule for all nine Flowering venues; clinic and Hanyu duplicate existing official records; sushi corrected airport venue and removed unsupported dining."
-        },
-        {
-          "date": "2026-11-16",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-2fc781",
-          "evidenceCount": 0,
-          "notes": "Codex official full-page verification 2026-11-16; official organizer schedule for all nine Flowering venues; clinic and Hanyu duplicate existing official records; sushi corrected airport venue and removed unsupported dining."
         }
       ]
     },
     "domain:prtimes.jp": {
-      "confirmed": 7,
-      "rejected": 8,
+      "confirmed": 3,
+      "rejected": 7,
       "uncertain": 0,
-      "crossChecked": 9,
-      "score": 21,
+      "crossChecked": 7,
+      "score": 5,
       "label": "prtimes.jp",
       "kind": "news",
       "host": "prtimes.jp",
       "handle": "",
       "firstSeen": "2026-07-01",
-      "lastReviewed": "2026-11-14",
+      "lastReviewed": "2026-11-12",
       "lastOutcome": "rejected",
-      "notes": "Manufacturer confirms broad music-retail launch; outside scoped destination-store goods",
+      "notes": "Original company release explicitly identifies marcs STORE as EC/online store; no physical popup. Removed and rejected stable URL.",
       "byBrand": {
-        "chiikawa": {
-          "confirmed": 3,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 53
-        },
         "miffy": {
           "confirmed": 3,
           "rejected": 7,
@@ -1811,13 +1088,6 @@
         }
       },
       "byType": {
-        "new_product": {
-          "confirmed": 2,
-          "rejected": 4,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 24
-        },
         "popup": {
           "confirmed": 1,
           "rejected": 4,
@@ -1825,19 +1095,19 @@
           "crossChecked": 4,
           "score": 21
         },
-        "store": {
-          "confirmed": 2,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 66
-        },
         "campaign": {
           "confirmed": 0,
           "rejected": 1,
           "uncertain": 0,
           "crossChecked": 2,
           "score": 43
+        },
+        "new_product": {
+          "confirmed": 1,
+          "rejected": 2,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 37
         },
         "cafe": {
           "confirmed": 1,
@@ -1849,31 +1119,14 @@
       },
       "byCountry": {
         "jp": {
-          "confirmed": 5,
-          "rejected": 9,
+          "confirmed": 3,
+          "rejected": 7,
           "uncertain": 0,
-          "crossChecked": 9,
+          "crossChecked": 7,
           "score": 5
-        },
-        "tw": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 57
         }
       },
       "history": [
-        {
-          "date": "2026-07-01",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-1e7fd2",
-          "evidenceCount": 0,
-          "notes": "Broad product launch with no physical venue; out of scope for events.json"
-        },
         {
           "date": "2026-08-04",
           "outcome": "rejected",
@@ -1883,16 +1136,6 @@
           "eventId": "mi-57b48b",
           "evidenceCount": 2,
           "notes": "Duplicate of existing structured Dick Bruna record mi-af2f79 for the same Sogo Yokohama event and period"
-        },
-        {
-          "date": "2026-08-05",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-6d9bb5",
-          "evidenceCount": 1,
-          "notes": "JR West SC official press release confirms Chiikawa Park Store at LUCUA SOUTH 11F, opening in November 2026; exact opening day remains TBD"
         },
         {
           "date": "2026-08-21",
@@ -1965,26 +1208,6 @@
           "notes": "Skater general retail curry tableware, no concrete in-scope physical venue or limited event."
         },
         {
-          "date": "2026-10-29",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "TW",
-          "eventId": "ch-654d03",
-          "evidenceCount": 0,
-          "notes": "OMOLABO official company release confirms permanent Taipei store, 2026-11-21 opening, Chifeng address, original goods and mandatory reservations. Corrected missing start/address/reservation. Direct authoritative source; no independent signal counted."
-        },
-        {
-          "date": "2026-10-29",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-888ed2",
-          "evidenceCount": 1,
-          "notes": "GPS company release explicitly lists 2026-11-06 sale at 16 permanent Chiikawa Land stores. Official Chiikawa Market product page independently confirms product/date. Added physical venues; other venues may start later."
-        },
-        {
           "date": "2026-11-09",
           "outcome": "confirmed",
           "brand": "miffy",
@@ -2003,16 +1226,6 @@
           "eventId": "mi-e86993",
           "evidenceCount": 0,
           "notes": "Original company release explicitly identifies marcs STORE as EC/online store; no physical popup. Removed and rejected stable URL."
-        },
-        {
-          "date": "2026-11-14",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-751ac2",
-          "evidenceCount": 0,
-          "notes": "Manufacturer confirms broad music-retail launch; outside scoped destination-store goods"
         }
       ]
     },
@@ -2067,195 +1280,6 @@
           "eventId": "mi-aa3188",
           "evidenceCount": 0,
           "notes": "Kept after correcting from reservation-open date to stay period 2026-07-30 through 2026-09-30"
-        }
-      ]
-    },
-    "domain:hira2.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 0,
-      "score": 39,
-      "label": "hira2.jp",
-      "kind": "site",
-      "host": "hira2.jp",
-      "handle": "",
-      "firstSeen": "2026-07-02",
-      "lastReviewed": "2026-07-02",
-      "lastOutcome": "rejected",
-      "notes": "Removed on 2026-07-02: fresh local article claimed 2026-07-10 to 2026-08-31 Kuzu Mall popup, but current official chiikawa-info.jp POP UP listings fetched by agent did not show the venue or period, so the record was treated as unverifiable.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "history": [
-        {
-          "date": "2026-07-02",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-a0896e",
-          "evidenceCount": 0,
-          "notes": "Removed on 2026-07-02: fresh local article claimed 2026-07-10 to 2026-08-31 Kuzu Mall popup, but current official chiikawa-info.jp POP UP listings fetched by agent did not show the venue or period, so the record was treated as unverifiable."
-        }
-      ]
-    },
-    "domain:eeo.today": {
-      "confirmed": 1,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 50,
-      "label": "eeo.today",
-      "kind": "site",
-      "host": "eeo.today",
-      "handle": "",
-      "firstSeen": "2026-07-03",
-      "lastReviewed": "2026-10-23",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate official ch-93a675 Christmas Market; Tokyo city is wrong (Chiba).",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
-        }
-      },
-      "byType": {
-        "cafe": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        },
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
-        }
-      },
-      "history": [
-        {
-          "date": "2026-07-03",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-06f647",
-          "evidenceCount": 1,
-          "notes": "Matched House Foods official CoCo壱番屋 campaign page with explicit 2026-07-16 to 2026-08-31 period and venue scope."
-        },
-        {
-          "date": "2026-10-23",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-dd9530",
-          "evidenceCount": 1,
-          "notes": "Duplicate official ch-93a675 Christmas Market; Tokyo city is wrong (Chiba)."
-        }
-      ]
-    },
-    "domain:lp.p.pia.jp": {
-      "confirmed": 0,
-      "rejected": 2,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 30,
-      "label": "lp.p.pia.jp",
-      "kind": "site",
-      "host": "lp.p.pia.jp",
-      "handle": "",
-      "firstSeen": "2026-07-03",
-      "lastReviewed": "2026-11-07",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate of ch-44466f; official Grapestone release confirms identical venue and dates.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 30
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 30
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 30
-        }
-      },
-      "history": [
-        {
-          "date": "2026-07-03",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-67411d",
-          "evidenceCount": 0,
-          "notes": "Fresh secondary roundup without authoritative corroboration or explicit sale period beyond a 2026-07-24 goods launch mention; removed under accuracy-over-coverage."
-        },
-        {
-          "date": "2026-11-07",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-d2edf7",
-          "evidenceCount": 1,
-          "notes": "Duplicate of ch-44466f; official Grapestone release confirms identical venue and dates."
         }
       ]
     },
@@ -2354,19 +1378,19 @@
       ]
     },
     "domain:dengekionline.com": {
-      "confirmed": 1,
-      "rejected": 2,
+      "confirmed": 0,
+      "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 3,
+      "crossChecked": 1,
       "score": 41,
       "label": "dengekionline.com",
       "kind": "site",
       "host": "dengekionline.com",
       "handle": "",
       "firstSeen": "2026-07-04",
-      "lastReviewed": "2026-08-21",
+      "lastReviewed": "2026-07-04",
       "lastOutcome": "rejected",
-      "notes": "Duplicate secondary coverage of official Kura Sushi collaboration",
+      "notes": "Claim matched same 2026-07-11 Henshin Metamon release already kept from Famitsu; removed as duplicate and prior title/summary were wrong.",
       "byBrand": {
         "pokemon": {
           "confirmed": 0,
@@ -2374,24 +1398,10 @@
           "uncertain": 0,
           "crossChecked": 1,
           "score": 41
-        },
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
         }
       },
       "byType": {
         "new_product": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
-        },
-        "campaign": {
           "confirmed": 0,
           "rejected": 1,
           "uncertain": 0,
@@ -2401,10 +1411,10 @@
       },
       "byCountry": {
         "jp": {
-          "confirmed": 1,
-          "rejected": 2,
+          "confirmed": 0,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 3,
+          "crossChecked": 1,
           "score": 41
         }
       },
@@ -2418,26 +1428,6 @@
           "eventId": "po-67e262",
           "evidenceCount": 1,
           "notes": "Claim matched same 2026-07-11 Henshin Metamon release already kept from Famitsu; removed as duplicate and prior title/summary were wrong."
-        },
-        {
-          "date": "2026-07-20",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-38b47a",
-          "evidenceCount": 1,
-          "notes": "Original article accurately reported the July 18 KITTE Marunouchi vending-machine launch; company PR TIMES release confirmed venue, products, and open-ended start. Scraper dates were corrected."
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-51294a",
-          "evidenceCount": 1,
-          "notes": "Duplicate secondary coverage of official Kura Sushi collaboration"
         }
       ]
     },
@@ -2569,60 +1559,6 @@
         }
       ]
     },
-    "domain:excite.co.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 0,
-      "score": 39,
-      "label": "excite.co.jp",
-      "kind": "site",
-      "host": "excite.co.jp",
-      "handle": "",
-      "firstSeen": "2026-07-06",
-      "lastReviewed": "2026-07-06",
-      "lastOutcome": "rejected",
-      "notes": "Could not verify the PARCO collaboration period or venue scope from official or authoritative sources on 2026-07-06; removed under accuracy-over-coverage.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 39
-        }
-      },
-      "history": [
-        {
-          "date": "2026-07-06",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-999ff2",
-          "evidenceCount": 0,
-          "notes": "Could not verify the PARCO collaboration period or venue scope from official or authoritative sources on 2026-07-06; removed under accuracy-over-coverage."
-        }
-      ]
-    },
     "domain:pokemon-cafe.jp": {
       "confirmed": 1,
       "rejected": 0,
@@ -2674,70 +1610,6 @@
           "eventId": "po-4090c2",
           "evidenceCount": 0,
           "notes": "Official Pokemon Cafe page states Meltan and Melmetal latte art join 選べるポケモンラテ from 2026-07-17 at TOKYO/OSAKA; no fixed end date is given."
-        }
-      ]
-    },
-    "domain:game.watch.impress.co.jp": {
-      "confirmed": 0,
-      "rejected": 2,
-      "uncertain": 0,
-      "crossChecked": 3,
-      "score": 34,
-      "label": "game.watch.impress.co.jp",
-      "kind": "news",
-      "host": "game.watch.impress.co.jp",
-      "handle": "",
-      "firstSeen": "2026-07-08",
-      "lastReviewed": "2026-09-01",
-      "lastOutcome": "rejected",
-      "notes": "Accurate second-wave gift detail but duplicate of official nationwide Kura Sushi collaboration ch-a880a3",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 3,
-          "score": 34
-        }
-      },
-      "byType": {
-        "campaign": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 3,
-          "score": 34
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 3,
-          "score": 34
-        }
-      },
-      "history": [
-        {
-          "date": "2026-07-08",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-3be178",
-          "evidenceCount": 1,
-          "notes": "Removed on 2026-07-08 after checking PARCO official campaign page: it is a multi-location summer campaign across 15 PARCO stores plus Okinawa PARCO CITY, not a single venue-bounded event row for events.json."
-        },
-        {
-          "date": "2026-09-01",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-3e9aa8",
-          "evidenceCount": 2,
-          "notes": "Accurate second-wave gift detail but duplicate of official nationwide Kura Sushi collaboration ch-a880a3"
         }
       ]
     },
@@ -3016,92 +1888,21 @@
         }
       ]
     },
-    "domain:minyu-net.com": {
-      "confirmed": 1,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 50,
-      "label": "minyu-net.com",
-      "kind": "site",
-      "host": "minyu-net.com",
-      "handle": "",
-      "firstSeen": "2026-07-19",
-      "lastReviewed": "2026-07-19",
-      "lastOutcome": "rejected",
-      "notes": "Removed as a duplicate of the existing structured official chiikawa-info.jp movie popup row for Spa Resort Hawaiians (2026-07-17 to 2026-09-06).",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
-        }
-      },
-      "history": [
-        {
-          "date": "2026-07-19",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-62c6eb",
-          "evidenceCount": 1,
-          "notes": "Matched the official Hawaiians POP UP STORE page with explicit 2026-07-17 to 2026-09-06 dates and venue."
-        },
-        {
-          "date": "2026-07-19",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-62c6eb",
-          "evidenceCount": 1,
-          "notes": "Removed as a duplicate of the existing structured official chiikawa-info.jp movie popup row for Spa Resort Hawaiians (2026-07-17 to 2026-09-06)."
-        }
-      ]
-    },
     "domain:kobe-journal.com": {
       "confirmed": 0,
-      "rejected": 3,
+      "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 5,
-      "score": 27,
+      "crossChecked": 3,
+      "score": 45,
       "label": "kobe-journal.com",
       "kind": "site",
       "host": "kobe-journal.com",
       "handle": "",
       "firstSeen": "2026-07-19",
-      "lastReviewed": "2026-11-11",
+      "lastReviewed": "2026-09-01",
       "lastOutcome": "rejected",
-      "notes": "Duplicate of existing official Kobe Kita popup Nov11-Nov25; extracted stamp rally dates wrong. Original and official venue full pages checked.",
+      "notes": "Roundup mixed Kobe Hankyu and Kobe Airport periods already covered by official parent and popup records",
       "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 32
-        },
         "miffy": {
           "confirmed": 0,
           "rejected": 1,
@@ -3111,41 +1912,24 @@
         }
       },
       "byType": {
-        "campaign": {
+        "popup": {
           "confirmed": 0,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        },
-        "popup": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 4,
-          "score": 36
+          "crossChecked": 3,
+          "score": 45
         }
       },
       "byCountry": {
         "jp": {
           "confirmed": 0,
-          "rejected": 3,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 5,
-          "score": 27
+          "crossChecked": 3,
+          "score": 45
         }
       },
       "history": [
-        {
-          "date": "2026-07-19",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-6a3a12",
-          "evidenceCount": 1,
-          "notes": "Removed as out-of-scope: JR Central official page shows a giant balloon display plus X giveaway, not a popup, event-limited goods sale, or cafe."
-        },
         {
           "date": "2026-09-01",
           "outcome": "rejected",
@@ -3155,25 +1939,15 @@
           "eventId": "mi-572d60",
           "evidenceCount": 3,
           "notes": "Roundup mixed Kobe Hankyu and Kobe Airport periods already covered by official parent and popup records"
-        },
-        {
-          "date": "2026-11-11",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-9ef855",
-          "evidenceCount": 1,
-          "notes": "Duplicate of existing official Kobe Kita popup Nov11-Nov25; extracted stamp rally dates wrong. Original and official venue full pages checked."
         }
       ]
     },
     "domain:asahi.com": {
       "confirmed": 0,
-      "rejected": 4,
+      "rejected": 2,
       "uncertain": 0,
-      "crossChecked": 5,
-      "score": 16,
+      "crossChecked": 3,
+      "score": 34,
       "label": "asahi.com",
       "kind": "site",
       "host": "asahi.com",
@@ -3183,13 +1957,6 @@
       "lastOutcome": "rejected",
       "notes": "Duplicate of Dick Bruna official mi-9b0b1c for Yurakucho Marui 2026-10-02 to 2026-10-19",
       "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 32
-        },
         "miffy": {
           "confirmed": 0,
           "rejected": 2,
@@ -3199,14 +1966,23 @@
         }
       },
       "byType": {
-        "popup": {
+        "campaign": {
           "confirmed": 0,
-          "rejected": 2,
+          "rejected": 1,
           "uncertain": 0,
           "crossChecked": 2,
-          "score": 32
+          "score": 43
         },
-        "campaign": {
+        "popup": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 41
+        }
+      },
+      "byCountry": {
+        "jp": {
           "confirmed": 0,
           "rejected": 2,
           "uncertain": 0,
@@ -3214,26 +1990,7 @@
           "score": 34
         }
       },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 4,
-          "uncertain": 0,
-          "crossChecked": 5,
-          "score": 16
-        }
-      },
       "history": [
-        {
-          "date": "2026-07-19",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-09a8e3",
-          "evidenceCount": 1,
-          "notes": "Removed as out-of-scope after checking the official PARCO campaign page: this is a multi-store mall campaign with novelty/photo booth, not a single venue-bounded popup row."
-        },
         {
           "date": "2026-08-21",
           "outcome": "rejected",
@@ -3245,16 +2002,6 @@
           "notes": "Duplicate of Dick Bruna official Vermeer exhibition limited-goods record"
         },
         {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-1cdea8",
-          "evidenceCount": 1,
-          "notes": "Duplicate secondary coverage of official Kura Sushi collaboration"
-        },
-        {
           "date": "2026-09-14",
           "outcome": "rejected",
           "brand": "miffy",
@@ -3263,60 +2010,6 @@
           "eventId": "mi-65c69a",
           "evidenceCount": 1,
           "notes": "Duplicate of Dick Bruna official mi-9b0b1c for Yurakucho Marui 2026-10-02 to 2026-10-19"
-        }
-      ]
-    },
-    "domain:fujitv.co.jp": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 0,
-      "score": 57,
-      "label": "fujitv.co.jp",
-      "kind": "site",
-      "host": "fujitv.co.jp",
-      "handle": "",
-      "firstSeen": "2026-07-19",
-      "lastReviewed": "2026-07-19",
-      "lastOutcome": "confirmed",
-      "notes": "Official Fuji TV event page confirms Chiikawa Obake no Mori at Fuji TV headquarters 22F Forum from 2026-07-25 through 2026-08-23, with visitor benefits and event-original goods.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 57
-        }
-      },
-      "byType": {
-        "campaign": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 57
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 57
-        }
-      },
-      "history": [
-        {
-          "date": "2026-07-19",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-598fd5",
-          "evidenceCount": 0,
-          "notes": "Official Fuji TV event page confirms Chiikawa Obake no Mori at Fuji TV headquarters 22F Forum from 2026-07-25 through 2026-08-23, with visitor benefits and event-original goods."
         }
       ]
     },
@@ -3393,18 +2086,18 @@
     },
     "domain:topics.smt.docomo.ne.jp": {
       "confirmed": 0,
-      "rejected": 4,
+      "rejected": 2,
       "uncertain": 0,
-      "crossChecked": 5,
-      "score": 16,
+      "crossChecked": 3,
+      "score": 34,
       "label": "topics.smt.docomo.ne.jp",
       "kind": "site",
       "host": "topics.smt.docomo.ne.jp",
       "handle": "",
       "firstSeen": "2026-08-02",
-      "lastReviewed": "2026-08-22",
+      "lastReviewed": "2026-08-21",
       "lastOutcome": "rejected",
-      "notes": "Duplicate of official nationwide Kura Sushi collaboration ch-a880a3; article spotlights one decorated branch but does not define a separate event.",
+      "notes": "Duplicate of structured official Huis Ten Bosch Miffy record",
       "byBrand": {
         "miffy": {
           "confirmed": 0,
@@ -3412,13 +2105,6 @@
           "uncertain": 0,
           "crossChecked": 3,
           "score": 34
-        },
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 32
         }
       },
       "byType": {
@@ -3431,26 +2117,19 @@
         },
         "campaign": {
           "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 3,
-          "score": 34
-        },
-        "store": {
-          "confirmed": 0,
           "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
+          "crossChecked": 2,
+          "score": 43
         }
       },
       "byCountry": {
         "jp": {
           "confirmed": 0,
-          "rejected": 4,
+          "rejected": 2,
           "uncertain": 0,
-          "crossChecked": 5,
-          "score": 16
+          "crossChecked": 3,
+          "score": 34
         }
       },
       "history": [
@@ -3467,32 +2146,12 @@
         {
           "date": "2026-08-21",
           "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "JP",
-          "eventId": "ch-8178aa",
-          "evidenceCount": 1,
-          "notes": "Duplicate syndication of official Kura Sushi collaboration"
-        },
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
           "brand": "miffy",
           "type": "campaign",
           "country": "JP",
           "eventId": "mi-2ec127",
           "evidenceCount": 2,
           "notes": "Duplicate of structured official Huis Ten Bosch Miffy record"
-        },
-        {
-          "date": "2026-08-22",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-083e0b",
-          "evidenceCount": 1,
-          "notes": "Duplicate of official nationwide Kura Sushi collaboration ch-a880a3; article spotlights one decorated branch but does not define a separate event."
         }
       ]
     },
@@ -3643,18 +2302,18 @@
     },
     "domain:universe.oneone.com.tw": {
       "confirmed": 1,
-      "rejected": 1,
+      "rejected": 0,
       "uncertain": 0,
-      "crossChecked": 3,
-      "score": 52,
+      "crossChecked": 2,
+      "score": 61,
       "label": "universe.oneone.com.tw",
       "kind": "site",
       "host": "universe.oneone.com.tw",
       "handle": "",
       "firstSeen": "2026-08-21",
-      "lastReviewed": "2026-10-31",
-      "lastOutcome": "rejected",
-      "notes": "Accurate dates and goods but duplicate of official ch-332c96, Taipei Xinyi SKM A9 9F, 2026-10-07 through 2026-11-15. Official chiikawa-info.jp/p26/pus_smtk/index.html corroborates; retain official row.",
+      "lastReviewed": "2026-08-21",
+      "lastOutcome": "confirmed",
+      "notes": "Official Pokemon Asia page confirmed Taipei venue and 2026-10-10 to 2026-10-11 period",
       "byBrand": {
         "pokemon": {
           "confirmed": 1,
@@ -3662,13 +2321,6 @@
           "uncertain": 0,
           "crossChecked": 2,
           "score": 61
-        },
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
         }
       },
       "byType": {
@@ -3678,22 +2330,15 @@
           "uncertain": 0,
           "crossChecked": 2,
           "score": 61
-        },
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
         }
       },
       "byCountry": {
         "tw": {
           "confirmed": 1,
-          "rejected": 1,
+          "rejected": 0,
           "uncertain": 0,
-          "crossChecked": 3,
-          "score": 52
+          "crossChecked": 2,
+          "score": 61
         }
       },
       "history": [
@@ -3706,187 +2351,15 @@
           "eventId": "po-de81e3",
           "evidenceCount": 2,
           "notes": "Official Pokemon Asia page confirmed Taipei venue and 2026-10-10 to 2026-10-11 period"
-        },
-        {
-          "date": "2026-10-31",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "TW",
-          "eventId": "ch-e50e7b",
-          "evidenceCount": 1,
-          "notes": "Accurate dates and goods but duplicate of official ch-332c96, Taipei Xinyi SKM A9 9F, 2026-10-07 through 2026-11-15. Official chiikawa-info.jp/p26/pus_smtk/index.html corroborates; retain official row."
-        }
-      ]
-    },
-    "domain:predge.jp": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 61,
-      "label": "predge.jp",
-      "kind": "site",
-      "host": "predge.jp",
-      "handle": "",
-      "firstSeen": "2026-08-21",
-      "lastReviewed": "2026-08-21",
-      "lastOutcome": "confirmed",
-      "notes": "Chiikawa official and Naha Airport confirmed permanent shop opening on 2026-08-12",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byType": {
-        "store": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "history": [
-        {
-          "date": "2026-08-21",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-f682d3",
-          "evidenceCount": 2,
-          "notes": "Chiikawa official and Naha Airport confirmed permanent shop opening on 2026-08-12"
-        }
-      ]
-    },
-    "domain:airline.ikaros.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 43,
-      "label": "airline.ikaros.jp",
-      "kind": "site",
-      "host": "airline.ikaros.jp",
-      "handle": "",
-      "firstSeen": "2026-08-21",
-      "lastReviewed": "2026-08-21",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate of corrected official Naha Airport permanent shop record",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "byType": {
-        "store": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "history": [
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-20b2a6",
-          "evidenceCount": 2,
-          "notes": "Duplicate of corrected official Naha Airport permanent shop record"
-        }
-      ]
-    },
-    "domain:kurasushi.co.jp": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 61,
-      "label": "kurasushi.co.jp",
-      "kind": "site",
-      "host": "kurasushi.co.jp",
-      "handle": "",
-      "firstSeen": "2026-08-21",
-      "lastReviewed": "2026-08-21",
-      "lastOutcome": "confirmed",
-      "notes": "Official Kura Sushi page explicitly confirms menu and goods period 2026-08-21 to 2026-09-30",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byType": {
-        "cafe": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "history": [
-        {
-          "date": "2026-08-21",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-a880a3",
-          "evidenceCount": 2,
-          "notes": "Official Kura Sushi page explicitly confirms menu and goods period 2026-08-21 to 2026-09-30"
         }
       ]
     },
     "domain:walkerland.com.tw": {
       "confirmed": 1,
-      "rejected": 1,
+      "rejected": 0,
       "uncertain": 0,
-      "crossChecked": 3,
-      "score": 52,
+      "crossChecked": 2,
+      "score": 61,
       "label": "walkerland.com.tw",
       "kind": "site",
       "host": "walkerland.com.tw",
@@ -3896,13 +2369,6 @@
       "lastOutcome": "confirmed",
       "notes": "與既有忠孝復興站寶可夢快閃的地址、日期與促銷吻合，沿用既有卡片。",
       "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        },
         "pokemon": {
           "confirmed": 1,
           "rejected": 0,
@@ -3912,13 +2378,6 @@
         }
       },
       "byType": {
-        "campaign": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        },
         "popup": {
           "confirmed": 1,
           "rejected": 0,
@@ -3930,23 +2389,13 @@
       "byCountry": {
         "tw": {
           "confirmed": 1,
-          "rejected": 1,
+          "rejected": 0,
           "uncertain": 0,
-          "crossChecked": 3,
-          "score": 52
+          "crossChecked": 2,
+          "score": 61
         }
       },
       "history": [
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "campaign",
-          "country": "TW",
-          "eventId": "ch-e9c452",
-          "evidenceCount": 1,
-          "notes": "Broad exhibition roundup duplicated existing official CHIIKAWA DAYS coverage and used wrong dates"
-        },
         {
           "date": "2026-12-12",
           "outcome": "confirmed",
@@ -4013,60 +2462,6 @@
         }
       ]
     },
-    "domain:gourmet.watch.impress.co.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 41,
-      "label": "gourmet.watch.impress.co.jp",
-      "kind": "site",
-      "host": "gourmet.watch.impress.co.jp",
-      "handle": "",
-      "firstSeen": "2026-08-21",
-      "lastReviewed": "2026-08-21",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate secondary coverage of official Kura Sushi collaboration",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byType": {
-        "cafe": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "history": [
-        {
-          "date": "2026-08-21",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-2e1d02",
-          "evidenceCount": 1,
-          "notes": "Duplicate secondary coverage of official Kura Sushi collaboration"
-        }
-      ]
-    },
     "domain:jocr.jp": {
       "confirmed": 1,
       "rejected": 0,
@@ -4122,19 +2517,19 @@
       ]
     },
     "domain:report.iko-yo.net": {
-      "confirmed": 1,
-      "rejected": 2,
+      "confirmed": 0,
+      "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 3,
+      "crossChecked": 1,
       "score": 41,
       "label": "report.iko-yo.net",
       "kind": "site",
       "host": "report.iko-yo.net",
       "handle": "",
       "firstSeen": "2026-08-21",
-      "lastReviewed": "2026-11-11",
-      "lastOutcome": "confirmed",
-      "notes": "Corrected opening Nov24 and LUCUA SOUTH11F from Nagano official full page; original403 and reader unavailable. Distinct from Chiikawa Park Store.",
+      "lastReviewed": "2026-08-21",
+      "lastOutcome": "rejected",
+      "notes": "Broad roundup merged separate Sogo Yokohama and Chiba events and used an invalid combined period",
       "byBrand": {
         "miffy": {
           "confirmed": 0,
@@ -4142,37 +2537,23 @@
           "uncertain": 0,
           "crossChecked": 1,
           "score": 41
-        },
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 50
         }
       },
       "byType": {
         "popup": {
           "confirmed": 0,
-          "rejected": 2,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 32
-        },
-        "store": {
-          "confirmed": 1,
-          "rejected": 0,
+          "rejected": 1,
           "uncertain": 0,
           "crossChecked": 1,
-          "score": 59
+          "score": 41
         }
       },
       "byCountry": {
         "jp": {
-          "confirmed": 1,
-          "rejected": 2,
+          "confirmed": 0,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 3,
+          "crossChecked": 1,
           "score": 41
         }
       },
@@ -4186,26 +2567,6 @@
           "eventId": "mi-d4fa82",
           "evidenceCount": 1,
           "notes": "Broad roundup merged separate Sogo Yokohama and Chiba events and used an invalid combined period"
-        },
-        {
-          "date": "2026-09-13",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-a4c133",
-          "evidenceCount": 1,
-          "notes": "Removed as a secondary duplicate of the structured Chiikawa Baby Haneda official record for 2026-08-18 through 2026-09-28."
-        },
-        {
-          "date": "2026-11-11",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-dbadbe",
-          "evidenceCount": 1,
-          "notes": "Corrected opening Nov24 and LUCUA SOUTH11F from Nagano official full page; original403 and reader unavailable. Distinct from Chiikawa Park Store."
         }
       ]
     },
@@ -4383,27 +2744,20 @@
     },
     "domain:news.infoseek.co.jp": {
       "confirmed": 0,
-      "rejected": 2,
+      "rejected": 1,
       "uncertain": 0,
-      "crossChecked": 2,
-      "score": 32,
+      "crossChecked": 1,
+      "score": 41,
       "label": "news.infoseek.co.jp",
       "kind": "news",
       "host": "news.infoseek.co.jp",
       "handle": "",
       "firstSeen": "2026-09-02",
-      "lastReviewed": "2026-11-14",
+      "lastReviewed": "2026-09-02",
       "lastOutcome": "rejected",
-      "notes": "Duplicate official venue record",
+      "notes": "Duplicate of existing official Pokemon Sleep campaign po-d330c0",
       "byBrand": {
         "pokemon": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        },
-        "chiikawa": {
           "confirmed": 0,
           "rejected": 1,
           "uncertain": 0,
@@ -4418,22 +2772,15 @@
           "uncertain": 0,
           "crossChecked": 1,
           "score": 41
-        },
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
         }
       },
       "byCountry": {
         "jp": {
           "confirmed": 0,
-          "rejected": 2,
+          "rejected": 1,
           "uncertain": 0,
-          "crossChecked": 2,
-          "score": 32
+          "crossChecked": 1,
+          "score": 41
         }
       },
       "history": [
@@ -4446,16 +2793,6 @@
           "eventId": "po-2cfc57",
           "evidenceCount": 1,
           "notes": "Duplicate of existing official Pokemon Sleep campaign po-d330c0"
-        },
-        {
-          "date": "2026-11-14",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-78d5f5",
-          "evidenceCount": 1,
-          "notes": "Duplicate official venue record"
         }
       ]
     },
@@ -4577,60 +2914,6 @@
         }
       ]
     },
-    "domain:contents-abema.com": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 61,
-      "label": "contents-abema.com",
-      "kind": "site",
-      "host": "contents-abema.com",
-      "handle": "",
-      "firstSeen": "2026-10-08",
-      "lastReviewed": "2026-10-08",
-      "lastOutcome": "confirmed",
-      "notes": "Official event site matches the Chiikawa official index and organizer PR TIMES release for dates, Toyosuna Park venue, ticketing, food, and goods",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "history": [
-        {
-          "date": "2026-10-08",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-93a675",
-          "evidenceCount": 2,
-          "notes": "Official event site matches the Chiikawa official index and organizer PR TIMES release for dates, Toyosuna Park venue, ticketing, food, and goods"
-        }
-      ]
-    },
     "domain:tcpttw.com": {
       "confirmed": 0,
       "rejected": 1,
@@ -4682,202 +2965,6 @@
           "eventId": "po-3641de",
           "evidenceCount": 1,
           "notes": "Pokexciting stage/parade event ended 2026-10-11; official confirms end; merchandise already has its own product record."
-        }
-      ]
-    },
-    "domain:tetsudo-ch.com": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 41,
-      "label": "tetsudo-ch.com",
-      "kind": "site",
-      "host": "tetsudo-ch.com",
-      "handle": "",
-      "firstSeen": "2026-10-23",
-      "lastReviewed": "2026-10-23",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate official ch-93a675 Christmas Market, same venue and period.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "history": [
-        {
-          "date": "2026-10-23",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-690f5f",
-          "evidenceCount": 1,
-          "notes": "Duplicate official ch-93a675 Christmas Market, same venue and period."
-        }
-      ]
-    },
-    "domain:sounova.com": {
-      "confirmed": 2,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 5,
-      "score": 63,
-      "label": "sounova.com",
-      "kind": "site",
-      "host": "sounova.com",
-      "handle": "",
-      "firstSeen": "2026-11-02",
-      "lastReviewed": "2026-12-12",
-      "lastOutcome": "rejected",
-      "notes": "相同的吉伊卡哇臺中驛快閃店，2026-12-12～2027-02-14，臺中驛鐵道文化園區鐵鹿大街 A2。二手報導將媒體品牌 SouNova 存成場館。",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 2,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 5,
-          "score": 63
-        }
-      },
-      "byType": {
-        "store": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        },
-        "popup": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 4,
-          "score": 54
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        },
-        "tw": {
-          "confirmed": 1,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 4,
-          "score": 54
-        }
-      },
-      "history": [
-        {
-          "date": "2026-11-02",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "store",
-          "country": "JP",
-          "eventId": "ch-55ec0f",
-          "evidenceCount": 1,
-          "notes": "Operator official shop access card and Terakoya PR TIMES release confirm November 18 opening/address/goods/reservations; replaced source with official page."
-        },
-        {
-          "date": "2026-11-12",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "TW",
-          "eventId": "ch-84e635",
-          "evidenceCount": 1,
-          "notes": "Full indexed original text agrees with official clinic kazan venue metadata: 2026-12-18 to 2027-01-10 Huashan Hall 2. Corrected extraction; replaced by official structured venue record. Web direct/reader unavailable; native official HTML fetched successfully."
-        },
-        {
-          "date": "2026-12-12",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "TW",
-          "eventId": "ch-29d89b",
-          "evidenceCount": 3,
-          "notes": "相同的吉伊卡哇臺中驛快閃店，2026-12-12～2027-02-14，臺中驛鐵道文化園區鐵鹿大街 A2。二手報導將媒體品牌 SouNova 存成場館。"
-        }
-      ]
-    },
-    "domain:shizuoka-life.jp": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 59,
-      "label": "shizuoka-life.jp",
-      "kind": "site",
-      "host": "shizuoka-life.jp",
-      "handle": "",
-      "firstSeen": "2026-11-05",
-      "lastReviewed": "2026-11-05",
-      "lastOutcome": "confirmed",
-      "notes": "PARCO official event page and company release confirm Nov6-Dec13 Shizuoka 1F drink stand and goods shop; precise venue and title corrected. Same organizer corroboration counted once.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "byType": {
-        "cafe": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "history": [
-        {
-          "date": "2026-11-05",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "cafe",
-          "country": "JP",
-          "eventId": "ch-1f47f1",
-          "evidenceCount": 1,
-          "notes": "PARCO official event page and company release confirm Nov6-Dec13 Shizuoka 1F drink stand and goods shop; precise venue and title corrected. Same organizer corroboration counted once."
         }
       ]
     },
@@ -5003,168 +3090,6 @@
           "eventId": "po-69fbe4",
           "evidenceCount": 1,
           "notes": "Corrected anniversary dates to popup Nov13-Nov22 using TVBS full article; official SKM search corroborates but not counted as full-page evidence."
-        }
-      ]
-    },
-    "domain:mezamashi.media": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 59,
-      "label": "mezamashi.media",
-      "kind": "site",
-      "host": "mezamashi.media",
-      "handle": "",
-      "firstSeen": "2026-11-10",
-      "lastReviewed": "2026-11-10",
-      "lastOutcome": "confirmed",
-      "notes": "Original full article and organizer release confirm tour; narrowed generic record to Tokyo venue and period. Other four stops not added; accuracy over coverage.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "history": [
-        {
-          "date": "2026-11-10",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-e8f09f",
-          "evidenceCount": 1,
-          "notes": "Original full article and organizer release confirm tour; narrowed generic record to Tokyo venue and period. Other four stops not added; accuracy over coverage."
-        }
-      ]
-    },
-    "domain:yashion.jp": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 59,
-      "label": "yashion.jp",
-      "kind": "site",
-      "host": "yashion.jp",
-      "handle": "",
-      "firstSeen": "2026-11-13",
-      "lastReviewed": "2026-11-13",
-      "lastOutcome": "confirmed",
-      "notes": "Full original article confirms permanent mori 3F shop goods Nov27 open end; Kiddy Land official PR TIMES 412.1117 corroborates sale date/products/shop. Corrected extracted popup type.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "byType": {
-        "new_product": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 59
-        }
-      },
-      "history": [
-        {
-          "date": "2026-11-13",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "new_product",
-          "country": "JP",
-          "eventId": "ch-76ea58",
-          "evidenceCount": 1,
-          "notes": "Full original article confirms permanent mori 3F shop goods Nov27 open end; Kiddy Land official PR TIMES 412.1117 corroborates sale date/products/shop. Corrected extracted popup type."
-        }
-      ]
-    },
-    "domain:utsunomiya.goguynet.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 43,
-      "label": "utsunomiya.goguynet.jp",
-      "kind": "site",
-      "host": "utsunomiya.goguynet.jp",
-      "handle": "",
-      "firstSeen": "2026-11-15",
-      "lastReviewed": "2026-11-15",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate of official ch-66cc93; official popup schedule and Tobu department-store calendar confirm same venue and Nov13-Dec1 period, Christmas goods are part of the same popup.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "history": [
-        {
-          "date": "2026-11-15",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-bfc53e",
-          "evidenceCount": 2,
-          "notes": "Duplicate of official ch-66cc93; official popup schedule and Tobu department-store calendar confirm same venue and Nov13-Dec1 period, Christmas goods are part of the same popup."
         }
       ]
     },
@@ -5299,114 +3224,6 @@
           "eventId": "po-flowering-kokura-2026",
           "evidenceCount": 0,
           "notes": "Codex official full-page verification 2026-11-16; official organizer schedule for all nine Flowering venues; clinic and Hanyu duplicate existing official records; sushi corrected airport venue and removed unsupported dining."
-        }
-      ]
-    },
-    "domain:ure.pia.co.jp": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 43,
-      "label": "ure.pia.co.jp",
-      "kind": "site",
-      "host": "ure.pia.co.jp",
-      "handle": "",
-      "firstSeen": "2026-11-16",
-      "lastReviewed": "2026-11-16",
-      "lastOutcome": "rejected",
-      "notes": "Codex official full-page verification 2026-11-16; official organizer schedule for all nine Flowering venues; clinic and Hanyu duplicate existing official records; sushi corrected airport venue and removed unsupported dining.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 43
-        }
-      },
-      "history": [
-        {
-          "date": "2026-11-16",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-c03024",
-          "evidenceCount": 2,
-          "notes": "Codex official full-page verification 2026-11-16; official organizer schedule for all nine Flowering venues; clinic and Hanyu duplicate existing official records; sushi corrected airport venue and removed unsupported dining."
-        }
-      ]
-    },
-    "domain:hobby.dengeki.com": {
-      "confirmed": 0,
-      "rejected": 1,
-      "uncertain": 0,
-      "crossChecked": 1,
-      "score": 41,
-      "label": "hobby.dengeki.com",
-      "kind": "site",
-      "host": "hobby.dengeki.com",
-      "handle": "",
-      "firstSeen": "2026-11-19",
-      "lastReviewed": "2026-11-19",
-      "lastOutcome": "rejected",
-      "notes": "Duplicate of ch-a27833; original and Grapestone company release confirm same Gransta venue Nov24-Dec13.",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 0,
-          "rejected": 1,
-          "uncertain": 0,
-          "crossChecked": 1,
-          "score": 41
-        }
-      },
-      "history": [
-        {
-          "date": "2026-11-19",
-          "outcome": "rejected",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-a38a1f",
-          "evidenceCount": 1,
-          "notes": "Duplicate of ch-a27833; original and Grapestone company release confirm same Gransta venue Nov24-Dec13."
         }
       ]
     },
@@ -5555,161 +3372,6 @@
           "eventId": "po-185877",
           "evidenceCount": 3,
           "notes": "同為 12/5 起於日本寶可夢中心開賣的《寶可夢 風與波》最初夥伴玩偶。二手資料的作品及角色中文名稱有誤。"
-        }
-      ]
-    },
-    "domain:applealmond.com": {
-      "confirmed": 1,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 4,
-      "score": 65,
-      "label": "applealmond.com",
-      "kind": "site",
-      "host": "applealmond.com",
-      "handle": "",
-      "firstSeen": "2026-12-12",
-      "lastReviewed": "2026-12-12",
-      "lastOutcome": "confirmed",
-      "notes": "已由主辦或品牌官方核對，發布資料改用第一手來源。",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 4,
-          "score": 65
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 4,
-          "score": 65
-        }
-      },
-      "byCountry": {
-        "tw": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 4,
-          "score": 65
-        }
-      },
-      "history": [
-        {
-          "date": "2026-12-12",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "TW",
-          "eventId": "ch-8046ef",
-          "evidenceCount": 4,
-          "notes": "已由主辦或品牌官方核對，發布資料改用第一手來源。"
-        }
-      ]
-    },
-    "domain:yz-store.com": {
-      "confirmed": 5,
-      "rejected": 0,
-      "uncertain": 0,
-      "crossChecked": 2,
-      "score": 89,
-      "label": "yz-store.com",
-      "kind": "site",
-      "host": "yz-store.com",
-      "handle": "",
-      "firstSeen": "2026-12-12",
-      "lastReviewed": "2026-12-12",
-      "lastOutcome": "confirmed",
-      "notes": "主辦方列台北南港 LaLaport 6 樓 1/22 至 1/31，台灣官方社群另有入場抽選公告。",
-      "byBrand": {
-        "chiikawa": {
-          "confirmed": 5,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 89
-        }
-      },
-      "byType": {
-        "popup": {
-          "confirmed": 5,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 89
-        }
-      },
-      "byCountry": {
-        "jp": {
-          "confirmed": 4,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 0,
-          "score": 78
-        },
-        "tw": {
-          "confirmed": 1,
-          "rejected": 0,
-          "uncertain": 0,
-          "crossChecked": 2,
-          "score": 61
-        }
-      },
-      "history": [
-        {
-          "date": "2026-12-12",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-7c1716",
-          "evidenceCount": 0,
-          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
-        },
-        {
-          "date": "2026-12-12",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-31e217",
-          "evidenceCount": 0,
-          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
-        },
-        {
-          "date": "2026-12-12",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-445ccd",
-          "evidenceCount": 0,
-          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
-        },
-        {
-          "date": "2026-12-12",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "JP",
-          "eventId": "ch-b4798e",
-          "evidenceCount": 0,
-          "notes": "活動主辦方的巡迴表列有此場的日期、地點及抽選入場說明。"
-        },
-        {
-          "date": "2026-12-12",
-          "outcome": "confirmed",
-          "brand": "chiikawa",
-          "type": "popup",
-          "country": "TW",
-          "eventId": "ch-8046ef",
-          "evidenceCount": 2,
-          "notes": "主辦方列台北南港 LaLaport 6 樓 1/22 至 1/31，台灣官方社群另有入場抽選公告。"
         }
       ]
     },

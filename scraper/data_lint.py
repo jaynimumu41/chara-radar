@@ -27,7 +27,7 @@ LAST_UPDATED_JSON = ROOT / "data" / "last_updated.json"
 HEALTH_JSON = ROOT / "data" / "health.json"
 
 ACTIVE_BRANDS = set(scrape.DEFAULT_BRANDS)
-PAUSED_BRANDS = {"sanrio"}
+PAUSED_BRANDS = {"sanrio", "chiikawa"}
 ALLOWED_TYPES = {"popup", "new_product", "campaign", "store", "cafe", "lottery", "reservation"}
 ALLOWED_COUNTRIES = {"JP", "TW"}
 REQUIRED_FIELDS = (
@@ -40,17 +40,6 @@ OPENING_RE = re.compile(r"^\d{4}/\d{2}/\d{2}$")
 STORE_SOURCE_URLS = {
     "pokemon": {"https://www.pokemon.co.jp/shop/"},
     "miffy": {"https://dickbruna.jp/shop/"},
-    "chiikawa": {
-        "https://chiikawa-info.jp/ck_land",
-        "https://chiikawa-info.jp/magical_s.html",
-        "https://chiikawa-info.jp/s_fes.html",
-        "https://www.chiikawamogumogu.jp/page-sitemap.xml",
-        "https://www.chiikawa-yaki.com/",
-        "https://chiikawabakery.jp/",
-        "https://chiikawapark-tokyo.jp/",
-        "https://chiikawapark-tokyo.jp/news/x0e64eb94v/",
-        "https://chiikawa-info.jp/ck_w/taipei/index.html",
-    },
 }
 
 
@@ -83,6 +72,9 @@ def store_data_errors(data: dict) -> list[str]:
     missing_brands = sorted(ACTIVE_BRANDS.difference(data.keys()))
     if missing_brands:
         errors.append(f"stores.json missing active brands: {', '.join(missing_brands)}")
+    inactive_brands = sorted(brand for brand in data if not brand.startswith("_") and brand not in ACTIVE_BRANDS)
+    if inactive_brands:
+        errors.append(f"stores.json inactive brands: {', '.join(inactive_brands)}")
 
     for brand in sorted(ACTIVE_BRANDS.intersection(data.keys())):
         brand_data = data.get(brand)
@@ -425,6 +417,9 @@ def health_data_errors(
     missing_brands = sorted(ACTIVE_BRANDS.difference(brands.keys()))
     if missing_brands:
         errors.append(f"health.json missing brands: {', '.join(missing_brands)}")
+    inactive_brands = sorted(brands.keys() - ACTIVE_BRANDS)
+    if inactive_brands:
+        errors.append(f"health.json inactive brands: {', '.join(inactive_brands)}")
     pending_sum = 0
     for brand in ACTIVE_BRANDS.intersection(brands.keys()):
         row = brands.get(brand)
@@ -522,10 +517,6 @@ def main() -> int:
 
     if STORES_JSON.exists():
         stores = load_json(STORES_JSON)
-        if isinstance(stores, dict):
-            paused = sorted(PAUSED_BRANDS.intersection(stores.keys()))
-            if paused:
-                errors.append(f"paused brands remain in stores.json: {', '.join(paused)}")
         errors.extend(store_data_errors(stores))
 
     updates: dict = {}
@@ -548,7 +539,9 @@ def main() -> int:
                 errors.extend(replacement_mapping_errors(updates))
                 counts = Counter(e.get("brand", "") for e in events if e.get("id") in set(new_event_ids))
                 counts_by_brand = updates.get("countsByBrand", {})
-                if isinstance(counts_by_brand, dict):
+                if not isinstance(counts_by_brand, dict) or set(counts_by_brand) != ACTIVE_BRANDS:
+                    errors.append("today_updates.json countsByBrand must contain exactly the active brands")
+                else:
                     for brand in ACTIVE_BRANDS:
                         if int(counts_by_brand.get(brand, 0)) != counts.get(brand, 0):
                             errors.append(f"today_updates.json count mismatch for {brand}")

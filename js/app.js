@@ -11,11 +11,10 @@ const STALE_AFTER_MS = 30 * 60 * 60 * 1000;
 
 const BRAND_LABELS = {
   pokemon: 'Pokémon',
-  miffy: 'Miffy',
-  chiikawa: 'Chiikawa'
+  miffy: 'Miffy'
 };
 
-const BRAND_ORDER = ['pokemon', 'miffy', 'chiikawa'];
+const BRAND_ORDER = Object.keys(BRAND_LABELS);
 
 const TYPE_LABELS = {
   popup: '快閃店',
@@ -417,6 +416,8 @@ function syncMetricButtons() {
   ];
 
   document.querySelectorAll('.metric').forEach((metric, index) => {
+    metric.hidden = activeView === 'stores' && index >= storeBrands.length;
+    if (metric.hidden) return;
     const isActiveMetric = activeView === 'stores'
       ? activeBrand === storeBrands[index]
       : activeQuickFilter === eventFilters[index];
@@ -451,9 +452,9 @@ function brandStoreCount(brand) {
 function setStoreMetrics() {
   const counts = Object.fromEntries(BRAND_ORDER.map(brand => [brand, brandStoreCount(brand)]));
   setMetricSlot(0, Object.values(counts).reduce((sum, count) => sum + count, 0), '常設店總數', 'primary');
-  setMetricSlot(1, counts.pokemon, 'Pokémon', 'pokemon');
-  setMetricSlot(2, counts.miffy, 'Miffy', 'miffy');
-  setMetricSlot(3, counts.chiikawa, 'Chiikawa', 'chiikawa');
+  BRAND_ORDER.forEach((brand, index) => {
+    setMetricSlot(index + 1, counts[brand], BRAND_LABELS[brand], brand);
+  });
   document.getElementById('metrics-context').textContent = '官方常設據點';
   syncMetricButtons();
 }
@@ -519,8 +520,9 @@ function updatePageChrome() {
   const isStores = activeView === 'stores';
   document.getElementById('page-title').textContent = isStores ? '常設店' : '活動情報';
   document.getElementById('page-description').textContent = isStores
-    ? 'Pokémon、Miffy、Chiikawa 在日本與台灣的官方常設據點'
-    : 'Pokémon、Miffy、Chiikawa 的期間限定活動與實體情報';
+    ? 'Pokémon 與 Miffy 在日本與台灣的官方常設據點'
+    : 'Pokémon 與 Miffy 的期間限定活動與實體情報';
+  document.querySelector('.metrics-grid').classList.toggle('store-metrics', isStores);
   document.getElementById('workspace-toolbar').hidden = isStores;
   document.getElementById('filter-today').hidden = isStores;
 }
@@ -771,7 +773,7 @@ async function init() {
     return;
   }
 
-  allEvents = results[0].value;
+  allEvents = results[0].value.filter(event => BRAND_ORDER.includes(event.brand));
   storeData = results[1].status === 'fulfilled' ? results[1].value : {};
   updateData = results[2].status === 'fulfilled' ? results[2].value : { newEventIds: [] };
   const updatedAt = results[3].status === 'fulfilled' ? results[3].value.updatedAt : null;
