@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T12:55:21+00:00",
+  "updatedAt": "2026-12-13T09:58:53+00:00",
   "sources": {
     "domain:nownews.com": {
-      "confirmed": 22,
+      "confirmed": 23,
       "rejected": 3,
       "uncertain": 0,
-      "crossChecked": 27,
+      "crossChecked": 29,
       "score": 95,
       "label": "nownews.com",
       "kind": "news",
       "host": "nownews.com",
       "handle": "",
       "firstSeen": "2026-06-11",
-      "lastReviewed": "2026-12-12",
+      "lastReviewed": "2026-12-13",
       "lastOutcome": "confirmed",
-      "notes": "窩客島、TVBS、緯來交叉確認忠孝復興站商品館為實體快閃，販售初代皮卡丘玩偶。",
+      "notes": "Physical Taipei Galar launch Dec 12 corroborated by Pokemon Hubs; online Holiday Helpers restock excluded.",
       "byBrand": {
         "pokemon": {
-          "confirmed": 22,
+          "confirmed": 23,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 27,
+          "crossChecked": 29,
           "score": 95
         }
       },
       "byType": {
         "new_product": {
-          "confirmed": 21,
+          "confirmed": 22,
           "rejected": 0,
           "uncertain": 0,
-          "crossChecked": 19,
+          "crossChecked": 21,
           "score": 95
         },
         "campaign": {
@@ -57,10 +57,10 @@
       },
       "byCountry": {
         "tw": {
-          "confirmed": 22,
+          "confirmed": 23,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 27,
+          "crossChecked": 29,
           "score": 95
         }
       },
@@ -314,6 +314,16 @@
           "eventId": "po-ddac70",
           "evidenceCount": 3,
           "notes": "窩客島、TVBS、緯來交叉確認忠孝復興站商品館為實體快閃，販售初代皮卡丘玩偶。"
+        },
+        {
+          "date": "2026-12-13",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-taipei-galar-20261212",
+          "evidenceCount": 2,
+          "notes": "Physical Taipei Galar launch Dec 12 corroborated by Pokemon Hubs; online Holiday Helpers restock excluded."
         }
       ]
     },

@@ -1536,5 +1536,57 @@
     "sourceUrl": "https://www.skm.com.tw/skmmedia/lifestyleandfood/living/pokemonholidayhelpers?page_crumb=Media",
     "sourceType": "official_site",
     "displaySourceHash": "e83670cb5adaa6ca67b4"
+  },
+  {
+    "id": "mi-kamawanu-vol10-20261217",
+    "brand": "miffy",
+    "title": "miffy & かまわぬ vol.10",
+    "titleZh": "Miffy × Kamawanu 第10彈手拭巾與風呂敷",
+    "country": "JP",
+    "city": "",
+    "locationName": "かまわぬ直営店全店（代官山店、原宿店、立川店、浅草店、GIFTSTAND グランスタ東京店、名古屋店）",
+    "locationNameZh": "Kamawanu 直營六店（代官山、原宿、立川、淺草、東京車站、名古屋）",
+    "startDate": "2026-12-17",
+    "summaryZh": "Kamawanu 直營六店同步推出第10彈米飛兔聯名手拭巾、小風呂敷、大風呂敷與廚房擦拭布。官方未公告販售結束日。",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000033.000084513.html",
+    "sourceTitle": "「ミッフィー」かまわぬ限定シリーズ 第１０弾！カラフルなシリーズの手ぬぐいが登場。",
+    "sourceType": "official_social",
+    "tags": [
+      "米飛兔",
+      "手拭巾",
+      "風呂敷"
+    ],
+    "type": "new_product",
+    "endDate": "",
+    "createdAt": "2026-12-13",
+    "needReservation": false,
+    "hasLimitedGoods": false,
+    "displaySourceHash": "8be97aa1d8724a381db3"
+  },
+  {
+    "id": "po-taipei-galar-20261212",
+    "brand": "pokemon",
+    "title": "Pokémon Center TAIPEI Pokémon Timeless Adventure 伽勒爾系列",
+    "titleZh": "台北寶可夢中心 Pokémon Timeless Adventure 伽勒爾系列",
+    "country": "TW",
+    "city": "Taipei",
+    "locationName": "Pokémon Center TAIPEI",
+    "locationNameZh": "台北寶可夢中心",
+    "startDate": "2026-12-12",
+    "summaryZh": "台北寶可夢中心推出伽勒爾地區30週年系列，包含文件夾、鑰匙圈、壓克力磚、貼紙與可拼接道館徽章。官方未公告販售結束日。",
+    "sourceUrl": "https://www.nownews.com/news/6898831",
+    "sourceTitle": "寶可夢中心12月中新品！「聖誕樹皮卡丘、土王雪橇」線上再到貨",
+    "sourceType": "news",
+    "tags": [
+      "寶可夢",
+      "伽勒爾",
+      "30週年"
+    ],
+    "type": "new_product",
+    "endDate": "",
+    "createdAt": "2026-12-13",
+    "needReservation": false,
+    "hasLimitedGoods": false,
+    "displaySourceHash": "a2a3b54d1884df68511a"
   }
 ]
