@@ -1,28 +1,14 @@
 {
-  "date": "2026-12-12",
-  "baselineDate": "2026-12-11",
-  "generatedAt": "2026-12-12T12:55:21.015878+00:00",
-  "baselineEventCount": 55,
+  "date": "2026-12-13",
+  "baselineDate": "2026-12-12",
+  "generatedAt": "2026-12-13T08:02:00.007012+00:00",
+  "baselineEventCount": 57,
   "currentEventCount": 57,
-  "newEventCount": 4,
+  "newEventCount": 0,
   "countsByBrand": {
-    "miffy": 2,
-    "pokemon": 2
+    "miffy": 0,
+    "pokemon": 0
   },
-  "newEventIds": [
-    "mi-44246f",
-    "mi-fa8246",
-    "po-ddac70",
-    "po-taipei-holiday-helpers-20261121"
-  ],
-  "replacements": [
-    {
-      "from": "po-bb191c",
-      "to": "po-da7f36"
-    },
-    {
-      "from": "po-07b561",
-      "to": "po-da20ef"
-    }
-  ]
+  "newEventIds": [],
+  "replacements": []
 }
