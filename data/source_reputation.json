@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T09:58:53+00:00",
+  "updatedAt": "2026-12-23T07:14:49+00:00",
   "sources": {
     "domain:nownews.com": {
-      "confirmed": 23,
+      "confirmed": 26,
       "rejected": 3,
       "uncertain": 0,
-      "crossChecked": 29,
+      "crossChecked": 35,
       "score": 95,
       "label": "nownews.com",
       "kind": "news",
       "host": "nownews.com",
       "handle": "",
       "firstSeen": "2026-06-11",
-      "lastReviewed": "2026-12-13",
+      "lastReviewed": "2026-12-23",
       "lastOutcome": "confirmed",
-      "notes": "Physical Taipei Galar launch Dec 12 corroborated by Pokemon Hubs; online Holiday Helpers restock excluded.",
+      "notes": "Pokémon Hubs corroborates the Paldea line and key holder, and the official shop notice confirms the date-specific entry arrangements at A11.",
       "byBrand": {
         "pokemon": {
-          "confirmed": 23,
+          "confirmed": 26,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 29,
+          "crossChecked": 35,
           "score": 95
         }
       },
       "byType": {
         "new_product": {
-          "confirmed": 22,
+          "confirmed": 25,
           "rejected": 0,
           "uncertain": 0,
-          "crossChecked": 21,
+          "crossChecked": 27,
           "score": 95
         },
         "campaign": {
@@ -57,10 +57,10 @@
       },
       "byCountry": {
         "tw": {
-          "confirmed": 23,
+          "confirmed": 26,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 29,
+          "crossChecked": 35,
           "score": 95
         }
       },
@@ -324,6 +324,36 @@
           "eventId": "po-taipei-galar-20261212",
           "evidenceCount": 2,
           "notes": "Physical Taipei Galar launch Dec 12 corroborated by Pokemon Hubs; online Holiday Helpers restock excluded."
+        },
+        {
+          "date": "2026-12-23",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-taipei-fluffy-dedenne-20261219",
+          "evidenceCount": 2,
+          "notes": "JUKSY and GNN agree the Dedenne plush launched at the Taipei store on Dec 19. The snowman plush in the same article was online only."
+        },
+        {
+          "date": "2026-12-23",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-taipei-holiday-helpers-wave2-20261219",
+          "evidenceCount": 2,
+          "notes": "JUKSY and TVBS corroborate the Holiday Helpers wave-two in-store release on Dec 19; the official entry notice confirms the venue and timing."
+        },
+        {
+          "date": "2026-12-23",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-taipei-paldea-20261225",
+          "evidenceCount": 2,
+          "notes": "Pokémon Hubs corroborates the Paldea line and key holder, and the official shop notice confirms the date-specific entry arrangements at A11."
         }
       ]
     },
@@ -3436,6 +3466,168 @@
           "eventId": "po-0ae310",
           "evidenceCount": 1,
           "notes": "原頁拒絕存取。RSS 標題為巡迴總覽，主辦新聞稿所列八站皆分別有既有資料。"
+        }
+      ]
+    },
+    "domain:esky-mall.com.tw": {
+      "confirmed": 1,
+      "rejected": 0,
+      "uncertain": 0,
+      "crossChecked": 1,
+      "score": 59,
+      "label": "esky-mall.com.tw",
+      "kind": "site",
+      "host": "esky-mall.com.tw",
+      "handle": "",
+      "firstSeen": "2026-12-23",
+      "lastReviewed": "2026-12-23",
+      "lastOutcome": "confirmed",
+      "notes": "Official venue page confirms the floor, dates and Pokémon 30th merchandise. NOWnews independently confirms the venue and range.",
+      "byBrand": {
+        "pokemon": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "byType": {
+        "popup": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "byCountry": {
+        "tw": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-23",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-30th-kaohsiung-esky-20261216",
+          "evidenceCount": 1,
+          "notes": "Official venue page confirms the floor, dates and Pokémon 30th merchandise. NOWnews independently confirms the venue and range."
+        }
+      ]
+    },
+    "domain:grand-van-gogh.com": {
+      "confirmed": 1,
+      "rejected": 0,
+      "uncertain": 0,
+      "crossChecked": 1,
+      "score": 59,
+      "label": "grand-van-gogh.com",
+      "kind": "site",
+      "host": "grand-van-gogh.com",
+      "handle": "",
+      "firstSeen": "2026-12-23",
+      "lastReviewed": "2026-12-23",
+      "lastOutcome": "confirmed",
+      "notes": "Official merchandise and Kobe outline pages verify the limited plush, dates and reservation policy. Kobe Journal corroborates the venue and goods.",
+      "byBrand": {
+        "miffy": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "byType": {
+        "campaign": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "byCountry": {
+        "jp": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-23",
+          "outcome": "confirmed",
+          "brand": "miffy",
+          "type": "campaign",
+          "country": "JP",
+          "eventId": "mi-van-gogh-kobe-20270206",
+          "evidenceCount": 1,
+          "notes": "Official merchandise and Kobe outline pages verify the limited plush, dates and reservation policy. Kobe Journal corroborates the venue and goods."
+        }
+      ]
+    },
+    "domain:pier2.khcc.gov.tw": {
+      "confirmed": 1,
+      "rejected": 0,
+      "uncertain": 0,
+      "crossChecked": 1,
+      "score": 59,
+      "label": "pier2.khcc.gov.tw",
+      "kind": "government",
+      "host": "pier2.khcc.gov.tw",
+      "handle": "",
+      "firstSeen": "2026-12-23",
+      "lastReviewed": "2026-12-23",
+      "lastOutcome": "confirmed",
+      "notes": "Official Pier-2 listing and December venue program confirm warehouse P3, the limited goods and the date range. Miso corroborates venue and dates.",
+      "byBrand": {
+        "miffy": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "byType": {
+        "popup": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "byCountry": {
+        "tw": {
+          "confirmed": 1,
+          "rejected": 0,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 59
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-23",
+          "outcome": "confirmed",
+          "brand": "miffy",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "mi-pier2-dream-voyage-20261223",
+          "evidenceCount": 1,
+          "notes": "Official Pier-2 listing and December venue program confirm warehouse P3, the limited goods and the date range. Miso corroborates venue and dates."
         }
       ]
     }

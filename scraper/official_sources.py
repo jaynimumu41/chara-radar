@@ -1045,6 +1045,7 @@ _POKE_AEON_SCHED = "https://online-event.aeonmall.com/pokemon/"
 _POKEMON_CAFE_NEWS = "https://www.pokemon-cafe.jp/ja/cafe/news/"
 _POKEMON_CAFE_TOKYO_RENEWAL = "https://www.pokemon-cafe.jp/ja/cafe/news/260529_3377.html"
 _POKEMON_CAFE_LATTE = "https://www.pokemon-cafe.jp/ja/cafe/news/260703_3439.html"
+_PIKACHU_SWEETS_ANNIVERSARY = "https://www.pokemon-cafe.jp/ja/pikachu_sweets/news/261023_3474.html"
 _POKEMON_CENTER_HEIGHT_SURVEY = (
     "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-tokyobay/"
     "events/202609/000524.html"
@@ -1260,6 +1261,48 @@ def _pokemon_cafe_latte_event_from_text(text: str, source_url: str,
     }
 
 
+def _pikachu_sweets_anniversary_event_from_text(
+    text: str, source_url: str, correct_city=None, *, today: str | None = None,
+) -> dict | None:
+    """Parse the limited 30th anniversary menu from its official sales table."""
+    title = "ポケモン30周年の記念メニュー！ショートケーキサンドとチョコレートフラッペが新登場！"
+    venue = "ピカチュウスイーツ by ポケモンカフェ"
+    if not all(marker in text for marker in (
+        title, f"販売店舗 {venue}",
+        "ピカチュウのショートケーキサンド 1,200円（税込）",
+        "イーブイの濃厚ショコラフラッペ 1,200円（税込）",
+        "予約なくご利用いただけます",
+        "持ち帰りはご遠慮",
+        "ゲットラテ1杯をセットで注文すると",
+        "ステッカーを1枚プレゼント", "ステッカーは、なくなり次第終了",
+    )):
+        return None
+    period = re.search(
+        r"販売期間\s*(20\d{2})年(\d{1,2})月(\d{1,2})日(?:（[^）]*）)?\s*[〜～]\s*"
+        r"(20\d{2})年(\d{1,2})月(\d{1,2})日",
+        text,
+    )
+    if not period:
+        return None
+    try:
+        start = datetime(*map(int, period.groups()[:3])).date().isoformat()
+        end = datetime(*map(int, period.groups()[3:])).date().isoformat()
+    except ValueError:
+        return None
+    if start > end or end < (today or _today_iso()):
+        return None
+    city = correct_city("東京都豊島区東池袋", venue) if correct_city else "Tokyo"
+    return {
+        "brand": "pokemon", "title": title, "type": "cafe", "country": "JP",
+        "city": city or "Tokyo", "locationName": venue,
+        "startDate": start, "endDate": end,
+        "needReservation": False, "hasLimitedGoods": True,
+        "id": _stable_id("po", source_url),
+        "sourceType": "official_site", "createdAt": _today_iso(),
+        "sourceTitle": title, "sourceUrl": source_url,
+    }
+
+
 def fetch_pokemon_cafe_events(correct_city=None) -> list[dict]:
     """Parse official Pokemon Cafe news for high-confidence physical cafe updates."""
     out: list[dict] = []
@@ -1267,6 +1310,7 @@ def fetch_pokemon_cafe_events(correct_city=None) -> list[dict]:
     for url, parser in (
         (_POKEMON_CAFE_TOKYO_RENEWAL, _pokemon_cafe_tokyo_renewal_event_from_text),
         (_POKEMON_CAFE_LATTE, _pokemon_cafe_latte_event_from_text),
+        (_PIKACHU_SWEETS_ANNIVERSARY, _pikachu_sweets_anniversary_event_from_text),
     ):
         html_text = fetch_html(url)
         if not html_text:

@@ -1,20 +1,29 @@
 {
   "date": "2026-12-23",
   "baselineDate": "2026-12-13",
-  "generatedAt": "2026-12-23T00:31:54.693938+00:00",
+  "generatedAt": "2026-12-23T07:14:48.876773+00:00",
   "baselineEventCount": 59,
-  "currentEventCount": 59,
-  "newEventCount": 5,
+  "currentEventCount": 68,
+  "newEventCount": 14,
   "countsByBrand": {
-    "miffy": 2,
-    "pokemon": 3
+    "miffy": 6,
+    "pokemon": 8
   },
   "newEventIds": [
     "po-5698bc",
     "po-b5db9c",
     "po-63e742",
     "mi-22ae81",
-    "mi-a37155"
+    "po-30th-kaohsiung-esky-20261216",
+    "mi-van-gogh-kobe-20270206",
+    "mi-pier2-dream-voyage-20261223",
+    "mi-a37155",
+    "mi-flower-sakura-20261218",
+    "po-taipei-fluffy-dedenne-20261219",
+    "po-taipei-holiday-helpers-wave2-20261219",
+    "po-taipei-paldea-20261225",
+    "mi-fe3169",
+    "po-479033"
   ],
   "replacements": []
 }

@@ -120,6 +120,15 @@ print("\n[stale_by_year] 舊文年份過濾")
 check("2016年→stale", scrape.stale_by_year("活動於2016年4月19日舉行"), True)
 check("今年→不stale", scrape.stale_by_year("活動於2026年6月1日舉行"), False)
 check("無年份→不stale", scrape.stale_by_year("活動日期未定"), False)
+with mock.patch.object(scrape, "TODAY", "2026-01-02"):
+    check("RSS 舊展期可提前排除，跨年仍進行的活動及重開公告照常檢查", [
+        scrape.has_expired_historic_headline(title) for title in (
+            "「maruko meets miffy」フェア開催！2021年5月1日(土)～5月31日(月)",
+            "ミッフィー展 2025年12月20日(土)～1月10日(土)",
+            "2025年5月1日～5月31日のフェアが2026年2月1日に再開",
+            "ミッフィー新商品 2025年限定デザイン",
+        )
+    ], [True, False, False, False])
 
 saved_rejected = scrape._REJECTED
 scrape._REJECTED = {
@@ -1553,6 +1562,34 @@ check("Pokémon Cafe 選べるポケモンラテ新拉花解析",
       (pokemon_latte["id"], pokemon_latte["type"], pokemon_latte["locationName"],
        pokemon_latte["startDate"], pokemon_latte["endDate"], pokemon_latte["needReservation"]),
       ("po-4090c2", "cafe", "Pokémon Cafe TOKYO / OSAKA", "2026-07-17", "", True))
+pikachu_sweets_html = (
+    "<h3>ポケモン30周年の記念メニュー！ショートケーキサンドとチョコレートフラッペが新登場！</h3>"
+    "<p>2026.10.23</p><p>ピカチュウのショートケーキサンド　1,200円（税込）</p>"
+    "<p>イーブイの濃厚ショコラフラッペ　1,200円（税込）</p>"
+    "<p>ゲットラテ1杯をセットで注文すると、ステッカーを1枚プレゼント！</p>"
+    "<p>ステッカーは、なくなり次第終了となります。</p>"
+    "<table><tr><th>販売店舗</th><td>ピカチュウスイーツ by ポケモンカフェ</td></tr>"
+    "<tr><th>販売期間</th><td>2026年11月5日（木）〜2026年12月31日（木）</td></tr></table>"
+    "<p>予約なくご利用いただけます。持ち帰りはご遠慮いただいております。</p>"
+)
+pikachu_sweets_text = official_sources._visible_text(pikachu_sweets_html)
+pikachu_sweets_url = official_sources._PIKACHU_SWEETS_ANNIVERSARY
+pikachu_sweets_parser = official_sources._pikachu_sweets_anniversary_event_from_text
+with mock.patch.object(official_sources, "fetch_html", return_value=pikachu_sweets_html):
+    with mock.patch.object(official_sources, "_today_iso", return_value="2026-12-31"):
+        sweets_events = official_sources.fetch_pokemon_cafe_events(correct_city=scrape.correct_city)
+check("皮卡丘甜點解析販售期間及免預約與限定贈品，最後販售日仍生效",
+      [(ev["id"], ev["city"], ev["startDate"], ev["endDate"],
+        ev["needReservation"], ev["hasLimitedGoods"]) for ev in sweets_events],
+      [("po-479033", "Tokyo", "2026-11-05", "2026-12-31", False, True)])
+check("皮卡丘甜點官方繁中顯示通過來源指紋",
+      [display_zh.event_display_errors(display_zh.apply_event_display(ev)) for ev in sweets_events],
+      [[]])
+check("皮卡丘甜點活動逾期不回傳",
+      pikachu_sweets_parser(pikachu_sweets_text, pikachu_sweets_url, today="2027-01-01"), None)
+check("皮卡丘甜點缺販售期間不採公告日",
+      pikachu_sweets_parser(pikachu_sweets_text.replace("販売期間", "公開日"),
+                            pikachu_sweets_url, today="2026-12-31"), None)
 pokemon_height_survey = official_sources._pokemon_center_height_survey_event_from_text(
     "公開日：2026-09-14 ポケモンセンタートウキョーベイ "
     "9 月 18 日（金）～ 9 月 27 日（日）、ららぽーとTOKYO-BAY館内で"
@@ -2935,6 +2972,10 @@ for official, media in (
 check("9090聯名活動頁是主辦公告", scrape.source_type_for_url("https://yz-store.com/en-tw/pages/9090-chiikawa"), "official_site")
 check("9090普通網路商店商品頁不視為活動公告",
       scrape.source_type_for_url("https://yz-store.com/products/9090-shirt"), "media")
+check("PR TIMES 兩個官網的同一新聞稿共用去重識別", (
+    scrape.source_type_for_url("https://prtimes.com/main/html/rd/p/000002311.000022901.html"),
+    scrape._real_source_url({"sourceUrl": "https://prtimes.com/main/html/rd/p/000002311.000022901.html?x=1"}),
+), ("official_social", "https://prtimes.jp/main/html/rd/p/000002311.000022901.html"))
 check("駁二、義享與梵谷展單一會場或商品公告標為官方，媒體報導仍分開", [
     scrape.source_type_for_url(url) for url in (
         "https://pier2.khcc.gov.tw/exhibition/info/2033/",
@@ -4054,6 +4095,18 @@ check("New Kiddy Land products use exact-fingerprint zh-TW overrides", (
 
 translation_metrics = {"translationPendingCount": 0}
 pending_metrics = {"translationPendingCount": 0}
+new_year_miffy = display_zh.apply_event_display({
+    "brand": "miffy", "id": "mi-fe3169", "type": "campaign", "country": "JP", "city": "",
+    "title": "Miffy miffy style 各店ノベルティデイ", "locationName": "miffy style 各店＋キデイランド対象店",
+    "sourceTitle": "2027年1月1日(金・祝)～スタート!miffy style 各店ノベルティデイ - キデイランド",
+    "startDate": "2027-01-01", "endDate": "", "needReservation": False, "hasLimitedGoods": True,
+})
+check("miffy style 新年贈禮與同日的生肖玩偶合併顯示，贈完為止", (
+    new_year_miffy.get("displaySourceHash"),
+    "2,970 日圓" in new_year_miffy.get("summaryZh", ""),
+    "送完為止" in new_year_miffy.get("summaryZh", ""),
+    display_zh.event_display_errors(new_year_miffy),
+), ("c75d2ead99361b3b42c0", True, True, []))
 with mock.patch.object(scrape, "TODAY", "2026-12-05"):
     ready, pending_ids, pending_urls = scrape.translated_events_only(
         [dict(gransta_raw)], [translated_gransta], "test", translation_metrics

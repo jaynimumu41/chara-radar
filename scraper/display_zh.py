@@ -42,6 +42,25 @@ _POCKET_TOUR_TAGS_ZH = ["吉伊卡哇", "吉伊卡哇袋著走", "快閃店", "�
 # Verified source translations may be added here only under the exact
 # source fingerprint printed by the scraper. Never key an override by ID alone.
 STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
+    "c75d2ead99361b3b42c0": {
+        "titleZh": "miffy style 新年門市活動｜生肖羊米飛兔玩偶與購物贈禮",
+        "locationNameZh": "日本 miffy style 各門市",
+        "summaryZh": (
+            "1 月 1 日起推出熟睡姿勢的生肖羊米飛兔小玩偶，售價 2,970 日圓。"
+            "元旦或隔日休館的門市順延至開門日。實體門市另有購物贈禮，每筆限領一份，送完為止。"
+        ),
+        "tags": ["米飛兔", "miffy style", "生肖羊", "門市贈禮"],
+    },
+    "59deb3ffdd2af303bf61": {
+        "titleZh": "皮卡丘甜點｜寶可夢 30 週年限定甜點與飲品",
+        "locationNameZh": "Pikachu Sweets by Pokémon Cafe（東京池袋 Sunshine City Alpa 2 樓）",
+        "summaryZh": (
+            "推出皮卡丘草莓蛋糕三明治與伊布濃巧克力冰沙，兩款各 1,200 日圓（含稅）。"
+            "蛋糕三明治搭配伊布冰沙或 Get Latte，可獲一張隨機紀念貼紙，送完為止。"
+            "蛋糕三明治僅限店內享用，入店免預約。"
+        ),
+        "tags": ["寶可夢", "限定餐飲", "30 週年", "限量贈品"],
+    },
     "147888f02e89b75611eb": {
         "titleZh": "寶可夢中心快閃店｜水戶內原 AEON Mall",
         "locationNameZh": "水戶內原 AEON Mall 2 樓 AEON Hall",

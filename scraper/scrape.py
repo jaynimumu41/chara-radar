@@ -535,7 +535,7 @@ def is_official_source(source: str) -> bool:
 # （寧可顯示「日期未定」，也不要顯示錯的日期）。
 TRUSTED_DATE_DOMAINS = [
     # 新聞稿 / 官方
-    "prtimes.jp", "atpress.ne.jp", "dreamnews.jp",
+    "prtimes.jp", "prtimes.com", "atpress.ne.jp", "dreamnews.jp",
     "pokemon.co.jp", "pokemon.com.tw", "tw.portal-pokemon.com", "pokemon-cafe.jp",
     "oneheart65.net",
     "sanrio.co.jp", "sanrio.com.tw",
@@ -543,7 +543,7 @@ TRUSTED_DATE_DOMAINS = [
     "chiikawapark-tokyo.jp", "contents-abema.com",
     "dickbruna.jp", "miffykitchenbakery.jp", "tourism.chcg.gov.tw",
     # 場館 / 百貨 / 商場 / Outlet（單一活動頁，日期通常只有該活動）
-    "tokyo-skytree.jp", "sunshinecity.jp", "parco.jp", "lucua.jp", "aeonmall.com",
+    "tokyo-skytree.jp", "sunshinecity.jp", "parco.jp", "lucua.jp", "aeonmall.com", "aeonmall.jp",
     "mitsui-shopping-park.com", "mitsui-shopping-park.com.tw", "aws.feds.com.tw",
     "takashimaya.co.jp", "mistore.jp",
     "hankyu-dept.co.jp", "hankyu-hanshin-dept.co.jp", "daimaru.co.jp",
@@ -572,7 +572,7 @@ def is_unstable_source_url(url: str) -> bool:
     return not u or "google.com/search" in u or "news.google.com" in u
 
 
-PRESS_RELEASE_DOMAINS = ("prtimes.jp", "atpress.ne.jp", "dreamnews.jp")
+PRESS_RELEASE_DOMAINS = ("prtimes.jp", "prtimes.com", "atpress.ne.jp", "dreamnews.jp")
 
 
 def source_type_for_url(url: str) -> str:
@@ -1604,6 +1604,15 @@ def stale_by_year(text: str, scan_chars: int = 4000) -> bool:
     years = [int(y) for y in _YEAR_RE.findall((text or "")[:scan_chars])]
     return bool(years) and max(years) < CURRENT_YEAR
 
+
+def has_expired_historic_headline(title: str) -> bool:
+    """Skip resurfaced news only when the headline itself gives an old period."""
+    years = [int(year) for year in _YEAR_RE.findall(title)]
+    if not years or max(years) >= int(TODAY[:4]):
+        return False
+    start, end = extract_dates(title, ref_year=years[0], is_html=False)
+    return bool(start and end and start < end < TODAY)
+
 # ── 新聞時效過濾 ───────────────────────────────────────────────────────────────
 
 MAX_NEWS_AGE_DAYS = 45  # 只處理近 N 天發布的新聞（過舊的多半是已結束活動）
@@ -2618,6 +2627,13 @@ def normalize_source_event(event: dict, *, source_url: str = "", page_text: str 
 
 def _real_source_url(ev: dict) -> str:
     url = ev.get("sourceUrl", "")
+    release = re.fullmatch(
+        r"https://(?:www\.)?prtimes\.(?:jp|com)(/main/html/rd/p/\d+\.\d+\.html)(?:[?#].*)?",
+        url,
+        re.I,
+    )
+    if release:
+        return "https://prtimes.jp" + release[1]
     return "" if "google.com/search" in url else url
 
 def is_same_event_for_update_diff(old: dict, new: dict) -> bool:
@@ -2743,9 +2759,8 @@ def dedup_events(events: list[dict]) -> tuple[list[dict], int]:
         return score
 
     def direct_url(e: dict) -> str | None:
-        u = e.get("sourceUrl", "")
         # 只有真實文章 URL 才拿來比對；搜尋連結是通用的，不算重複
-        return u if u and "google.com/search" not in u else None
+        return _real_source_url(e) or None
 
     for ev in events:
         b = ev.get("brand", "")
@@ -3436,6 +3451,8 @@ def run(brands: list[str], official_only: bool = False):
             if is_roundup_title(item["title"]):  # 多活動彙整/懶人包：略過（活動由單一來源/官方帶入）
                 continue
             if is_rejected_title(item["title"]):  # 標題在黑名單（已確認壞資料）
+                continue
+            if has_expired_historic_headline(item["title"]):
                 continue
             age = pubdate_age_days(item["pubDate"])  # 過舊新聞跳過（多半已結束）
             if age is not None and age > MAX_NEWS_AGE_DAYS:
