@@ -953,6 +953,19 @@ cafe_year_end_rows = audit_official_coverage.audit_candidates(
     },
     today="2026-12-04",
 )
+cafe_maintenance_url = "https://www.pokemon-cafe.jp/ja/cafe/news/261223_3515.html"
+cafe_maintenance_row = audit_official_coverage.audit_candidates(
+    [audit_official_coverage.OfficialCandidate("pokemon", "pokemon-cafe-news", cafe_maintenance_url)],
+    details_by_url={
+        cafe_maintenance_url: '<h1><img></h1><p class="date">2026.12.23</p>'
+                              '<h3>システムメンテナンスによる予約サービス停止のお知らせ</h3>'
+                              '<p>2026年12月25日（金）22:00～24:00（予定）</p>',
+    },
+    today="2026-12-23",
+)[0]
+check("寶可夢咖啡廳的預約系統維護不列為活動待審", (
+    cafe_maintenance_row.status, cafe_maintenance_row.reason,
+), ("ignored", "Pokemon Cafe reservation-system maintenance notice"))
 check("寶可夢咖啡廳稽核從實際標題區分營業時間與新菜單",
       [(row.status, row.risk) for row in cafe_year_end_rows],
       [("ignored", "-"), ("needs_review", "high")])

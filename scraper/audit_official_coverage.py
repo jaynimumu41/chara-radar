@@ -674,6 +674,11 @@ def _scope_ignore_reason(candidate: OfficialCandidate, title: str, detail: str,
         cafe_title = clean_text(cafe_heading.group(1) if cafe_heading else title)
         if re.fullmatch(r"年末年始(?:の)?営業時間(?:について|のお知らせ)", cafe_title):
             return "Pokemon Cafe holiday business-hours notice"
+        if re.fullmatch(
+            r"システムメンテナンスによる予約(?:サービス|システム)(?:停止|休止)(?:のお知らせ|について)",
+            cafe_title,
+        ):
+            return "Pokemon Cafe reservation-system maintenance notice"
         visible = clean_text(detail)
         if re.search(r"予約[^。\n]{0,30}(?:受け付け|受付)", visible):
             return "Pokemon Cafe monthly seat-reservation schedule, not a new menu or event"
