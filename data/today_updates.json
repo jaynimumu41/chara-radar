@@ -1,17 +1,20 @@
 {
-  "date": "2026-12-13",
-  "baselineDate": "2026-12-12",
-  "generatedAt": "2026-12-13T09:58:16.656255+00:00",
-  "baselineEventCount": 57,
+  "date": "2026-12-23",
+  "baselineDate": "2026-12-13",
+  "generatedAt": "2026-12-23T00:31:54.693938+00:00",
+  "baselineEventCount": 59,
   "currentEventCount": 59,
-  "newEventCount": 2,
+  "newEventCount": 5,
   "countsByBrand": {
-    "miffy": 1,
-    "pokemon": 1
+    "miffy": 2,
+    "pokemon": 3
   },
   "newEventIds": [
-    "mi-kamawanu-vol10-20261217",
-    "po-taipei-galar-20261212"
+    "po-5698bc",
+    "po-b5db9c",
+    "po-63e742",
+    "mi-22ae81",
+    "mi-a37155"
   ],
   "replacements": []
 }
