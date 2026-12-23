@@ -36,7 +36,7 @@ const state = {
   view: 'events', brand: BRAND_ORDER[0],
   todayOnly: false, window: '', type: 'all', sort: 'recommended'
 };
-const feeds = { events: null, stores: null, updates: null };
+const feeds = { events: null, stores: null, updates: null, updatedAt: null, health: null };
 let loading = false;
 let calendar = {};
 const saved = loadSaved();
@@ -152,7 +152,7 @@ function eventLocation(event) {
 }
 
 function getTodayUpdateIds() {
-  if (feeds.updates?.date !== calendar.TW || !Array.isArray(feeds.updates?.newEventIds)) return null;
+  if (!feeds.events || feeds.updates?.date !== calendar.TW || !Array.isArray(feeds.updates?.newEventIds)) return null;
   return new Set(feeds.updates.newEventIds);
 }
 
@@ -217,11 +217,16 @@ function renderControls() {
     const pool = stores ? filteredStores({ ignoreBrand: true }) : filteredEvents({ ignoreBrand: true });
     const counts = Object.fromEntries(BRAND_ORDER.map(brand => [brand, 0]));
     pool.forEach(item => { counts[item.brand] += 1; });
-    BRAND_ORDER.forEach(brand => { element(`brand-count-${brand}`).textContent = loading ? '' : counts[brand]; });
+    const hasData = stores ? feeds.stores !== null : feeds.events !== null;
+    BRAND_ORDER.forEach(brand => {
+      const count = element(`brand-count-${brand}`);
+      count.hidden = loading || !hasData;
+      count.textContent = count.hidden ? '' : counts[brand];
+    });
   }
 
   if (eventControls) {
-    const updateIds = getTodayUpdateIds();
+    const updateIds = loading ? null : getTodayUpdateIds();
     const todayButton = element('filter-today');
     todayButton.disabled = !updateIds;
     todayButton.title = updateIds || loading ? '' : '今日更新待同步（台灣時間）';
@@ -466,11 +471,12 @@ function renderSystemHealth(health, updatedAt) {
   if (hasTimestamp && health?.status === 'limited' && !partial) {
     status.setAttribute('title', '台灣時間。這次同步有重試紀錄，公開情報已核對。');
   }
-  alert.hidden = !stale && !failed && !partial;
-  element('system-health-message').textContent = failed
-    ? '最近一次同步未完成，目前顯示上一版已核對的情報。'
-    : stale ? '距離上次成功同步已超過一天，目前顯示上一版情報。'
-      : partial ? '部分來源會在下次同步補查，目前顯示已核對的情報。' : '';
+  const hasViewData = state.view === 'stores' ? feeds.stores !== null : feeds.events !== null;
+  alert.hidden = !hasViewData || (!stale && !failed && !partial);
+  element('system-health-message').textContent = alert.hidden ? ''
+    : failed ? '最近一次同步未完成，目前顯示上一版已核對的情報。'
+      : stale ? '距離上次成功同步已超過一天，目前顯示上一版情報。'
+        : '部分來源會在下次同步補查，目前顯示已核對的情報。';
 }
 
 async function loadData() {
@@ -488,6 +494,8 @@ async function loadData() {
   feeds.events = Array.isArray(events) ? events.filter(event => event?.id && BRAND_ORDER.includes(event.brand)) : null;
   feeds.stores = stores && typeof stores === 'object' && !Array.isArray(stores) ? stores : null;
   feeds.updates = updates;
+  feeds.updatedAt = lastUpdated?.updatedAt;
+  feeds.health = health;
   const types = new Set((feeds.events || []).map(event => event.type));
   const typeSelect = element('event-type');
   const fallbacks = ['store', 'lottery', 'reservation'];
@@ -500,7 +508,7 @@ async function loadData() {
     typeSelect.add(new Option('需要預約', 'booking'));
   }
   loading = false;
-  renderSystemHealth(health, lastUpdated?.updatedAt);
+  renderSystemHealth(feeds.health, feeds.updatedAt);
   renderHome();
 }
 
@@ -512,6 +520,7 @@ function resetFilters() {
 
 function changeView(view) {
   state.view = view;
+  if (!loading) renderSystemHealth(feeds.health, feeds.updatedAt);
   renderHome();
   window.scrollTo({ top: 0 });
 }

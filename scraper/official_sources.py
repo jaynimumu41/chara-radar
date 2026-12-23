@@ -1041,6 +1041,7 @@ def fetch_chiikawa_movie_popups(correct_city=None) -> list[dict]:
 
 
 _POKE_SCHED = "https://oneheart65.net/pokemoncenterbranch_schedule_2/"
+_POKE_AEON_SCHED = "https://online-event.aeonmall.com/pokemon/"
 _POKEMON_CAFE_NEWS = "https://www.pokemon-cafe.jp/ja/cafe/news/"
 _POKEMON_CAFE_TOKYO_RENEWAL = "https://www.pokemon-cafe.jp/ja/cafe/news/260529_3377.html"
 _POKEMON_CAFE_LATTE = "https://www.pokemon-cafe.jp/ja/cafe/news/260703_3439.html"
@@ -1062,6 +1063,29 @@ _POKE_HTML_ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.I | re.S)
 _POKE_HTML_CELL = re.compile(r"<t[dh]\b[^>]*>.*?</t[dh]>", re.I | re.S)
 _POKE_HTML_VENUE = re.compile(
     r"<(?:strong|b)\b[^>]*>(.*?)</(?:strong|b)>", re.I | re.S)
+_POKE_AEON_SCHEDULE = re.compile(
+    r'<section\b[^>]*class="p-branch__inner-mall"[^>]*>(.*?)</section>', re.S,
+)
+_POKE_AEON_ROW = re.compile(
+    r"<dt>期\s*間</dt>\s*<dd>(.*?)</dd>\s*</dl>\s*<dl>\s*"
+    r'<dt>実施店舗</dt>\s*<dd>\s*<span class="pref">(.*?)</span>\s*'
+    r'<span class="mall">(.*?)</span>(.*?)</dd>', re.S,
+)
+_POKE_AEON_DATES = re.compile(
+    r"(20\d\d)年(\d{1,2})月(\d{1,2})日[（(][^）)]*[）)]\s*[〜～]\s*"
+    r"(?:(20\d\d)年)?(\d{1,2})月(\d{1,2})日[（(][^）)]*[）)]",
+)
+# Known venue announcements for the exact published schedules.
+_POKE_AEON_VENUE_PAGES = {
+    ("イオンモール水戸内原", "2026-10-23", "2026-12-20"):
+        "https://mitouchihara.aeonmall.jp/event/07cdde17-f575-42bc-bffa-7962beef2f6f",
+    ("イオンモール宮崎", "2026-10-30", "2026-12-26"):
+        "https://miyazaki.aeonmall.jp/event/a3a7b825-d5b6-4885-8c54-bdeec4a064d1",
+    ("イオンモール大和郡山", "2026-11-13", "2027-01-11"):
+        "https://yamatokoriyama.aeonmall.jp/event/9a2047a3-f89d-417a-8024-b5e3653fffda",
+    ("イオンモール高崎", "2026-12-18", "2027-01-31"):
+        "https://takasaki.aeonmall.jp/event/46e544ea-f04a-45fe-b357-9e718cffebbd",
+}
 
 
 def _pokemon_popup_schedule_rows(page: str) -> list[tuple[str, ...]]:
@@ -1102,10 +1126,13 @@ def _pokemon_popup_events_from_text(
     correct_city=None,
     *,
     today: str | None = None,
+    source_url: str = _POKE_SCHED,
 ) -> tuple[list[dict], int]:
     today = today or _today_iso()
-    rows = _pokemon_popup_schedule_rows(page)
+    official_aeon = source_url == _POKE_AEON_SCHED
+    rows = _pokemon_aeon_popup_rows(page) if official_aeon else _pokemon_popup_schedule_rows(page)
     out, seen = [], set()
+    valid_rows = 0
     for sy, sm, sd, ey, em, ed, pref, venue, addr in rows:
         pref = pref.strip()
         venue = re.sub(r"\s+", " ", venue).strip()
@@ -1114,12 +1141,23 @@ def _pokemon_popup_events_from_text(
         ey = int(ey) if ey else (sy + 1 if em < sm else sy)
         start = f"{sy:04d}-{sm:02d}-{sd:02d}"
         end = f"{ey:04d}-{em:02d}-{ed:02d}"
+        try:
+            if date.fromisoformat(end) < date.fromisoformat(start):
+                continue
+        except ValueError:
+            continue
+        valid_rows += 1
         key = venue + start
         if end < today or key in seen:
             continue
         seen.add(key)
         loc = f"{venue} {addr}".strip()
         city = correct_city(pref, venue, addr) if correct_city else None
+        event_id = _stable_id("po", key)
+        event_url = source_url
+        if official_aeon:
+            event_url = _POKE_AEON_VENUE_PAGES.get(
+                (venue, start, end), f"{source_url}#{event_id}")
         out.append({
             "brand": "pokemon",
             "title": f"Pokemon Center 出張所 in {venue}",
@@ -1129,12 +1167,32 @@ def _pokemon_popup_events_from_text(
             "summaryZh": f"寶可夢中心出張所於{pref}{venue}期間限定登場，販售多樣寶可夢周邊商品。",
             "needReservation": False, "hasLimitedGoods": True,
             "tags": ["寶可夢", "出張所", "快閃店", "日本"],
-            "id": _stable_id("po", key),
-            "sourceType": "official_social", "createdAt": today,
+            "id": event_id,
+            "sourceType": "official_site" if official_aeon else "official_social", "createdAt": today,
             "sourceTitle": f"ポケモンセンター出張所in{venue}（{start}～{end}）",
-            "sourceUrl": _POKE_SCHED,
+            "sourceUrl": event_url,
         })
-    return out, len(rows)
+    return out, valid_rows
+
+
+def _pokemon_aeon_popup_rows(page: str) -> list[tuple[str, ...]]:
+    """Read dates and venues only from AEON's official popup schedule section."""
+    section = _POKE_AEON_SCHEDULE.search(page or "")
+    if not section:
+        return []
+    rows = []
+    for period_html, pref_html, mall_html, floor_html in _POKE_AEON_ROW.findall(section[1]):
+        period = _POKE_AEON_DATES.fullmatch(_plain_text(period_html))
+        if not period:
+            continue
+        sy, sm, sd, ey, em, ed = period.groups()
+        venue = _plain_text(mall_html)
+        # The AEON roundup repeats 2026 for the January closing date here.
+        # The venue announcement and Pokémon's Holiday page both give 2027.
+        if venue == "イオンモール大和郡山" and period.groups() == ("2026", "11", "13", "2026", "1", "11"):
+            ey = "2027"
+        rows.append((sy, sm, sd, ey, em, ed, _plain_text(pref_html), venue, _plain_text(floor_html)))
+    return rows
 
 
 def _pokemon_cafe_tokyo_renewal_event_from_text(text: str, source_url: str,
@@ -1299,13 +1357,12 @@ def fetch_pokemon_store_events(correct_city=None) -> list[dict]:
 
 
 def fetch_pokemon_popups(correct_city=None) -> list[dict]:
-    """解析寶可夢出張所排程，回傳「現行（未過期）」出張所的成品情報清單。零 Gemini。
-    （oneheart65 為維護良好的排程彙整站，羽生等日期經官方 AEON 頁交叉驗證一致。）"""
-    page = _page_text(_POKE_SCHED, max_bytes=800000)
+    """Read current Pokémon Center popups from AEON's official schedule."""
+    page = _page_text(_POKE_AEON_SCHED, max_bytes=800000)
     if not page:
         raise RuntimeError("寶可夢期間限定店排程抓取失敗（直連＋代理都不行）")
     out, parsed_rows = _pokemon_popup_events_from_text(
-        page, correct_city=correct_city)
+        page, correct_city=correct_city, source_url=_POKE_AEON_SCHED)
     if not parsed_rows:
         raise RuntimeError("寶可夢期間限定店排程頁可達，但目前版型無法解析")
     return out
@@ -1643,6 +1700,8 @@ def fetch_pokemon_tw_goods(correct_city=None, max_pages: int = 5, fresh_days: in
 
 _MIFFY_LIST = "https://dickbruna.jp/event/"
 _MIFFY_NEWS_LIST = "https://dickbruna.jp/news/"
+_MIFFY_OSAKA_ZAKKA = "https://dickbruna.jp/news/202612/50369/"
+_MIFFY_ZAKKA_OVERVIEW = "https://dickbruna.jp/news/202612/50363/"
 _MIFFY_MIIA_WINTER_POPUP = "https://dickbruna.jp/news/202611/49952/"
 # 列表項：### <活動標題> 2026.05.27](https://dickbruna.jp/news/202605/46167/)
 _MIFFY_ROW = re.compile(
@@ -1891,6 +1950,11 @@ def _kiddy_is_out_of_scope_product(title: str) -> bool:
 def is_miffy_out_of_scope_collaboration(url: str) -> bool:
     canonical_url = url.split("?", 1)[0].split("#", 1)[0].rstrip("/")
     return canonical_url in _MIFFY_BROAD_COLLABORATION_URLS
+
+
+def is_miffy_zakka_overview(url: str) -> bool:
+    canonical_url = url.split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    return canonical_url == _MIFFY_ZAKKA_OVERVIEW.rstrip("/")
 
 
 def _drop_same_day_kiddy_product_details(events: list[dict], *, today: str | None = None) -> list[dict]:
@@ -2194,6 +2258,39 @@ def _miffy_multi_venue_events(
     return out
 
 
+def _miffy_osaka_zakka_event(title: str, detail_text: str, *, today: str) -> dict | None:
+    venue = "あべのハルカス近鉄本店 ウイング館4階第2催会場"
+    normalized = detail_text.translate(str.maketrans("（）", "()"))
+    period = re.search(rf"期間\s*[:：]?\s*{_JP_DATE_RANGE}", normalized)
+    if not period or not re.search(rf"会場\s*[:：]?\s*{re.escape(venue)}", normalized):
+        return None
+    start, end = _date_range_to_iso(*period.groups())
+    try:
+        if date.fromisoformat(start) > date.fromisoformat(end) or end < today:
+            return None
+    except ValueError:
+        return None
+    return {
+        "brand": "miffy",
+        "title": "Miffy ミッフィーzakkaフェスタ あべのハルカス近鉄本店",
+        "type": "popup",
+        "country": "JP",
+        "city": "Osaka",
+        "locationName": venue,
+        "startDate": start,
+        "endDate": end,
+        "summaryZh": "米飛兔雜貨祭現場販售 10 週年紀念商品與活動限定周邊，共 1,000 項以上商品。1 月 3 日及 4 日的部分入場時段採事前預約，詳情見場館公告。",
+        "needReservation": False,
+        "hasLimitedGoods": True,
+        "tags": ["米飛兔", "雜貨祭", "10 週年", "快閃店", "限定周邊"],
+        "id": _stable_id("mi", _MIFFY_OSAKA_ZAKKA),
+        "sourceType": "official_site",
+        "createdAt": today,
+        "sourceTitle": f"{title} - dickbruna.jp",
+        "sourceUrl": _MIFFY_OSAKA_ZAKKA,
+    }
+
+
 def _miffy_special_single_event(title: str, url: str, detail_text: str,
                                 ref_year: int, extract_dates,
                                 correct_city) -> dict | None:
@@ -2315,25 +2412,21 @@ def fetch_kiddyland_miffy_events(extract_dates, correct_city, max_articles=8, fr
 
 
 def fetch_miffy_events(extract_dates, correct_city, max_articles=16, fresh_days=80) -> list[dict]:
-    """解析 Miffy 官方 dickbruna.jp/event/ 列表，逐篇抓開催期間，回傳現行成品情報。零 Gemini。
-    需傳入 scrape.extract_dates 與 scrape.correct_city。"""
+    """解析 dickbruna.jp 活動與全部消息列表，逐篇抓開催期間。零 Gemini。"""
     out: list[dict] = []
-    md = _proxy_markdown(_MIFFY_LIST) or _page_text(_MIFFY_LIST)
-    if not md:
-        print("    ⚠️  Miffy dickbruna 列表抓取失敗（直連＋代理都不行）")
+    rows = _miffy_rows(_page_text(_MIFFY_LIST))
+    rows.extend(_miffy_rows(_page_text(_MIFFY_NEWS_LIST)))
+    if not rows:
+        print("    ⚠️  Miffy dickbruna 活動與消息列表無可解析的項目")
         return fetch_kiddyland_miffy_events(extract_dates, correct_city)
-    from datetime import date as _d
     today = _today_iso()
+    current_date = date.fromisoformat(today)
     seen = set()
-    rows = _miffy_rows(md)
-    news_md = _proxy_markdown(_MIFFY_NEWS_LIST) or _page_text(_MIFFY_NEWS_LIST)
-    if news_md:
-        rows.extend(_miffy_rows(news_md))
     for title, py, pm, pd, url in rows:
         if len(out) >= max_articles:
             break
         title = re.sub(r"\s+", " ", title).strip()
-        if url in seen or is_miffy_out_of_scope_collaboration(url):
+        if url in seen or is_miffy_out_of_scope_collaboration(url) or is_miffy_zakka_overview(url):
             continue
         # 類別過濾：只收購物型活動
         if not any(k in title.lower() for k in _MIFFY_INCLUDE):
@@ -2342,10 +2435,18 @@ def fetch_miffy_events(extract_dates, correct_city, max_articles=16, fresh_days=
             continue
         # 發布太舊的略過（避免翻到去年活動）
         try:
-            if (_d.today() - _d(int(py), int(pm), int(pd))).days > fresh_days:
+            if (current_date - date(int(py), int(pm), int(pd))).days > fresh_days:
                 continue
         except ValueError:
             pass
+        if url == _MIFFY_OSAKA_ZAKKA:
+            detail = _page_text(url)
+            osaka_event = _miffy_osaka_zakka_event(
+                title, _main_article_text(detail, title), today=today)
+            if osaka_event:
+                out.append(osaka_event)
+            seen.add(url)
+            continue
         detail = _proxy_markdown(url) or _page_text(url)
         if not detail:
             continue

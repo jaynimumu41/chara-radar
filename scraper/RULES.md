@@ -13,7 +13,7 @@ Chiikawa（吉伊卡哇）已停用，Sanrio（三麗鷗）維持暫停。兩者
 
 | 管線 | 來源 | 是否用 AI | 程式位置 |
 | -- | -- | -- | -- |
-| 結構化官方頁（零 Gemini） | 寶可夢 `oneheart65.net` 出張所排程＋`pokemon-cafe.jp` 官方 café news＋台灣官方商品頁 `tw.portal-pokemon.com/goods/`、Miffy `dickbruna.jp/event/`＋`dickbruna.jp/news/` 指定活動＋Kiddy Land / miffy style 站內搜尋 | 否，regex + 模板 | `official_sources.py` |
+| 結構化官方頁（零 Gemini） | 寶可夢 `online-event.aeonmall.com/pokemon/` 官方快閃店排程＋`pokemon-cafe.jp` 官方 café news＋台灣官方商品頁 `tw.portal-pokemon.com/goods/`、Miffy `dickbruna.jp/event/`＋`dickbruna.jp/news/` 指定活動＋Kiddy Land / miffy style 站內搜尋 | 否，regex + 模板 | `official_sources.py` |
 | 官方新聞稿 + 一般新聞 | PR TIMES 關鍵字、Google News RSS（日文 + 中文） | 是，Gemini 萃取 | `scrape.py` |
 
 - 結構化來源每次跑都以官方最新清單覆蓋同來源 URL 的舊資料（過期由 `clean_events` 移除）。
@@ -22,7 +22,7 @@ Chiikawa（吉伊卡哇）已停用，Sanrio（三麗鷗）維持暫停。兩者
 - `data/health.json` 只代表最後一次通過發布閘門的資料狀態。前端超過 30 小時沒有成功同步才顯示警告；有延後候選但資料仍正確時只顯示琥珀色同步狀態，不把有限覆蓋誤報成整體失敗。
 - `scraper/audit_official_coverage.py` 會稽核 Pokémon / Miffy 官方入口（Pokémon Cafe、台灣 Pokémon goods、Pokemon Center 店鋪 news/events、Dick Bruna event/news、Kiddy Land/miffy style 搜尋），標記 `parsed` / `ignored` / `needs_review`。每天 agent 需看 high/medium risk；不是自動入庫，而是用來防「官方有但 parser 沒接」。
 - `scraper/audit_pokemon_stores.py` 和 `scraper/audit_miffy_stores.py` 會把 `data/stores.json` 內每間常設據點的 `officialName`，與品牌當前官方實體店來源逐一比對。`missing` 代表官方新增但本地漏列，`stale` 代表官方已下架或改名；每次修改常設店資料後及每日 agent 驗證時，兩支稽核都以 `--fail-on-review` 執行，清除差異後再發布。
-- oneheart65 的 Pokémon Center 出張所不是品牌官方站，但本專案以結構化方式解析其排程，日期已列入可信日期來源；完整起訖日的出張所不再進每日 agent 高風險候選。
+- Pokémon Center 在 AEON Mall 的快閃店使用主辦方的會場排程。已核實的場次優先連到當地商場公告，遇到公告日期矛盾時以場館與品牌官網交叉查證。排程只更新已核實的場次，獨立會場與等待重譯的已驗證資料照常保留。
 - 台灣寶可夢官方商品頁會解析 Next.js embedded data，只收「內頁明確寫 Pokémon Center TAIPEI 登場／販售」的近期商品；例外是官方頁明確列出 `POP UP Promotion`、活動期間與台灣實體活動店鋪者（例如 K.UNO / U-TREASURE）可收為 `popup`。LINE 貼圖/主題、卡牌、遊戲、純線上授權商品一律過濾。Instagram 僅作 agent/人工驗證輔助，不納入純 Python 抓取主來源。
 - 台灣 Pokémon Center 新品若只出現在 NOWnews / Pokemon Hubs 等二手來源，需列入 agent 高風險候選；但若內文明確寫台灣寶可夢中心 / Pokémon Center TAIPEI、實體店開賣日、商品內容，且沒有官方或其他來源反證，可暫留，不因官方商品頁查無同筆就直接刪除。
 - 這類二手來源 URL 不可只因「沒有官方 goods 頁」加入 `rejected.json`。只有確認為錯誤、重複、過期、不符類型或被官方反證時，才可加入黑名單。

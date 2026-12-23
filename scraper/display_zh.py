@@ -39,9 +39,45 @@ _POCKET_TOUR_FIFTH_SUMMARY_ZH = (
 )
 _POCKET_TOUR_TAGS_ZH = ["吉伊卡哇", "吉伊卡哇袋著走", "快閃店", "限定周邊"]
 
-# Future structured-source translations may be added here only under the exact
+# Verified source translations may be added here only under the exact
 # source fingerprint printed by the scraper. Never key an override by ID alone.
 STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
+    "147888f02e89b75611eb": {
+        "titleZh": "寶可夢中心快閃店｜水戶內原 AEON Mall",
+        "locationNameZh": "水戶內原 AEON Mall 2 樓 AEON Hall",
+        "summaryZh": "快閃店販售寶可夢中心原創絨毛玩偶、文具與吊飾。人潮較多時可能發放當日入場號碼牌。",
+        "tags": ["寶可夢中心", "快閃店", "茨城"],
+    },
+    "3ccdd29284bc129dfbca": {
+        "titleZh": "寶可夢中心快閃店｜宮崎 AEON Mall",
+        "locationNameZh": "宮崎 AEON Mall 2 樓 AEON Hall",
+        "summaryZh": "快閃店販售寶可夢中心原創絨毛玩偶、文具與生活雜貨，入場依現場公告。",
+        "tags": ["寶可夢中心", "快閃店", "宮崎"],
+    },
+    "65461792fcb1be012f86": {
+        "titleZh": "寶可夢中心快閃店｜大和郡山 AEON Mall",
+        "locationNameZh": "大和郡山 AEON Mall 2 樓 AEON Hall",
+        "summaryZh": "快閃店販售寶可夢中心原創絨毛玩偶、文具與生活雜貨，入場依現場公告。",
+        "tags": ["寶可夢中心", "快閃店", "奈良"],
+    },
+    "3866904c4bb2dd77d15e": {
+        "titleZh": "寶可夢中心快閃店｜高崎 AEON Mall",
+        "locationNameZh": "高崎 AEON Mall 專門店街 2 樓 AEON Hall",
+        "summaryZh": (
+            "快閃店販售寶可夢中心原創周邊。單筆含稅消費滿 5,000 日圓贈 30 週年貼紙收集冊，"
+            "每人每日限一份，送完為止。人潮較多時可能發放當日入場號碼牌。"
+        ),
+        "tags": ["寶可夢中心", "快閃店", "30 週年", "群馬"],
+    },
+    "b5d040b1bf7559c5e62c": {
+        "titleZh": "台北寶可夢中心 Pokémon Timeless Adventure 伽勒爾系列",
+        "locationNameZh": "台北寶可夢中心（新光三越台北信義新天地 A11 館 3 樓）",
+        "summaryZh": (
+            "台北寶可夢中心自 12 月 12 日販售伽勒爾系列新品，包含文件夾、鑰匙圈、"
+            "壓克力磚、貼紙與可拼接的道館徽章。"
+        ),
+        "tags": ["寶可夢", "伽勒爾", "30 週年", "門市新品"],
+    },
     "c74bfdfc0523f33238fa": {
         "titleZh": "吉伊卡哇袋著走第五彈快閃店｜東京池袋",
         "locationNameZh": "西武池袋本店 1 樓特設會場（靠明治通）",
@@ -113,6 +149,10 @@ STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
             "2027 年 1 月 1 日及 2 日休館。"
         ),
         "tags": ["吉伊卡哇", "壽司", "快閃店", "限定商品"],
+    },
+    "2c12888c1d7fb6998d59": {
+        "titleZh": "米飛兔雜貨祭 10 週年｜大阪阿倍野 HARUKAS",
+        "locationNameZh": "阿倍野 HARUKAS 近鐵本店 Wing 館 4 樓第 2 活動會場",
     },
     "463c061eeeb4e5621d0a": {
         "titleZh": "miffy style 原創 DREAM TOMICA 米飛兔紅色模型車",

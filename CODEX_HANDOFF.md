@@ -32,7 +32,7 @@
 
 | 管線 | 來源 | 用 AI? | 品質 | 程式 |
 | -- | -- | -- | -- | -- |
-| **結構化官方頁** | 寶可夢 `oneheart65.net` 出張所排程、`pokemon-cafe.jp`、日本和台灣官方商品頁、Miffy `dickbruna.jp/event/`、`dickbruna.jp/news/`、Kiddy Land 與 miffy style 店頭公告 | 否（regex+模板） | 官方覆蓋稽核可追查漏抓的活動 | `scraper/official_sources.py` / `scraper/audit_official_coverage.py` |
+| **結構化官方頁** | 寶可夢 `online-event.aeonmall.com/pokemon/` 官方快閃店排程、`pokemon-cafe.jp`、日本和台灣官方商品頁、Miffy `dickbruna.jp/event/`、`dickbruna.jp/news/`、Kiddy Land 與 miffy style 店頭公告 | 否（regex+模板） | 官方覆蓋稽核可追查漏抓的活動 | `scraper/official_sources.py` / `scraper/audit_official_coverage.py` |
 | **新聞段** | PR TIMES 關鍵字、Google News RSS（日＋中） | 是（Gemini 萃取） | **品質不穩，你的主戰場** | `scraper/scrape.py` |
 
 - 三麗鷗**沒有**可解析的結構化官方頁（`sanrio.co.jp` 503／JS 動態／REST 空，已確認不可行），且全靠新聞段＋Gemini，品質最弱；目前已暫停預設抓取與前端顯示。
@@ -83,7 +83,7 @@
 - 來源網域**不在**可信清單 `TRUSTED_DATE_DOMAINS`（見 `scrape.py`；日期沒被程式驗證過）。
 - `type == "campaign"`（最容易混入展覽／見面會）。
 - 標題籠統（含「新商品登場」「新作グッズ」「續々」「大集合」等無檔期訊號）。
-- 結構化來源（oneheart65 / tw.portal-pokemon / dickbruna / kiddyland）若日期完整，可略過個別複查。
+- 結構化來源（AEON Mall 官方快閃排程、tw.portal-pokemon、dickbruna、Kiddy Land）若日期完整，可略過個別複查。
 - 例外：`popup` / `cafe` / `campaign` 若有 `startDate` 但沒有 `endDate`，即使是結構化官方來源，也要進驗證隊列查是否其實有明確期間。
 
 ### 5.2 對每一筆，用 WebSearch + WebFetch 多方查證
@@ -163,6 +163,7 @@ python smoke_test.py      # 目前 53 項，exit 0 = 全過
 - **金鑰**：`scraper/.env` 有 3 把 Gemini key（`GEMINI_API_KEY` / `_2` / `_3`）。**已 gitignore，repo 公開，絕不可 commit `.env`**。
 - Gemini 免費版每模型每天配額極低（~20 req/day/key），靠多 key 輪替；你的 agent 驗證**不該用 Gemini**，用你自己的搜尋/抓取能力。
 - `scraper/run_daily.ps1` **必須 ASCII-only**（PowerShell 5.1 編碼雷，非 ASCII 會 ParserError 靜默失敗）。
+- `run_daily.ps1` 只在同步且乾淨的正式 `main` 工作區執行。跨日或可能因額度中斷的程式修改請在獨立 worktree 完成，保留正式工作區給每日抓取。修正上線後要執行 `verify_publish.py` 並確認 `publish_ok=true`。
 - `git push` 已改用 `--porcelain --no-progress` 降低 PowerShell 5.1 把正常 push 訊息寫成 `NativeCommandError` 的 log 雜訊；若仍看到 push 訊息，先看是否有 `old..new main -> main`。
 - git remote 內嵌 PAT 在本機 `.git/config`（非公開）。
 

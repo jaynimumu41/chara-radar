@@ -591,6 +591,13 @@ def source_type_for_url(url: str) -> str:
         "/pages/9090-chiikawa", "/en-tw/pages/9090-chiikawa",
     }:
         return "official_site"
+    if (
+        (host in {"pier2.org", "en.pier2.org", "pier2.khcc.gov.tw"}
+         and parsed.path.startswith("/exhibition/info/"))
+        or (host == "esky-mall.com.tw" and parsed.path == "/News/all" and parsed.query.startswith("code="))
+        or (host == "grand-van-gogh.com" and parsed.path.rstrip("/") == "/The-Langlois-Bridge-at-Arles/merch")
+    ):
+        return "official_site"
     if is_first_party_product_source(url) or is_trusted_date_source(url):
         return "official_site"
     return "media"
@@ -1455,6 +1462,19 @@ def replace_in_place(events: list[dict], fresh: list[dict], should_replace) -> l
             if eid:
                 used.add(eid)
     return out
+
+
+def replace_pokemon_popups(events: list[dict], fresh: list[dict],
+                           pending_ids: set[str], pending_urls: set[str]) -> list[dict]:
+    """Update confirmed AEON popups without removing independent venues."""
+    approved_urls = {event["sourceUrl"] for event in fresh}
+    return replace_in_place(events, fresh, lambda event: (
+        event.get("brand") == "pokemon"
+        and event.get("type") == "popup"
+        and event.get("sourceUrl") in approved_urls
+        and event.get("sourceUrl") not in pending_urls
+        and event.get("id") not in pending_ids
+    ))
 
 # ── 已處理新聞記錄（避免重跑時重複送 AI，省配額）──────────────────────────────
 
@@ -3277,18 +3297,7 @@ def run(brands: list[str], official_only: bool = False):
             poke, pending_ids, pending_urls = translated_events_only(
                 poke_raw, events, "Pokémon Center 期間限定店", metrics
             )
-            # 期間限定店以完整官方排程為準。已撤下項目要移除，但本次
-            # 原文有變、尚待重譯的項目保留上一版已驗證資料。
-            events = replace_in_place(
-                events,
-                poke,
-                lambda e: (
-                    e.get("brand") == "pokemon"
-                    and "出張所" in e.get("title", "")
-                    and e.get("id") not in pending_ids
-                    and e.get("sourceUrl") not in pending_urls
-                ),
-            )
+            events = replace_pokemon_popups(events, poke, pending_ids, pending_urls)
             print(f"🏛️  寶可夢期間限定店排程（結構化，免 AI）→ {len(poke)} 筆現行")
             save_events(events)
         except Exception as e:

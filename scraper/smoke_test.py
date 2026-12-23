@@ -1249,6 +1249,45 @@ check("寶可夢出張所HTML只保留現行場次",
        for e in pokemon_popup_html_events],
       [("Hyogo", "イオンモール神戸北 専門店街3階 イオンホール",
         "2099-06-05", "2099-07-22")])
+pokemon_aeon_popup_cards = [
+    ("2026年10月23日(金)～2026年12月20日(日)", "茨城県", "イオンモール水戸内原", "2F イオンホール"),
+    ("2026年10月30日(金)～2026年12月26日(土)", "宮崎県", "イオンモール宮崎", "2F イオンホール"),
+    ("2026年11月13日(金)～2026年1月11日(月・祝)", "奈良県", "イオンモール大和郡山", "2F イオンホール"),
+    ("2026年12月18日(金)～2027年1月31日(日)", "群馬県", "イオンモール高崎", "専門店街2Fイオンホール"),
+    ("2026年11月13日(金)～2026年1月11日(月・祝)", "奈良県", "イオンモール未確認", "2F イオンホール"),
+]
+pokemon_aeon_popup_html = '<section class="p-branch__inner-mall">' + ''.join(
+    f'<div class="item"><dl><dt>期 間</dt><dd>{period}</dd></dl><dl><dt>実施店舗</dt>'
+    f'<dd><span class="pref">{pref}</span><span class="mall"><a href="https://www.aeonmall.com/">'
+    f'{mall}</a></span>{floor}</dd></dl></div>'
+    for period, pref, mall, floor in pokemon_aeon_popup_cards
+) + '</section>'
+with mock.patch.object(official_sources, "_page_text", return_value=pokemon_aeon_popup_html) as pokemon_aeon_fetch, \
+        mock.patch.object(official_sources, "_today_iso", return_value="2026-12-16"):
+    pokemon_aeon_scheduled = official_sources.fetch_pokemon_popups(correct_city=scrape.correct_city)
+    check("每日寶可夢出張所讀取 AEON 官方排程", pokemon_aeon_fetch.call_args.args,
+          (official_sources._POKE_AEON_SCHED,))
+check("AEON 官方出張所四站保留真實日期與店家公告", [
+    (row["id"], row["city"], row["startDate"], row["endDate"], row["sourceType"])
+    for row in pokemon_aeon_scheduled
+], [
+    ("po-159739", "Ibaraki", "2026-10-23", "2026-12-20", "official_site"),
+    ("po-5698bc", "Miyazaki", "2026-10-30", "2026-12-26", "official_site"),
+    ("po-b5db9c", "Nara", "2026-11-13", "2027-01-11", "official_site"),
+    ("po-63e742", "Gunma", "2026-12-18", "2027-01-31", "official_site"),
+])
+check("AEON 四站保留可驗證的繁中欄位和唯一來源", (
+    [display_zh.event_display_errors(display_zh.apply_event_display(row)) for row in pokemon_aeon_scheduled],
+    len({row["sourceUrl"] for row in pokemon_aeon_scheduled}),
+), ([[], [], [], []], 4))
+aeon_approved, aeon_pending = pokemon_aeon_scheduled[-1], pokemon_aeon_scheduled[-2]
+independent_popup = dict(aeon_approved, id="po-independent", sourceUrl="https://example.com/venue/popup")
+old_duplicate = dict(aeon_approved, id="po-old-duplicate")
+check("AEON 排程更新保留其他會場與等待繁中翻譯的舊版",
+      [row["id"] for row in scrape.replace_pokemon_popups(
+          [independent_popup, aeon_pending, old_duplicate], [aeon_approved],
+          {aeon_pending["id"]}, {aeon_pending["sourceUrl"]},
+      )], ["po-independent", aeon_pending["id"], aeon_approved["id"]])
 sample_movie_popup = (
     "[イオンモール新潟亀田インター 1F スカイコート](https://www.aeon.jp/sc/niigatakameda-inter/) "
     "2099年7月10日(金)～7月20日(月祝) "
@@ -2771,6 +2810,54 @@ check("官方稽核忽略入場公告並辨識大阪替代官方頁",
       [("ignored", ()), ("ignored", ()), ("ignored", ("mi-osaka-official",)),
        ("ignored", ("mi-yurakucho-official", "mi-osaka-official", "mi-sapporo-official"))])
 
+miffy_osaka_zakka_url = "https://dickbruna.jp/news/202612/50369/"
+miffy_zakka_overview_url = "https://dickbruna.jp/news/202612/50363/"
+miffy_osaka_zakka_title = "大阪・あべのハルカス近鉄本店で2027年ニューバージョン「ミッフィーzakkaフェスタ」開催"
+miffy_zakka_overview_title = "2027年ニューバージョン「ミッフィーzakkaフェスタ」開催"
+miffy_december_news = f"""<a href="{miffy_zakka_overview_url}">
+  <h3>{miffy_zakka_overview_title}</h3><date>2026.12.16</date></a>
+<a href="{miffy_osaka_zakka_url}">
+  <h3>{miffy_osaka_zakka_title}</h3><date>2026.12.16</date></a>"""
+miffy_osaka_zakka_html = f"""<main>
+  <h1>{miffy_osaka_zakka_title}</h1><date>2026.12.16</date>
+  <p>10周年を記念したアイテムやイベント限定品など、1,000点以上のグッズが大集合します。</p>
+  <p>期間 2027年1月2日（土）～1月13日（水）</p>
+  <p>会場 あべのハルカス近鉄本店 ウイング館4階第2催会場</p>
+  <p>1/3（日）、1/4（月）の一部の時間帯のご入場は、事前予約お申込制となります。
+  （お申込み期間：12/18 12:00～12/20 23:59）</p></main>"""
+miffy_osaka_pages = {
+    "https://dickbruna.jp/event/": "",
+    "https://dickbruna.jp/news/": miffy_december_news,
+    miffy_osaka_zakka_url: miffy_osaka_zakka_html,
+}
+with mock.patch.object(official_sources, "_page_text", side_effect=miffy_osaka_pages.__getitem__) as miffy_page, \
+     mock.patch.object(official_sources, "_today_iso", return_value="2026-12-23"), \
+     mock.patch.object(official_sources, "fetch_kiddyland_miffy_events", return_value=[]):
+    miffy_osaka_zakka = official_sources.fetch_miffy_events(scrape.extract_dates, scrape.correct_city)
+check("米飛兔官方活動索引不可用時仍從全部消息取得大阪場",
+      [event["id"] for event in miffy_osaka_zakka], ["mi-22ae81"])
+check("米飛兔年度總覽不擷取內文且保留大阪官方單場",
+      [call.args[0] for call in miffy_page.call_args_list], list(miffy_osaka_pages))
+check("大阪米飛兔雜貨祭使用官方展期、完整場館，部分預約不標全場預約",
+      [(event["startDate"], event["endDate"], event["locationName"], event["needReservation"])
+       for event in miffy_osaka_zakka],
+      [("2027-01-02", "2027-01-13", "あべのハルカス近鉄本店 ウイング館4階第2催会場", False)])
+miffy_osaka_display = [display_zh.apply_event_display(event) for event in miffy_osaka_zakka]
+check("大阪米飛兔雜貨祭保留已核對繁中顯示",
+      [(event.get("titleZh"), event.get("locationNameZh"), display_zh.event_display_errors(event))
+       for event in miffy_osaka_display],
+      [("米飛兔雜貨祭 10 週年｜大阪阿倍野 HARUKAS", "阿倍野 HARUKAS 近鐵本店 Wing 館 4 樓第 2 活動會場", [])])
+check("大阪米飛兔雜貨祭缺少會場時不採用未確認資訊",
+      official_sources._miffy_osaka_zakka_event(
+          miffy_osaka_zakka_title, "期間 2027年1月2日（土）～1月13日（水）", today="2026-12-23"), None)
+miffy_zakka_overview_audit = audit_official_coverage.audit_candidates(
+    [audit_official_coverage.OfficialCandidate(
+        "miffy", "miffy-dickbruna-event", miffy_zakka_overview_url, miffy_zakka_overview_title)],
+    details_by_url={miffy_zakka_overview_url: miffy_osaka_zakka_html},
+    today="2026-12-23",
+)
+check("米飛兔官方稽核排除年度總覽", miffy_zakka_overview_audit[0].status, "ignored")
+
 roundup_after_yurakucho = audit_official_coverage.audit_candidates(
     [official_review_regressions[-1]],
     details_by_url={
@@ -2848,6 +2935,14 @@ for official, media in (
 check("9090聯名活動頁是主辦公告", scrape.source_type_for_url("https://yz-store.com/en-tw/pages/9090-chiikawa"), "official_site")
 check("9090普通網路商店商品頁不視為活動公告",
       scrape.source_type_for_url("https://yz-store.com/products/9090-shirt"), "media")
+check("駁二、義享與梵谷展單一會場或商品公告標為官方，媒體報導仍分開", [
+    scrape.source_type_for_url(url) for url in (
+        "https://pier2.khcc.gov.tw/exhibition/info/2033/",
+        "https://www.esky-mall.com.tw/News/all?code=c-Aw6sHEcpG78",
+        "https://grand-van-gogh.com/The-Langlois-Bridge-at-Arles/merch/",
+        "https://www.nownews.com/news/6901284",
+    )
+], ["official_site", "official_site", "official_site", "media"])
 ceramic_url = "https://www.pokemon.co.jp/goods/2026/11/261120_go01.html"
 ceramic_center = ev(brand="pokemon", type="new_product", startDate="2026-11-28",
                     sourceUrl=ceramic_url, locationName="ポケモンセンター")
@@ -4000,9 +4095,39 @@ check("Structured sources carry exact translations and hold changed identities",
     1, set(), set(), 0,
     0, {gransta_raw["id"]}, {gransta_raw["sourceUrl"]}, 1, 1, 0,
 ))
-check("All published events have zh-TW display fields", sum(
-    len(display_zh.event_display_errors(event)) for event in published_events
-), 0)
+check("All published events have zh-TW display fields", [
+    error for event in published_events for error in display_zh.event_display_errors(event)
+], [])
+cleaned_public_events, *_ = scrape.clean_events(published_events)
+check("Daily cleanup preserves verified display on active published events", [
+    error for event in cleaned_public_events
+    for error in display_zh.event_display_errors(
+        display_zh.apply_event_display(scrape.normalize_display_terms(event))
+    )
+], [])
+
+# A manually verified media item may still use a shorter store name. Cleanup
+# canonicalizes its venue, so its translation must match the new fingerprint.
+galar_original = {
+    "id": "po-taipei-galar-20261212", "brand": "pokemon", "type": "new_product",
+    "country": "TW", "city": "Taipei", "locationName": "Pokémon Center TAIPEI",
+    "title": "Pokémon Center TAIPEI Pokémon Timeless Adventure 伽勒爾系列",
+    "sourceTitle": "寶可夢中心12月中新品！「聖誕樹皮卡丘、土王雪橇」線上再到貨",
+    "sourceUrl": "https://www.nownews.com/news/6898831", "sourceType": "media",
+    "startDate": "2026-12-12", "endDate": "", "createdAt": "2026-12-13",
+    "needReservation": False, "hasLimitedGoods": False,
+    "titleZh": "台北寶可夢中心 Pokémon Timeless Adventure 伽勒爾系列",
+    "locationNameZh": "台北寶可夢中心", "summaryZh": "台北寶可夢中心推出伽勒爾地區系列。",
+    "tags": ["寶可夢", "伽勒爾"], "displaySourceHash": "a2a3b54d1884df68511a",
+}
+with mock.patch.object(scrape, "TODAY", "2026-12-16"):
+    cleaned_galar, *_ = scrape.clean_events([galar_original])
+galar = display_zh.apply_event_display(cleaned_galar[0])
+check("台北伽勒爾新品的已驗證繁中在場館正規化後仍可發布", (
+    galar.get("displaySourceHash"), galar["locationNameZh"], display_zh.event_display_errors(galar),
+), ("b5d040b1bf7559c5e62c", "台北寶可夢中心（新光三越台北信義新天地 A11 館 3 樓）", []))
+rescheduled_galar = display_zh.apply_event_display(dict(galar, startDate="2026-12-19"))
+check("伽勒爾新品日期變動時仍須重新確認譯文", bool(display_zh.event_display_errors(rescheduled_galar)), True)
 frontend_source = (data_lint.ROOT / "js" / "app.js").read_text(encoding="utf-8")
 city_map_match = re.search(r"const CITY_LABELS = \{(.*?)\};", frontend_source, re.DOTALL)
 frontend_city_keys = set(re.findall(

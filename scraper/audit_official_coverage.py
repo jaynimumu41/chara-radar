@@ -681,6 +681,9 @@ def _scope_ignore_reason(candidate: OfficialCandidate, title: str, detail: str,
     if candidate.brand == "miffy" and official_sources.is_miffy_out_of_scope_collaboration(candidate.url):
         return "Miffy fashion/accessory collaboration sold through UNITED ARROWS stores and online"
 
+    if candidate.brand == "miffy" and official_sources.is_miffy_zakka_overview(candidate.url):
+        return "Miffy Zakka Festa program overview; verify individual venue announcements"
+
     if candidate.source == "miffy-kiddyland-search":
         if official_sources._kiddy_is_out_of_scope_product(title):
             return "Kiddy Land single-product page is outside the configured merchandise scope"
