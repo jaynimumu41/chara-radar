@@ -527,6 +527,14 @@ def _covered_event_ids(candidate: OfficialCandidate, title: str, detail: str,
     if not current_events or candidate.brand != "miffy":
         return ()
 
+    if normalize_url(candidate.url) == official_sources._MIFFY_KITASENJU_NOTICE:
+        return tuple(
+            event["id"] for event in current_events
+            if event.get("id") and event.get("brand") == "miffy"
+            and normalize_url(event.get("sourceUrl", "")) == official_sources._MIFFY_KITASENJU_PRESS_RELEASE
+            and event.get("endDate", "") >= today
+        )
+
     if candidate.source == "miffy-kiddyland-search":
         canonical_url = official_sources._kiddy_canonical_url(candidate.url, title)
         if canonical_url != candidate.url:

@@ -117,9 +117,10 @@ check("未知場館→None", scrape.canon_venue("某百貨", ""), None)
 
 # ── stale_by_year ─────────────────────────────────────────────────────────────
 print("\n[stale_by_year] 舊文年份過濾")
-check("2016年→stale", scrape.stale_by_year("活動於2016年4月19日舉行"), True)
-check("今年→不stale", scrape.stale_by_year("活動於2026年6月1日舉行"), False)
-check("無年份→不stale", scrape.stale_by_year("活動日期未定"), False)
+with mock.patch.object(scrape, "CURRENT_YEAR", 2026):
+    check("2016年→stale", scrape.stale_by_year("活動於2016年4月19日舉行"), True)
+    check("今年→不stale", scrape.stale_by_year("活動於2026年6月1日舉行"), False)
+    check("無年份→不stale", scrape.stale_by_year("活動日期未定"), False)
 with mock.patch.object(scrape, "TODAY", "2026-01-02"):
     check("RSS 舊展期可提前排除，跨年仍進行的活動及重開公告照常檢查", [
         scrape.has_expired_historic_headline(title) for title in (
@@ -1658,6 +1659,34 @@ with (
         tw_detail_failure_blocked = True
 check("台灣寶可夢商品單頁抓取失敗不可刪除既有資料", tw_detail_failure_blocked, True)
 
+tw_maintenance_window = "2026年12月25日（五）上午10點～2027年1月5日（二）上午10點（UTC+9）"
+tw_maintenance_html = (
+    "<title>寶可夢官方網站</title><main>"
+    f"<p>寶可夢官方網站預計於{tw_maintenance_window}期間暫時關閉。</p></main>"
+)
+tw_maintenance_expected = f"台灣寶可夢官方網站公告暫時關閉：{tw_maintenance_window}"
+with mock.patch.object(official_sources, "fetch_html", return_value=tw_maintenance_html):
+    try:
+        official_sources._tw_goods_entries(max_pages=1)
+    except RuntimeError as exc:
+        tw_goods_list_error = str(exc)
+    else:
+        tw_goods_list_error = ""
+check("台灣寶可夢商品列表遇官方維護要保留來源錯誤與公告時間",
+      tw_goods_list_error, tw_maintenance_expected)
+with (
+    mock.patch.object(official_sources, "_tw_goods_entries", return_value=[tw_detail_entry]),
+    mock.patch.object(official_sources, "fetch_html", return_value=tw_maintenance_html),
+):
+    try:
+        official_sources.fetch_pokemon_tw_goods(max_pages=1)
+    except RuntimeError as exc:
+        tw_goods_detail_error = str(exc)
+    else:
+        tw_goods_detail_error = ""
+check("台灣寶可夢商品詳情遇維護不可當作下架",
+      tw_goods_detail_error, tw_maintenance_expected)
+
 # ── _is_past ──────────────────────────────────────────────────────────────────
 print("\n[_is_past] 過期判定（含無結束日補洞）")
 from datetime import datetime as _dt, timezone as _tz, timedelta as _td
@@ -2605,6 +2634,25 @@ check("日本Pokémon官方feed只查門市新品，避免泛通路新聞占滿�
 check("門市新品篩選後仍讀商品頁的實體販售日",
       [e["startDate"] for e in fetched_pokemon_goods], ["2026-09-12"])
 
+plush_title = "「ふわふわ抱きぬいぐるみ」シリーズに、ロコン・ヒノアラシ・メラルバが仲間入り！"
+plush_goods = official_sources._pokemon_jp_goods_events_from_payload(
+    {"results": [{"model": "goods", "type": "body", "pokecen": 1, "title": plush_title,
+                  "start_date": "2026.12.25", "full_uniq": "https://www.pokemon.co.jp/goods/2026/12/261225_to01.html"}]},
+    fetch_page=lambda _: "発売日 2027年1月9日（土） 販売店舗 ポケモンセンター "
+                         "ポケモンセンターオンラインでは、2027年1月7日より取り扱い。",
+    today="2026-12-27",
+)
+plush_display = display_zh.apply_event_display(plush_goods[0] if plush_goods else {})
+check("六尾等三款抱抱玩偶以跨年門市日發布，採已核對的繁中譯文", (
+    plush_display.get("startDate"), plush_display.get("titleZh"), display_zh.event_display_errors(plush_display),
+), ("2027-01-09", "寶可夢抱抱絨毛玩偶｜六尾、火球鼠、燃燒蟲", []))
+
+with mock.patch.object(scrape, "_REJECTED", scrape.load_rejected()):
+    check("購物點與品項未公布的 FRAGMENT 媒體預告排除，官方實體新品仍可收錄", (
+        scrape.is_rejected_url("https://uptodate.tokyo/pokemon-center-x-fragment/"),
+        scrape.is_rejected_url("https://www.pokemon.co.jp/goods/2026/12/261225_to01.html"),
+    ), (True, False))
+
 pokemon_online_only_url = "https://www.pokemon.co.jp/goods/2026/11/261106_to01.html"
 pokemon_farm_url = "https://www.pokemon.co.jp/goods/2026/11/261120_to02.html"
 pokemon_goods_pages = {
@@ -2908,6 +2956,41 @@ miffy_zakka_overview_audit = audit_official_coverage.audit_candidates(
 )
 check("米飛兔官方稽核排除年度總覽", miffy_zakka_overview_audit[0].status, "ignored")
 
+towel_art_title = "愛媛・今治「タオル美術館」で「ディック・ブルーナ タオルアート展」開催"
+towel_art_detail = (
+    "関連イベントは2026年12月25日～2027年1月1日。"
+    "会場ではここでしか手に入らない限定グッズも販売。"
+    "会場 タオル美術館5階 有料ギャラリー 所在地 愛媛県今治市 "
+    "期間 2027年1月30日(土)～2028年2月1日（火）"
+)
+towel_art = official_sources._miffy_imabari_towel_art_event(
+    towel_art_title, towel_art_detail, 2026, scrape.extract_dates, today="2026-12-27",
+)
+towel_art_display = display_zh.apply_event_display(towel_art or {})
+check("今治毛巾藝術展沿用官方跨年展期、付費展廳與限定商品", (
+    towel_art_display.get("startDate"), towel_art_display.get("endDate"),
+    towel_art_display.get("locationNameZh"), towel_art_display.get("hasLimitedGoods"),
+    display_zh.event_display_errors(towel_art_display),
+), ("2027-01-30", "2028-02-01", "今治毛巾美術館 5 樓付費展廳", True, []))
+check("今治展缺少限定商品證據時不匯入", official_sources._miffy_imabari_towel_art_event(
+    towel_art_title, towel_art_detail.replace("ここでしか手に入らない限定グッズ", ""),
+    2026, scrape.extract_dates, today="2026-12-27",
+), None)
+
+kitasenju_notice = audit_official_coverage.OfficialCandidate(
+    "miffy", "miffy-dickbruna-event", official_sources._MIFFY_KITASENJU_NOTICE,
+    "Flower Miffy Pop-Up Marche ルミネ北千住 2026年12月28日～2027年2月28日",
+)
+kitasenju_canonical = ev(
+    id="mi-a37155", brand="miffy", sourceUrl=official_sources._MIFFY_KITASENJU_PRESS_RELEASE,
+    startDate="2026-12-28", endDate="2027-02-28", locationName="ルミネ北千住 3F POP-UP SPACE",
+)
+check("北千住的官方轉載有正式場次時才標記已涵蓋", [
+    audit_official_coverage.audit_candidates(
+        [kitasenju_notice], current_events=events, today="2026-12-27",
+    )[0].status for events in ([kitasenju_canonical], [])
+], ["ignored", "needs_review"])
+
 roundup_after_yurakucho = audit_official_coverage.audit_candidates(
     [official_review_regressions[-1]],
     details_by_url={
@@ -3020,17 +3103,30 @@ check("靜岡飲品攤改用 PARCO 新聞稿且不算今日新增",
       ("https://prtimes.jp/main/html/rd/p/000004138.000003639.html", "official_social", True))
 dining=ev(id="dining-tokyo",brand="miffy",type="cafe",city="Tokyo",
     sourceUrl="https://prtimes.jp/main/html/rd/p/000000334.000086964.html")
-dining_rows,_,_,_=scrape.clean_events([dining])
+with mock.patch.object(scrape, "TODAY", "2026-12-23"):
+    dining_rows, *_ = scrape.clean_events([dining])
+    dining_repeat, *_ = scrape.clean_events(dining_rows)
 check("Miffy餐廳拆成兩地獨立檔期",
       [(e["city"],e["startDate"],e["endDate"]) for e in dining_rows],
       [("Tokyo","2026-10-31","2027-01-24"),("Osaka","2026-11-26","2027-01-11")])
-check("餐廳兩地清理可重複執行",len(scrape.clean_events(dining_rows)[0]),2)
+check("餐廳兩地清理可重複執行", len(dining_repeat), 2)
 check("台北新品延期只修特定來源",
       scrape.normalize_source_event(ev(brand="pokemon",sourceUrl="https://www.nownews.com/news/6884725"))["startDate"],"2026-10-31")
 check("日本同日新品不被台北延期改寫",
       scrape.normalize_source_event(ev(brand="pokemon",startDate="2026-10-24",sourceUrl="https://www.pokemon.co.jp/goods/2026/10/261016_to01.html"))["startDate"],"2026-10-24")
-check("官方餅乾食品不納入商品",len(scrape.clean_events([ev(brand="pokemon",type="new_product",startDate="2026-10-17",sourceTitle="やさしいクッキーが登場",sourceUrl="https://www.pokemon.co.jp/goods/2026/10/261009_fo01.html")])[0]),0)
-check("官方非食品商品不受影響",len(scrape.clean_events([ev(brand="pokemon",type="new_product",startDate="2026-10-24",sourceTitle="クリスマスじゅんびチュウ！",sourceUrl="https://www.pokemon.co.jp/goods/2026/10/261016_to01.html")])[0]),1)
+food_release = ev(
+    brand="pokemon", type="new_product", startDate="2026-10-17", sourceTitle="やさしいクッキーが登場",
+    sourceUrl="https://www.pokemon.co.jp/goods/2026/10/261009_fo01.html",
+)
+nonfood_release = ev(
+    brand="pokemon", type="new_product", startDate="2026-10-24", sourceTitle="クリスマスじゅんびチュウ！",
+    sourceUrl="https://www.pokemon.co.jp/goods/2026/10/261016_to01.html",
+)
+with mock.patch.object(scrape, "TODAY", "2026-10-24"):
+    check("官方餅乾食品不納入商品", scrape.clean_events([food_release])[0], [])
+    check("官方非食品商品不受影響", len(scrape.clean_events([nonfood_release])[0]), 1)
+with mock.patch.object(scrape, "TODAY", "2026-12-24"):
+    check("非食品即使符合收錄範圍也依一般新品時效移除", scrape.clean_events([nonfood_release])[0], [])
 workshop=audit_official_coverage.OfficialCandidate("pokemon","pokemon-store-events","https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto/events/202610/000608.html","10月伝統工芸体験イベント開催！")
 check("官方手作工作坊明確列為不收",audit_official_coverage.audit_candidates([workshop],ignored_pages=audit_official_coverage.IGNORED_OFFICIAL_PAGES)[0].status,"ignored")
 
@@ -3526,7 +3622,12 @@ check("Other shop date unchanged", scrape.normalize_source_event(dict(nagano,sou
 
 # Clinic venue metadata is bounded separately; overseas non-JP/TW venues are excluded.
 clinic_fixture = '<title>ちいかわクリニック 華山</title><meta name="description" content="2026/12/18(金)～2027/1/10(日)華山1914文化創意産業園區 中2館にて「ちいかわクリニック POP UP STORE」を開催！">'
-check("Clinic explicit cross-year period", official_sources._clinic_event(clinic_fixture, "kazan")["endDate"], "2027-01-10")
+check("Clinic explicit cross-year period", (official_sources._clinic_event(
+    clinic_fixture, "kazan", today="2027-01-10",
+) or {}).get("endDate"), "2027-01-10")
+check("Clinic is omitted the day after closing", official_sources._clinic_event(
+    clinic_fixture, "kazan", today="2027-01-11",
+), None)
 check("Clinic overseas excluded", official_sources._clinic_event(clinic_fixture, "seoul"), None)
 check("Clinic missing period rejected", official_sources._clinic_event('<title>clinic</title>', "tokyo"), None)
 check("Clinic media wrong dates corrected", scrape.normalize_source_event(ev(brand="chiikawa",sourceUrl="https://sounova.com/anime/chiikawa-clinic-pop-up-store-taiwan"))["startDate"], "2026-12-18")
@@ -3637,9 +3738,9 @@ with mock.patch.object(vl, "_proxy_fetch", return_value=(False, 403, "")), mock.
         "https://chiikawa-info.jp/p26/pus_example/index.html", return_text=True
     ), (False, 403, ""))
 clinic_page_fixture = '<title>Clinic</title><meta name="description" content="2026/11/27(金)～2026/12/24(木)東京駅一番街にて「ちいかわクリニック POP UP STORE」を開催">'
-check("Clinic parser cites official aggregate with venue fragment", official_sources._clinic_event(
-    clinic_page_fixture, "tokyo"
-)["sourceUrl"], "https://chiikawa-info.jp/p26/chiikawaclinic/index.html#tokyo")
+check("Clinic parser cites official aggregate with venue fragment", (official_sources._clinic_event(
+    clinic_page_fixture, "tokyo", today="2026-12-24",
+) or {}).get("sourceUrl"), "https://chiikawa-info.jp/p26/chiikawaclinic/index.html#tokyo")
 challenge = mock.Mock(status_code=200, content=b"## chiikawa-info.jp\n## Performing security verification")
 reader_page = mock.Mock(status_code=200, content=(
     "Title: ちいかわらんど ｜ スパイラルキュート\n"

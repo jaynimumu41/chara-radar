@@ -440,7 +440,7 @@ CLINIC_VENUES = {"tokyo": "Tokyo", "ginza": "Tokyo", "nagoya": "Nagoya",
                  "sendai": "Sendai", "kumamoto": "Kumamoto", "kazan": "Taipei"}
 
 
-def _clinic_event(page: str, slug: str) -> dict | None:
+def _clinic_event(page: str, slug: str, *, today: str | None = None) -> dict | None:
     """Read the bounded venue metadata, never lottery dates or image filenames."""
     if slug not in CLINIC_VENUES:
         return None
@@ -456,7 +456,8 @@ def _clinic_event(page: str, slug: str) -> dict | None:
         end = datetime(int(ey or y), int(em), int(ed)).date().isoformat()
     except ValueError:
         return None
-    if end < start or end < datetime.now(timezone(timedelta(hours=8))).date().isoformat():
+    today = today or _today_iso()
+    if end < start or end < today:
         return None
     child_url = CLINIC_BASE + slug + ".html"
     source_url = CLINIC_BASE + "index.html#" + slug
@@ -466,7 +467,7 @@ def _clinic_event(page: str, slug: str) -> dict | None:
                 summaryZh=f"吉伊卡哇診所主題周邊於{venue}期間限定販售。",
                 needReservation=False, hasLimitedGoods=True, tags=["吉伊卡哇", "期間限定店"],
                 id=_stable_id("ch", child_url), sourceType="official_site",
-                createdAt=datetime.now(timezone(timedelta(hours=8))).date().isoformat(),
+                createdAt=today,
                 sourceUrl=source_url, sourceTitle=html_lib.unescape(re.search(r'<title>(.*?)</title>', page)[1]))
 
 
@@ -1423,17 +1424,24 @@ _POKE_JP_GOODS_NOISE = (
 
 
 def _pokemon_jp_goods_sale_date(text: str, published: str = "") -> str:
-    match = re.search(r"発売日\s*(?:[|｜:：]\s*)?(\d{1,2})月(\d{1,2})日", text or "")
+    sale_date = r"(?:(20\d{2})\s*年\s*)?(\d{1,2})月(\d{1,2})日"
+    match = re.search(r"発売日\s*(?:[|｜:：]\s*)?" + sale_date, text or "")
     if not match:
         match = re.search(
-            r"(\d{1,2})月(\d{1,2})日[^。]{0,80}?ポケモンセンターに登場", text or "")
+            sale_date + r"[^。]{0,80}?ポケモンセンターに登場", text or "")
     if not match:
         return ""
-    year = int(published[:4]) if re.match(r"20\d{2}", published or "") else _today_date().year
-    month, day = int(match.group(1)), int(match.group(2))
-    if len(published) >= 7 and int(published[5:7]) >= 11 and month <= 2:
+    explicit_year, month, day = match.groups()
+    reference = re.match(r"(20\d{2})(?:[./-](\d{1,2}))?", published)
+    year = int(reference[1]) if reference else _today_date().year
+    if explicit_year:
+        year = int(explicit_year)
+    elif reference and reference[2] and int(reference[2]) >= 11 and int(month) <= 2:
         year += 1
-    return f"{year:04d}-{month:02d}-{day:02d}"
+    try:
+        return date(year, int(month), int(day)).isoformat()
+    except ValueError:
+        return ""
 
 
 def _pokemon_jp_goods_events_from_payload(payload: dict, fetch_page=None,
@@ -1593,12 +1601,25 @@ def _tw_goods_entries_from_next_html(h: str) -> list[dict]:
     return out
 
 
+def _raise_if_tw_portal_maintenance(html_text: str) -> None:
+    """Reader fallback can return the site's HTTP 503 notice as usable HTML."""
+    if "暫時關閉" not in html_text:
+        return
+    notice = re.search(
+        r"寶可夢官方網站預計於\s*(20\d{2}年[^。]{1,100}?)\s*期間暫時關閉",
+        _visible_text(html_text),
+    )
+    if notice:
+        raise RuntimeError(f"台灣寶可夢官方網站公告暫時關閉：{notice.group(1)}")
+
+
 def _tw_goods_entries(max_pages: int = 2) -> list[dict]:
     out, seen = [], set()
     for page in range(1, max_pages + 1):
         h = fetch_html(_POKE_TW_GOODS.format(page=page))
         if not h:
             raise RuntimeError(f"台灣寶可夢官方商品列表第 {page} 頁抓取失敗")
+        _raise_if_tw_portal_maintenance(h)
         page_start = len(out)
         for entry in _tw_goods_entries_from_next_html(h):
             if entry["url"] in seen:
@@ -1702,6 +1723,7 @@ def fetch_pokemon_tw_goods(correct_city=None, max_pages: int = 5, fresh_days: in
         h = fetch_html(entry["url"])
         if not h:
             raise RuntimeError(f"台灣寶可夢官方商品頁抓取失敗：{entry['url']}")
+        _raise_if_tw_portal_maintenance(h)
         text = _visible_text(h)
         partner_popup = _tw_partner_popup_event(entry, text, correct_city=correct_city)
         if partner_popup:
@@ -1745,6 +1767,9 @@ def fetch_pokemon_tw_goods(correct_city=None, max_pages: int = 5, fresh_days: in
 _MIFFY_LIST = "https://dickbruna.jp/event/"
 _MIFFY_NEWS_LIST = "https://dickbruna.jp/news/"
 _MIFFY_OSAKA_ZAKKA = "https://dickbruna.jp/news/202612/50369/"
+_MIFFY_IMABARI_TOWEL_ART = "https://dickbruna.jp/news/202612/50569/"
+_MIFFY_KITASENJU_NOTICE = "https://dickbruna.jp/news/202612/50643/"
+_MIFFY_KITASENJU_PRESS_RELEASE = "https://prtimes.jp/main/html/rd/p/000002311.000022901.html"
 _MIFFY_ZAKKA_OVERVIEW = "https://dickbruna.jp/news/202612/50363/"
 _MIFFY_MIIA_WINTER_POPUP = "https://dickbruna.jp/news/202611/49952/"
 # 列表項：### <活動標題> 2026.05.27](https://dickbruna.jp/news/202605/46167/)
@@ -2365,6 +2390,32 @@ def _miffy_special_single_event(title: str, url: str, detail_text: str,
     }
 
 
+def _miffy_imabari_towel_art_event(title: str, detail_text: str, ref_year: int,
+                                  extract_dates, *, today: str) -> dict | None:
+    """Require the main paid gallery and the exhibition's own limited goods."""
+    venue = "タオル美術館5階 有料ギャラリー"
+    period = re.search(r"期間\s*(20\d{2}年.{0,55})", detail_text)
+    if not (
+        "タオルアート展" in title
+        and re.search(r"タオル美術館\s*5階\s*有料ギャラリー", detail_text)
+        and "ここでしか手に入らない限定グッズ" in detail_text
+        and period
+    ):
+        return None
+    start, end = extract_dates(period[1], ref_year=ref_year, is_html=False)
+    if not start or not end or end < start or end < today:
+        return None
+    return {
+        "brand": "miffy", "type": "campaign", "country": "JP", "city": "Ehime",
+        "title": "Miffy ディック・ブルーナ タオルアート展　タオル美術館",
+        "locationName": venue, "startDate": start, "endDate": end,
+        "needReservation": False, "hasLimitedGoods": True,
+        "id": _stable_id("mi", _MIFFY_IMABARI_TOWEL_ART),
+        "sourceType": "official_site", "createdAt": today,
+        "sourceTitle": f"{title} - dickbruna.jp", "sourceUrl": _MIFFY_IMABARI_TOWEL_ART,
+    }
+
+
 def fetch_kiddyland_miffy_events(extract_dates, correct_city, max_articles=8, fresh_days=45) -> list[dict]:
     """解析 Kiddy Land / miffy style 站內搜尋的近期 Miffy 店頭活動與新品。零 Gemini。"""
     md = _page_text(_KIDDY_MIFFY_SEARCH)
@@ -2472,6 +2523,9 @@ def fetch_miffy_events(extract_dates, correct_city, max_articles=16, fresh_days=
         title = re.sub(r"\s+", " ", title).strip()
         if url in seen or is_miffy_out_of_scope_collaboration(url) or is_miffy_zakka_overview(url):
             continue
+        # The official publisher reposts the already verified Benelic event.
+        if url == _MIFFY_KITASENJU_NOTICE:
+            continue
         # 類別過濾：只收購物型活動
         if not any(k in title.lower() for k in _MIFFY_INCLUDE):
             continue
@@ -2489,6 +2543,13 @@ def fetch_miffy_events(extract_dates, correct_city, max_articles=16, fresh_days=
                 title, _main_article_text(detail, title), today=today)
             if osaka_event:
                 out.append(osaka_event)
+            seen.add(url)
+            continue
+        if url == _MIFFY_IMABARI_TOWEL_ART:
+            detail = _main_article_text(_page_text(url), title)
+            towel_art = _miffy_imabari_towel_art_event(title, detail, int(py), extract_dates, today=today)
+            if towel_art:
+                out.append(towel_art)
             seen.add(url)
             continue
         detail = _proxy_markdown(url) or _page_text(url)

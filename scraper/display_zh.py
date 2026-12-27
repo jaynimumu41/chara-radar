@@ -42,6 +42,24 @@ _POCKET_TOUR_TAGS_ZH = ["吉伊卡哇", "吉伊卡哇袋著走", "快閃店", "�
 # Verified source translations may be added here only under the exact
 # source fingerprint printed by the scraper. Never key an override by ID alone.
 STRUCTURED_DISPLAY_OVERRIDES: dict[str, dict] = {
+    "200cf735e2de7e32a011": {
+        "titleZh": "寶可夢抱抱絨毛玩偶｜六尾、火球鼠、燃燒蟲",
+        "locationNameZh": "日本寶可夢中心門市",
+        "summaryZh": (
+            "六尾、火球鼠與燃燒蟲三款抱抱絨毛玩偶，每款含稅 5,500 日圓。"
+            "日本門市 1 月 9 日開賣，橫濱衛星店是否販售尚未確定。"
+        ),
+        "tags": ["寶可夢", "門市新品", "絨毛玩偶"],
+    },
+    "54ab7ca929c14c71258e": {
+        "titleZh": "迪克・布魯納毛巾藝術展｜愛媛今治",
+        "locationNameZh": "今治毛巾美術館 5 樓付費展廳",
+        "summaryZh": (
+            "以毛巾織法重現米飛兔作者的繪本和插畫，展出大型米飛兔毛巾玩偶。"
+            "現場販售展覽限定周邊，館內也預計同期舉辦米飛兔雜貨祭。"
+        ),
+        "tags": ["米飛兔", "今治", "展覽限定商品"],
+    },
     "c75d2ead99361b3b42c0": {
         "titleZh": "miffy style 新年門市活動｜生肖羊米飛兔玩偶與購物贈禮",
         "locationNameZh": "日本 miffy style 各門市",
