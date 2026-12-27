@@ -1859,5 +1859,32 @@
     "sourceUrl": "https://store.tsite.jp/haneda-airport/event/magazine/58471-1915421203.html",
     "sourceTitle": "〖POPUP〗ミッフィー BON TON TOYS＆Mr Maria POP UP｜羽田空港 蔦屋書店",
     "displaySourceHash": "dbc2c8c1f8ec3867094c"
+  },
+  {
+    "brand": "pokemon",
+    "title": "Pokémon × POTR SPECIAL PROMOTION 阪急うめだ本店",
+    "type": "popup",
+    "country": "JP",
+    "city": "Osaka",
+    "locationName": "阪急うめだ本店 8階 プロモーションスペース81",
+    "startDate": "2026-12-23",
+    "endDate": "2027-01-12",
+    "summaryZh": "阪急梅田本店舉辦 POTR 期間限定店，販售 Pokémon × POTR 聯名包款與吊飾等商品。首日曾採現場抽選入場；後續販售方式與庫存依百貨公告為準。",
+    "needReservation": false,
+    "hasLimitedGoods": true,
+    "tags": [
+      "寶可夢",
+      "POTR",
+      "期間限定店",
+      "聯名包款"
+    ],
+    "id": "po-potr-hankyu-20261223",
+    "sourceType": "official_site",
+    "createdAt": "2026-12-27",
+    "sourceTitle": "「POTR」SPECIAL PROMOTION",
+    "sourceUrl": "https://www.hankyu-dept.co.jp/honten/shopnews/detail/12722202_2067.html",
+    "titleZh": "Pokémon × POTR 阪急梅田期間限定店",
+    "locationNameZh": "阪急梅田本店 8樓 Promotion Space 81",
+    "displaySourceHash": "e1d3248619f4381ce162"
   }
 ]

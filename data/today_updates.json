@@ -1,19 +1,20 @@
 {
   "date": "2026-12-27",
   "baselineDate": "2026-12-23",
-  "generatedAt": "2026-12-27T09:48:47.967481+00:00",
+  "generatedAt": "2026-12-27T10:02:46.058128+00:00",
   "baselineEventCount": 68,
-  "currentEventCount": 69,
-  "newEventCount": 4,
+  "currentEventCount": 70,
+  "newEventCount": 5,
   "countsByBrand": {
     "miffy": 3,
-    "pokemon": 1
+    "pokemon": 2
   },
   "newEventIds": [
     "po-7e2a46",
     "mi-ba0d97",
     "mi-142dfd",
-    "mi-haneda-tsutaya-20261215"
+    "mi-haneda-tsutaya-20261215",
+    "po-potr-hankyu-20261223"
   ],
   "replacements": []
 }

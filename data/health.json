@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "status": "limited",
-  "generatedAt": "2026-12-27T17:49:03+08:00",
+  "generatedAt": "2026-12-27T18:03:19+08:00",
   "dataDate": "2026-12-27",
   "metrics": {
-    "eventCount": 69,
-    "todayNewCount": 4,
+    "eventCount": 70,
+    "todayNewCount": 5,
     "agentCandidateCount": 0,
     "pendingArticleCount": 0,
     "extractionFailureCount": 0,
