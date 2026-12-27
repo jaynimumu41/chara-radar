@@ -470,13 +470,6 @@ def _signal_text(candidate: OfficialCandidate, page_text: str, title: str) -> st
     return "\n".join(part for part in (title, candidate.title, visible) if part)
 
 
-def _is_expired(signals: PageSignals) -> bool:
-    today = date.today().isoformat()
-    if signals.end_date:
-        return signals.end_date < today
-    return False
-
-
 def detect_signals(text: str, *, ref_year: int | None = None,
                    ignore_text: str | None = None) -> PageSignals:
     visible = clean_text(text)
@@ -749,8 +742,9 @@ def fetch_pokemon_tw_goods_candidates(max_pages: int = 3) -> list[OfficialCandid
     out: list[OfficialCandidate] = []
     try:
         entries = official_sources._tw_goods_entries(max_pages=max_pages)
-    except Exception:
-        entries = []
+    except RuntimeError as exc:
+        print(f"pokemon-tw-goods unavailable: {exc}", file=sys.stderr)
+        return []
     for entry in entries:
         out.append(OfficialCandidate(
             "pokemon",
@@ -918,7 +912,7 @@ def audit_candidates(
         elif covered_ids:
             status = "ignored"
             reason = "alternate official page is represented by the same structured real-world event"
-        elif _is_expired(signals):
+        elif signals.end_date and signals.end_date < today:
             status = "ignored"
             reason = "official page appears expired"
         else:

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T07:14:49+00:00",
+  "updatedAt": "2026-12-27T08:36:58+00:00",
   "sources": {
     "domain:nownews.com": {
       "confirmed": 26,
@@ -1105,26 +1105,26 @@
       ]
     },
     "domain:prtimes.jp": {
-      "confirmed": 3,
+      "confirmed": 4,
       "rejected": 7,
       "uncertain": 0,
-      "crossChecked": 7,
-      "score": 5,
+      "crossChecked": 9,
+      "score": 11,
       "label": "prtimes.jp",
       "kind": "news",
       "host": "prtimes.jp",
       "handle": "",
       "firstSeen": "2026-07-01",
-      "lastReviewed": "2026-11-12",
-      "lastOutcome": "rejected",
-      "notes": "Original company release explicitly identifies marcs STORE as EC/online store; no physical popup. Removed and rejected stable URL.",
+      "lastReviewed": "2026-12-27",
+      "lastOutcome": "confirmed",
+      "notes": "Operator menu and press release show the two Tokyo and Osaka shops, Dec 26 start and takeout-only sale. No published end date.",
       "byBrand": {
         "miffy": {
-          "confirmed": 3,
+          "confirmed": 4,
           "rejected": 7,
           "uncertain": 0,
-          "crossChecked": 7,
-          "score": 5
+          "crossChecked": 9,
+          "score": 11
         }
       },
       "byType": {
@@ -1150,20 +1150,20 @@
           "score": 37
         },
         "cafe": {
-          "confirmed": 1,
+          "confirmed": 2,
           "rejected": 0,
           "uncertain": 0,
-          "crossChecked": 0,
-          "score": 57
+          "crossChecked": 2,
+          "score": 68
         }
       },
       "byCountry": {
         "jp": {
-          "confirmed": 3,
+          "confirmed": 4,
           "rejected": 7,
           "uncertain": 0,
-          "crossChecked": 7,
-          "score": 5
+          "crossChecked": 9,
+          "score": 11
         }
       },
       "history": [
@@ -1266,6 +1266,16 @@
           "eventId": "mi-e86993",
           "evidenceCount": 0,
           "notes": "Original company release explicitly identifies marcs STORE as EC/online store; no physical popup. Removed and rejected stable URL."
+        },
+        {
+          "date": "2026-12-27",
+          "outcome": "confirmed",
+          "brand": "miffy",
+          "type": "cafe",
+          "country": "JP",
+          "eventId": "mi-142dfd",
+          "evidenceCount": 2,
+          "notes": "Operator menu and press release show the two Tokyo and Osaka shops, Dec 26 start and takeout-only sale. No published end date."
         }
       ]
     },

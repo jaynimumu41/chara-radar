@@ -2990,6 +2990,17 @@ check("北千住的官方轉載有正式場次時才標記已涵蓋", [
         [kitasenju_notice], current_events=events, today="2026-12-27",
     )[0].status for events in ([kitasenju_canonical], [])
 ], ["ignored", "needs_review"])
+expired_kitasenju = audit_official_coverage.audit_candidates(
+    [kitasenju_notice], today="2027-03-01",
+)[0]
+check("官方覆蓋依指定稽核日期判定展期結束", expired_kitasenju.reason,
+      "official page appears expired")
+with mock.patch.object(scrape, "_REJECTED", scrape.load_rejected()):
+    check("維梅爾玩偶線上重販兩種網址均排除，原展覽頁不受影響", (
+        scrape.is_rejected_url("https://prtimes.jp/main/html/rd/p/000000020.000186695.html"),
+        scrape.is_rejected_url("https://prtimes.com/main/html/rd/p/000000020.000186695.html"),
+        scrape.is_rejected_url("https://dickbruna.jp/news/202605/46308/"),
+    ), (True, True, False))
 
 roundup_after_yurakucho = audit_official_coverage.audit_candidates(
     [official_review_regressions[-1]],

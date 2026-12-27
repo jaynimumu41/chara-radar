@@ -91,20 +91,21 @@
     "locationName": "ハウステンボス",
     "startDate": "2026-11-06",
     "endDate": "2027-02-25",
-    "summaryZh": "豪斯登堡舉辦米飛兔聖誕節主題活動，推出期間限定周邊與餐飲；詳情依官方公告。",
+    "summaryZh": "冬日假期已開始。園內供應米飛兔熱可可，1 月 16 日到 2 月 25 日另推出長崎彼杵抹茶布丁聖代與抹茶拿鐵。",
     "needReservation": false,
     "hasLimitedGoods": true,
     "tags": [
       "米飛兔",
-      "期間限定",
-      "日本"
+      "豪斯登堡",
+      "冬日假期",
+      "限定餐飲"
     ],
     "id": "mi-cff8d1",
     "sourceType": "official_site",
     "createdAt": "2026-10-14",
     "sourceTitle": "ハウステンボス「ミッフィー・クリスマス」&「ハウステンボス × ディック・ブルーナ テーブル」 - dickbruna.jp",
     "sourceUrl": "https://dickbruna.jp/news/202610/49038/",
-    "titleZh": "Miffy 豪斯登堡米飛兔聖誕節",
+    "titleZh": "豪斯登堡｜米飛兔冬日假期限時餐飲與周邊",
     "locationNameZh": "豪斯登堡",
     "displaySourceHash": "875c3b1c4f221fa3c75a"
   },
@@ -1804,5 +1805,59 @@
       "展覽限定商品"
     ],
     "displaySourceHash": "54ab7ca929c14c71258e"
+  },
+  {
+    "id": "mi-142dfd",
+    "brand": "miffy",
+    "type": "cafe",
+    "country": "JP",
+    "city": "",
+    "title": "Flower Miffy もこもこほうじ茶ドリンク",
+    "titleZh": "Flower Miffy｜羊年棉花糖熱焙茶",
+    "locationName": "Flower Miffy Juice Garden 浅草店・天王寺ミオ店",
+    "locationNameZh": "Flower Miffy Juice Garden 東京淺草店、大阪天王寺 MIO 店",
+    "startDate": "2026-12-26",
+    "endDate": "",
+    "createdAt": "2026-12-27",
+    "summaryZh": "羊年限定熱焙茶加上鮮奶油與蓬鬆棉花糖，搭配印有綿羊圖案的淡粉色杯套。每杯 750 日圓，僅供外帶。",
+    "needReservation": false,
+    "hasLimitedGoods": false,
+    "tags": [
+      "米飛兔",
+      "限定飲品",
+      "羊年",
+      "焙茶"
+    ],
+    "sourceType": "official_social",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000002313.000022901.html",
+    "sourceTitle": "2027年の干支「ひつじ」をイメージした新作「フラワーミッフィー もこもこほうじ茶ドリンク」が、2026年12月26日(土)より「フラワーミッフィー ジュースガーデン」にて期間限定で発売！｜ベネリック",
+    "displaySourceHash": "dad2aa0596f536d7ab00"
+  },
+  {
+    "id": "mi-haneda-tsutaya-20261215",
+    "brand": "miffy",
+    "type": "popup",
+    "country": "JP",
+    "city": "Tokyo",
+    "title": "ミッフィー BON TON TOYS＆Mr Maria POP UP",
+    "titleZh": "米飛兔玩偶與造型燈快閃店｜東京羽田機場",
+    "locationName": "羽田空港第2ターミナル4F 羽田空港 蔦屋書店 店外平台",
+    "locationNameZh": "東京羽田機場第 2 航廈 4 樓｜蔦屋書店店外展售區",
+    "startDate": "2026-12-15",
+    "endDate": "2027-01-21",
+    "createdAt": "2026-12-27",
+    "summaryZh": "限期展售 BON TON TOYS 米飛兔絨毛玩偶、Mr Maria 米飛兔造型燈與生活周邊。會場在國際線出發大廳的安檢前區域。",
+    "needReservation": false,
+    "hasLimitedGoods": false,
+    "tags": [
+      "米飛兔",
+      "羽田機場",
+      "快閃店",
+      "絨毛玩偶"
+    ],
+    "sourceType": "official_site",
+    "sourceUrl": "https://store.tsite.jp/haneda-airport/event/magazine/58471-1915421203.html",
+    "sourceTitle": "〖POPUP〗ミッフィー BON TON TOYS＆Mr Maria POP UP｜羽田空港 蔦屋書店",
+    "displaySourceHash": "dbc2c8c1f8ec3867094c"
   }
 ]
