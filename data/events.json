@@ -110,34 +110,6 @@
   },
   {
     "brand": "pokemon",
-    "title": "Pokémon Center クリスマスをテーマにしたグッズ「クリスマスじゅんびチュウ！」が、ポケモンセンターに登場",
-    "type": "new_product",
-    "country": "JP",
-    "city": "",
-    "locationName": "日本全國 Pokémon Center",
-    "startDate": "2026-10-24",
-    "endDate": "",
-    "summaryZh": "Pokémon Center 自2026年10月24日起推出「聖誕準備中！」系列商品，於日本各地 Pokémon Center 實體店販售。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "寶可夢",
-      "Pokémon Center",
-      "新品",
-      "日本",
-      "官方"
-    ],
-    "id": "po-db8e16",
-    "sourceType": "official_site",
-    "createdAt": "2026-10-17",
-    "sourceTitle": "クリスマスをテーマにしたグッズ「クリスマスじゅんびチュウ！」が、ポケモンセンターに登場！ - ポケットモンスターオフィシャルサイト",
-    "sourceUrl": "https://www.pokemon.co.jp/goods/2026/10/261016_to01.html",
-    "titleZh": "Pokémon Center「聖誕準備中！」系列周邊",
-    "locationNameZh": "日本全國 Pokémon Center",
-    "displaySourceHash": "b2480d43fc5295281fb0"
-  },
-  {
-    "brand": "pokemon",
     "title": "Pokémon Center 『Pokémon LEGENDS Z-A』の舞台であるミアレシティでの優雅で楽しい暮らしを描いたグッズがポケモンセンターに登場",
     "type": "new_product",
     "country": "JP",
@@ -297,32 +269,6 @@
     "titleZh": "Pokémon Center TAIPEI 迷你持有物系列",
     "locationNameZh": "Pokémon Center TAIPEI（新光三越台北信義新天地 A11 3樓）",
     "displaySourceHash": "c16bf716f55041040baf"
-  },
-  {
-    "brand": "miffy",
-    "title": "Miffy ハウステンボス×クリスマスアドベント 限定ミッフィーマグカップ登場　ハウステンボス",
-    "type": "popup",
-    "country": "JP",
-    "city": "Nagasaki",
-    "locationName": "ハウステンボス",
-    "startDate": "2026-11-06",
-    "endDate": "2026-12-25",
-    "summaryZh": "豪斯登堡聖誕市集推出米飛兔限定馬克杯，於活動期間在園區指定地點販售；數量與供應方式依官方公告。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "米飛兔",
-      "期間限定",
-      "日本"
-    ],
-    "id": "mi-ac8eef",
-    "sourceType": "official_site",
-    "createdAt": "2026-10-28",
-    "sourceTitle": "ハウステンボス×クリスマスアドベント 限定ミッフィーマグカップ登場 - dickbruna.jp",
-    "sourceUrl": "https://dickbruna.jp/news/202610/49404/",
-    "titleZh": "Miffy 豪斯登堡聖誕市集限定馬克杯",
-    "locationNameZh": "豪斯登堡",
-    "displaySourceHash": "f3770fc022a8fd4f1abf"
   },
   {
     "brand": "pokemon",
@@ -1457,32 +1403,6 @@
   },
   {
     "brand": "pokemon",
-    "title": "Pokemon Center 出張所 in イオンモール宮崎",
-    "type": "popup",
-    "country": "JP",
-    "city": "Miyazaki",
-    "locationName": "イオンモール宮崎 2F イオンホール",
-    "startDate": "2026-10-30",
-    "endDate": "2026-12-26",
-    "summaryZh": "快閃店販售寶可夢中心原創絨毛玩偶、文具與生活雜貨，入場依現場公告。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "寶可夢中心",
-      "快閃店",
-      "宮崎"
-    ],
-    "id": "po-5698bc",
-    "sourceType": "official_site",
-    "createdAt": "2026-12-23",
-    "sourceTitle": "ポケモンセンター出張所inイオンモール宮崎（2026-10-30～2026-12-26）",
-    "sourceUrl": "https://miyazaki.aeonmall.jp/event/a3a7b825-d5b6-4885-8c54-bdeec4a064d1",
-    "titleZh": "寶可夢中心快閃店｜宮崎 AEON Mall",
-    "locationNameZh": "宮崎 AEON Mall 2 樓 AEON Hall",
-    "displaySourceHash": "3ccdd29284bc129dfbca"
-  },
-  {
-    "brand": "pokemon",
     "title": "Pokemon Center 出張所 in イオンモール大和郡山",
     "type": "popup",
     "country": "JP",
@@ -1832,5 +1752,57 @@
       "限量贈品"
     ],
     "displaySourceHash": "59deb3ffdd2af303bf61"
+  },
+  {
+    "brand": "pokemon",
+    "title": "Pokémon Center 「ふわふわ抱きぬいぐるみ」シリーズに、ロコン・ヒノアラシ・メラルバが仲間入り",
+    "type": "new_product",
+    "country": "JP",
+    "city": "",
+    "locationName": "日本全國 Pokémon Center",
+    "startDate": "2027-01-09",
+    "endDate": "",
+    "summaryZh": "六尾、火球鼠與燃燒蟲三款抱抱絨毛玩偶，每款含稅 5,500 日圓。日本門市 1 月 9 日開賣，橫濱衛星店是否販售尚未確定。",
+    "needReservation": false,
+    "hasLimitedGoods": true,
+    "tags": [
+      "寶可夢",
+      "門市新品",
+      "絨毛玩偶"
+    ],
+    "id": "po-7e2a46",
+    "sourceType": "official_site",
+    "createdAt": "2026-12-27",
+    "sourceTitle": "「ふわふわ抱きぬいぐるみ」シリーズに、ロコン・ヒノアラシ・メラルバが仲間入り！ - ポケットモンスターオフィシャルサイト",
+    "sourceUrl": "https://www.pokemon.co.jp/goods/2026/12/261225_to01.html",
+    "titleZh": "寶可夢抱抱絨毛玩偶｜六尾、火球鼠、燃燒蟲",
+    "locationNameZh": "日本寶可夢中心門市",
+    "displaySourceHash": "200cf735e2de7e32a011"
+  },
+  {
+    "brand": "miffy",
+    "type": "campaign",
+    "country": "JP",
+    "city": "Ehime",
+    "title": "Miffy ディック・ブルーナ タオルアート展　タオル美術館",
+    "locationName": "タオル美術館5階 有料ギャラリー",
+    "startDate": "2027-01-30",
+    "endDate": "2028-02-01",
+    "needReservation": false,
+    "hasLimitedGoods": true,
+    "id": "mi-ba0d97",
+    "sourceType": "official_site",
+    "createdAt": "2026-12-27",
+    "sourceTitle": "愛媛・今治「タオル美術館」で「ディック・ブルーナ タオルアート展」開催 - dickbruna.jp",
+    "sourceUrl": "https://dickbruna.jp/news/202612/50569/",
+    "titleZh": "迪克・布魯納毛巾藝術展｜愛媛今治",
+    "locationNameZh": "今治毛巾美術館 5 樓付費展廳",
+    "summaryZh": "以毛巾織法重現米飛兔作者的繪本和插畫，展出大型米飛兔毛巾玩偶。現場販售展覽限定周邊，館內也預計同期舉辦米飛兔雜貨祭。",
+    "tags": [
+      "米飛兔",
+      "今治",
+      "展覽限定商品"
+    ],
+    "displaySourceHash": "54ab7ca929c14c71258e"
   }
 ]
