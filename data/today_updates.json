@@ -1,20 +1,14 @@
 {
-  "date": "2026-12-27",
-  "baselineDate": "2026-12-23",
-  "generatedAt": "2026-12-27T10:02:46.058128+00:00",
-  "baselineEventCount": 68,
-  "currentEventCount": 70,
-  "newEventCount": 5,
+  "date": "2026-12-28",
+  "baselineDate": "2026-12-27",
+  "generatedAt": "2026-12-28T08:03:00.335070+00:00",
+  "baselineEventCount": 70,
+  "currentEventCount": 69,
+  "newEventCount": 0,
   "countsByBrand": {
-    "miffy": 3,
-    "pokemon": 2
+    "miffy": 0,
+    "pokemon": 0
   },
-  "newEventIds": [
-    "po-7e2a46",
-    "mi-ba0d97",
-    "mi-142dfd",
-    "mi-haneda-tsutaya-20261215",
-    "po-potr-hankyu-20261223"
-  ],
+  "newEventIds": [],
   "replacements": []
 }

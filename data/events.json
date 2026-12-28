@@ -944,33 +944,6 @@
   },
   {
     "brand": "pokemon",
-    "title": "寶可夢30週年主題快閃店｜林口三井 OUTLET",
-    "titleZh": "寶可夢30週年主題快閃店｜林口三井 OUTLET",
-    "type": "popup",
-    "country": "TW",
-    "city": "NewTaipei",
-    "locationName": "MITSUI OUTLET PARK 林口 I館1樓室內區六角廣場",
-    "locationNameZh": "MITSUI OUTLET PARK 林口 I館1樓室內區六角廣場",
-    "startDate": "2026-12-02",
-    "endDate": "2026-12-27",
-    "summaryZh": "曼迪傳播舉辦寶可夢30週年主題快閃店，現場販售紀念胸章、門簾、行李箱等周邊。活動期間單筆消費滿 NT$800 隨機贈紀念圖卡，數量有限。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "寶可夢",
-      "30週年",
-      "快閃店",
-      "限定周邊"
-    ],
-    "id": "po-mandy30-linkou-2026",
-    "sourceType": "official_site",
-    "createdAt": "2026-12-05",
-    "sourceTitle": "寶可夢｜30週年主題快閃店",
-    "sourceUrl": "https://www.mitsui-shopping-park.com.tw/mop/linkou/tw/news_detail.html?id=11e810d5",
-    "displaySourceHash": "fade078c56ca366c7321"
-  },
-  {
-    "brand": "pokemon",
     "title": "寶可夢30週年主題快閃店｜高雄夢時代",
     "titleZh": "寶可夢30週年主題快閃店｜高雄夢時代",
     "type": "popup",
