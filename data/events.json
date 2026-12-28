@@ -1859,5 +1859,32 @@
     "titleZh": "Pokémon × POTR 阪急梅田期間限定店",
     "locationNameZh": "阪急梅田本店 8樓 Promotion Space 81",
     "displaySourceHash": "e1d3248619f4381ce162"
+  },
+  {
+    "id": "po-f4d4dc",
+    "brand": "pokemon",
+    "type": "new_product",
+    "country": "TW",
+    "city": "Taipei",
+    "title": "寶可夢中心元旦新品！各世代城鎮地圖、音樂盒、紙模型2027登場",
+    "locationName": "Pokémon Center TAIPEI（新光三越台北信義新天地 A11 3F）",
+    "startDate": "2027-01-01",
+    "endDate": "",
+    "needReservation": false,
+    "hasLimitedGoods": true,
+    "sourceType": "media",
+    "sourceTitle": "寶可夢中心元旦新品！各世代城鎮地圖、音樂盒、紙模型2027登場 | 3C車市 | 生活 - NOWnews今日新聞",
+    "sourceUrl": "https://www.nownews.com/news/6904238",
+    "createdAt": "2026-12-28",
+    "titleZh": "台北寶可夢中心｜歷代地圖、道路與名勝系列",
+    "locationNameZh": "台北寶可夢中心（新光三越信義新天地 A11 3樓）",
+    "summaryZh": "2027年1月1日起於台北寶可夢中心門市發售，品項包含1號道路和209號道路場景音樂盒、鈴鐺塔與稜鏡塔紙模型，以及裱框城鎮地圖。",
+    "tags": [
+      "寶可夢中心",
+      "門市新品",
+      "音樂盒",
+      "紙模型"
+    ],
+    "displaySourceHash": "6f878a0c2d9f322a10df"
   }
 ]

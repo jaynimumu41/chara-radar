@@ -2001,6 +2001,10 @@ def _kiddy_type(title: str) -> str:
     return "new_product"
 
 
+def is_kiddy_store_closure_notice(title: str) -> bool:
+    return bool(re.search(r"閉店のお知らせ[。！!]?(?:\s*\|\s*キデイランド)?\s*$", title))
+
+
 def _kiddy_is_out_of_scope_product(title: str) -> bool:
     if _kiddy_type(title) != "new_product":
         return False
@@ -2440,7 +2444,7 @@ def fetch_kiddyland_miffy_events(extract_dates, correct_city, max_articles=8, fr
         if canonical_url in seen:
             continue
         detail_text = _main_article_text(detail, title)
-        if any(k in title for k in _KIDDY_SKIP):
+        if any(k in title for k in _KIDDY_SKIP) or is_kiddy_store_closure_notice(title):
             continue
         if _kiddy_is_out_of_scope_product(title):
             continue

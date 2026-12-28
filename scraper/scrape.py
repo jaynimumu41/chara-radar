@@ -422,6 +422,22 @@ def is_general_retail_new_product(ev: dict, source_title: str = "", page_text: s
         subject, ev.get("locationName", ""))
 
 
+_VARIETY_RETAILER = re.compile(r"(?<![a-z0-9])3\s*coins\b|スリーコインズ", re.I)
+_RETAIL_POPUP = re.compile(r"\bpop[\s-]*up\b|ポップアップ|快閃(?:店|活動)|期間限定(?:ショップ|ストア|店)", re.I)
+
+
+def is_variety_store_launch(source_title: str, page_text: str) -> bool:
+    """Keep genuine pop-ups even when a variety retailer also has regular stock."""
+    title = unicodedata.normalize("NFKC", source_title)
+    if not _VARIETY_RETAILER.search(title) or _RETAIL_POPUP.search(title):
+        return False
+    body = unicodedata.normalize("NFKC", _source_visible_text(page_text))[:8000]
+    return not any(
+        _VARIETY_RETAILER.search(sentence) and _RETAIL_POPUP.search(sentence)
+        for sentence in re.split(r"[。！？!?]", body)
+    )
+
+
 def is_experience_only_event(ev: dict, source_title: str = "") -> bool:
     """Reject AI rows whose extracted subject is an out-of-scope experience."""
     subject = " ".join([
@@ -2352,23 +2368,28 @@ def _source_visible_text(text: str) -> str:
 
 
 def _taiwan_store_sale_date(text: str, ref_year: int | None) -> str:
-    if not text or not ref_year:
+    if not text:
         return ""
+    date_text = (
+        r"(?<![\d/])(?:(?P<year>20\d{2})\s*(?:年|/)\s*)?"
+        r"(?P<month>\d{1,2})\s*(?:月|/)\s*(?P<day>\d{1,2})\s*日?"
+        r"\s*(?:（[^）]*）|\([^)]*\))?\s*(?:(?P<new_year>20\d{2})\s*年\s*元旦)?"
+    )
     patterns = (
-        r"(?<!\d)(\d{1,2})\s*(?:月|/)\s*(\d{1,2})\s*(?:日)?(?:（[^）]*）|\([^)]*\))?"
-        r"[^。！？\n]{0,180}?(?:上架|發售|販售|登場|開賣|推出|再到貨)",
-        r"(?:上架|發售|販售|開賣|推出)日?[^。！？\n]{0,80}?"
-        r"(?<!\d)(\d{1,2})(?:月|/)(\d{1,2})(?:日)?",
+        date_text + r"[^。！？\n]{0,180}?(?:上架|發售|販售|登場|開賣|推出|再到貨)",
+        r"(?:上架|發售|販售|開賣|推出)日?[^。！？\n]{0,80}?" + date_text,
     )
     for pattern in patterns:
-        match = re.search(pattern, text, re.I)
-        if not match:
-            continue
-        month, day = int(match.group(1)), int(match.group(2))
-        try:
-            return datetime(ref_year, month, day).date().isoformat()
-        except ValueError:
-            continue
+        for match in re.finditer(pattern, text, re.I):
+            month, day = int(match["month"]), int(match["day"])
+            new_year = match["new_year"] if (month, day) == (1, 1) else None
+            year = match["year"] or new_year or ref_year
+            if not year:
+                continue
+            try:
+                return datetime(int(year), month, day).date().isoformat()
+            except ValueError:
+                continue
     return ""
 
 
@@ -2543,6 +2564,10 @@ def normalize_source_event(event: dict, *, source_url: str = "", page_text: str 
             or _taiwan_store_sale_date(visible, year)
             or ("" if source_title or visible else _taiwan_store_sale_date(evidence, year))
         )
+        if sale_date and visible and not _taiwan_store_sale_date(source_title, None):
+            explicit_date = _taiwan_store_sale_date(visible, None)
+            if explicit_date and explicit_date[5:] == sale_date[5:]:
+                sale_date = explicit_date
         if known_fainted_article and not sale_date:
             sale_date = "2026-10-17"
         if sale_date:
@@ -3168,6 +3193,9 @@ def extract_event(rotator: "KeyRotator", brand: str, item: dict) -> dict | None:
                 print(f"    ⚠️  來源頁未提到 {brand}（關聯性不足），改用搜尋連結：{real}")
                 real = None
             else:
+                if is_variety_store_launch(item["title"], html):
+                    print("    ⛔ 生活雜貨通路一般上架，沒有快閃活動，不收")
+                    return None
                 # 來源是該品牌頁，再驗證「活動主題」真的出現在來源——
                 # 否則是 AI 把無關報導（如休業公告）誤萃取成活動，整筆丟棄。
                 toks = theme_tokens(data.get("title"), data.get("summaryZh"))

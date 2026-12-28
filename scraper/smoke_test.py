@@ -3584,6 +3584,32 @@ check("補貨日取原標題不取AI摘要或線上販售與相關文章", pixel
 check("空白分隔實體店再到貨日期", scrape._taiwan_store_sale_date("2026 年 11 月 7 日（六）在 Pokémon Center TAIPEI 再到貨。", 2026), "2026-11-07")
 check("無販售訊號不把文章日期當開賣日", scrape._taiwan_store_sale_date("11/3 像素皮卡丘新聞", 2026), "")
 check("無效補貨日期不接受", scrape._taiwan_store_sale_date("11/31 再到貨", 2026), "")
+check("台北寶可夢實體開賣日採來源明示的跨年年份", [
+    scrape._taiwan_store_sale_date("2027年1月1日在台北門市發售", 2026),
+    scrape._taiwan_store_sale_date("開賣日為 2027/1/1", 2026),
+    scrape._taiwan_store_sale_date("將在1月1日（五）2027年元旦當天推出新品", 2026),
+    scrape._taiwan_store_sale_date("2026年1月1日發售，另有2027年元旦活動", 2026),
+    scrape._taiwan_store_sale_date("12月25日門市開賣。2027年元旦另有更新", 2026),
+], ["2027-01-01", "2027-01-01", "2027-01-01", "2026-01-01", "2026-12-25"])
+check("台北寶可夢來源明示同月日的年份優先於標題預設年", scrape.normalize_source_event(
+    ev(brand="pokemon", type="new_product", startDate="2026-01-01",
+       sourceTitle="台北寶可夢中心新品1月1日開賣", locationName="Pokémon Center TAIPEI"),
+    page_text="<p>新品於1月1日（五）2027年元旦在台北門市發售。</p>",
+    ref_year=2026,
+)["startDate"], "2027-01-01")
+check("3COINS 一般上架排除，實體快閃和角色專賣店不受影響", [
+    scrape.is_variety_store_launch("３ＣＯＩＮＳ 寶可夢聯名商品", "<p>武昌門市與網路同步開賣。</p>"),
+    scrape.is_variety_store_launch("3 COINS 寶可夢聯名開賣",
+                                  "<p>常設門市到貨。</p><p>米飛兔快閃店登場。</p>"),
+    scrape.is_variety_store_launch("3COINS 寶可夢聯名快閃店", ""),
+    scrape.is_variety_store_launch("3COINS 聯名情報",
+                                  "<p>3COINS 將在百貨舉辦期間限定 POP-UP STORE。</p>"),
+    scrape.is_variety_store_launch("台北寶可夢中心元旦新品", "<p>前三天發放入店整理券。</p>"),
+], [True, True, False, False, False])
+check("Kiddy Land 閉店公告不當成活動，閉店紀念商品仍可稽核", [
+    official_sources.is_kiddy_store_closure_notice("2027年1月31日(日) miffy style神戸店 閉店のお知らせ"),
+    official_sources.is_kiddy_store_closure_notice("miffy style 神戸店 閉店記念ノベルティ"),
+], [True, False])
 check("來源無日期不採生成摘要日期", scrape.normalize_source_event(dict(pixel_input,
     startDate="", sourceTitle="台北寶可夢中心商品消息"), ref_year=2026)["startDate"], "")
 

@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T08:36:58+00:00",
+  "updatedAt": "2026-12-28T09:05:25+00:00",
   "sources": {
     "domain:nownews.com": {
-      "confirmed": 26,
+      "confirmed": 27,
       "rejected": 3,
       "uncertain": 0,
-      "crossChecked": 35,
+      "crossChecked": 36,
       "score": 95,
       "label": "nownews.com",
       "kind": "news",
       "host": "nownews.com",
       "handle": "",
       "firstSeen": "2026-06-11",
-      "lastReviewed": "2026-12-23",
+      "lastReviewed": "2026-12-28",
       "lastOutcome": "confirmed",
-      "notes": "Pokémon Hubs corroborates the Paldea line and key holder, and the official shop notice confirms the date-specific entry arrangements at A11.",
+      "notes": "Original article confirms the Jan 1, 2027 physical sale at Pokémon Center TAIPEI. The official Japanese product page corroborates the series and items.",
       "byBrand": {
         "pokemon": {
-          "confirmed": 26,
+          "confirmed": 27,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 35,
+          "crossChecked": 36,
           "score": 95
         }
       },
       "byType": {
         "new_product": {
-          "confirmed": 25,
+          "confirmed": 26,
           "rejected": 0,
           "uncertain": 0,
-          "crossChecked": 27,
+          "crossChecked": 28,
           "score": 95
         },
         "campaign": {
@@ -57,10 +57,10 @@
       },
       "byCountry": {
         "tw": {
-          "confirmed": 26,
+          "confirmed": 27,
           "rejected": 3,
           "uncertain": 0,
-          "crossChecked": 35,
+          "crossChecked": 36,
           "score": 95
         }
       },
@@ -354,6 +354,16 @@
           "eventId": "po-taipei-paldea-20261225",
           "evidenceCount": 2,
           "notes": "Pokémon Hubs corroborates the Paldea line and key holder, and the official shop notice confirms the date-specific entry arrangements at A11."
+        },
+        {
+          "date": "2026-12-28",
+          "outcome": "confirmed",
+          "brand": "pokemon",
+          "type": "new_product",
+          "country": "TW",
+          "eventId": "po-f4d4dc",
+          "evidenceCount": 1,
+          "notes": "Original article confirms the Jan 1, 2027 physical sale at Pokémon Center TAIPEI. The official Japanese product page corroborates the series and items."
         }
       ]
     },
@@ -3638,6 +3648,60 @@
           "eventId": "mi-pier2-dream-voyage-20261223",
           "evidenceCount": 1,
           "notes": "Official Pier-2 listing and December venue program confirm warehouse P3, the limited goods and the date range. Miso corroborates venue and dates."
+        }
+      ]
+    },
+    "domain:juksy.com": {
+      "confirmed": 0,
+      "rejected": 1,
+      "uncertain": 0,
+      "crossChecked": 1,
+      "score": 41,
+      "label": "juksy.com",
+      "kind": "site",
+      "host": "juksy.com",
+      "handle": "",
+      "firstSeen": "2026-12-28",
+      "lastReviewed": "2026-12-28",
+      "lastOutcome": "rejected",
+      "notes": "3COINS regular Wuchang store and online launch of daily goods; no pop-up. PAL corroborates the series.",
+      "byBrand": {
+        "pokemon": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 41
+        }
+      },
+      "byType": {
+        "popup": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 41
+        }
+      },
+      "byCountry": {
+        "tw": {
+          "confirmed": 0,
+          "rejected": 1,
+          "uncertain": 0,
+          "crossChecked": 1,
+          "score": 41
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-28",
+          "outcome": "rejected",
+          "brand": "pokemon",
+          "type": "popup",
+          "country": "TW",
+          "eventId": "po-ff56e2",
+          "evidenceCount": 1,
+          "notes": "3COINS regular Wuchang store and online launch of daily goods; no pop-up. PAL corroborates the series."
         }
       ]
     }

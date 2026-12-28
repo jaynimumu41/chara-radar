@@ -691,6 +691,8 @@ def _scope_ignore_reason(candidate: OfficialCandidate, title: str, detail: str,
         return "Miffy Zakka Festa program overview; verify individual venue announcements"
 
     if candidate.source == "miffy-kiddyland-search":
+        if official_sources.is_kiddy_store_closure_notice(title):
+            return "Kiddy Land store closing notice without a goods or shopping event"
         if official_sources._kiddy_is_out_of_scope_product(title):
             return "Kiddy Land single-product page is outside the configured merchandise scope"
         if signals.start_date:
