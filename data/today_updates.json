@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-29",
-  "baselineDate": "2026-12-28",
-  "generatedAt": "2026-12-29T08:02:27.865593+00:00",
-  "baselineEventCount": 70,
+  "date": "2026-12-30",
+  "baselineDate": "2026-12-29",
+  "generatedAt": "2026-12-30T08:02:20.483593+00:00",
+  "baselineEventCount": 65,
   "currentEventCount": 65,
   "newEventCount": 0,
   "countsByBrand": {
