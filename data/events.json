@@ -110,33 +110,6 @@
     "displaySourceHash": "875c3b1c4f221fa3c75a"
   },
   {
-    "brand": "pokemon",
-    "title": "Pokémon Center TAIPEI 合眾周邊與萬聖節蛋糕架（延期）",
-    "type": "new_product",
-    "country": "TW",
-    "city": "Taipei",
-    "locationName": "Pokémon Center TAIPEI（新光三越台北信義新天地 A11 3F）",
-    "startDate": "2026-10-31",
-    "endDate": "",
-    "summaryZh": "台北寶可夢中心實體店的 Pokémon Timeless Adventure 合眾文件夾、鑰匙圈、壓克力磚、貼紙組及萬聖節蛋糕架，因颱風由10月24日延至10月31日販售。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "新品",
-      "周邊",
-      "合眾",
-      "萬聖節"
-    ],
-    "id": "po-4b976e",
-    "sourceTitle": "寶可夢中心光復連假新品！30週年合眾周邊、萬聖蛋糕架10/24登場 - NOWnews今日新聞",
-    "sourceType": "media",
-    "createdAt": "2026-10-19",
-    "sourceUrl": "https://www.nownews.com/news/6884725",
-    "titleZh": "Pokémon Center TAIPEI 合眾周邊與萬聖節蛋糕架（延期）",
-    "locationNameZh": "Pokémon Center TAIPEI（新光三越台北信義新天地 A11 3樓）",
-    "displaySourceHash": "159447248c1cdd53afcb"
-  },
-  {
     "brand": "miffy",
     "title": "Miffy ほかほかダイニング 東京押上",
     "type": "cafe",
@@ -187,33 +160,6 @@
     "titleZh": "Miffy「暖呼呼餐桌」冬季主題餐廳｜大阪心齋橋",
     "locationNameZh": "Collabo_Index SHINSAIBASHI（心齋橋筋 1-6-1 2樓）",
     "displaySourceHash": "6a5d84dd6d512c13793c"
-  },
-  {
-    "brand": "pokemon",
-    "title": "Pokémon Center TAIPEI 迷你持有物系列",
-    "type": "new_product",
-    "country": "TW",
-    "city": "Taipei",
-    "locationName": "Pokémon Center TAIPEI（新光三越台北信義新天地 A11 3F）",
-    "startDate": "2026-10-31",
-    "endDate": "",
-    "summaryZh": "台北寶可夢中心實體店10月31日開賣迷你持有物系列：莓莓果、木子果、文柚果、安撫之鈴及護符金幣，共5款，各150元，可搭配毛絨玩具使用。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "新品",
-      "寶可夢中心",
-      "台灣",
-      "迷你持有物"
-    ],
-    "id": "po-e834aa",
-    "sourceTitle": "台灣寶可夢中心10月底新品！迷你持有物系列登場　萬聖蛋糕架開賣 - NOWnews今日新聞",
-    "sourceType": "media",
-    "createdAt": "2026-10-27",
-    "sourceUrl": "https://www.nownews.com/news/6886951",
-    "titleZh": "Pokémon Center TAIPEI 迷你持有物系列",
-    "locationNameZh": "Pokémon Center TAIPEI（新光三越台北信義新天地 A11 3樓）",
-    "displaySourceHash": "c16bf716f55041040baf"
   },
   {
     "brand": "pokemon",
