@@ -1,33 +1,6 @@
 [
   {
     "brand": "pokemon",
-    "title": "Pokémon K.UNO × U-TREASURE POP UP Promotion",
-    "type": "popup",
-    "country": "TW",
-    "city": "",
-    "locationName": "K.UNO台北忠孝旗艦店／K.UNO新光三越南西店／K.UNO新光三越台南新天地西門店",
-    "startDate": "2026-02-01",
-    "endDate": "2026-12-31",
-    "summaryZh": "台灣寶可夢官方公告 K.UNO／U-TREASURE 寶可夢珠寶展示活動，於台灣指定 K.UNO 店鋪期間限定展出並可試戴、購買。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "寶可夢",
-      "珠寶快閃展示",
-      "K.UNO",
-      "U-TREASURE"
-    ],
-    "id": "po-e4c3bc",
-    "sourceType": "official_site",
-    "createdAt": "2026-09-13",
-    "sourceTitle": "≪K.UNO × U-TREASURE POP UP Promotion≫開展！ - 台灣寶可夢官方網站",
-    "sourceUrl": "https://tw.portal-pokemon.com/goods/post-5267/",
-    "titleZh": "Pokémon K.UNO × U-TREASURE 珠寶快閃展示",
-    "locationNameZh": "K.UNO台北忠孝旗艦店／K.UNO新光三越南西店／K.UNO新光三越台南新天地西門店",
-    "displaySourceHash": "3c24d7e1d8498a0417da"
-  },
-  {
-    "brand": "pokemon",
     "title": "Pokémon Center Kagawa 一週年雨天限定貼紙",
     "type": "campaign",
     "country": "JP",
@@ -53,34 +26,6 @@
     "titleZh": "Pokémon Center 香川一週年雨天限定貼紙",
     "locationNameZh": "Pokémon Center 香川",
     "displaySourceHash": "294f68c2c3582b994398"
-  },
-  {
-    "brand": "miffy",
-    "title": "Flower Miffy 2026 聖誕花禮",
-    "type": "new_product",
-    "country": "JP",
-    "city": "",
-    "locationName": "日本全國 Flower Miffy 實體店",
-    "startDate": "",
-    "endDate": "",
-    "summaryZh": "Flower Miffy 預計自 2026 年 11 月上旬起陸續推出聖誕花圈與聖誕樹擺飾；部分款式於日本全國實體店及 Flower Miffy Pop-Up Marche 販售。",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "tags": [
-      "米飛兔",
-      "Flower Miffy",
-      "聖誕花禮",
-      "季節新品",
-      "實體店"
-    ],
-    "id": "mi-b11c65",
-    "sourceTitle": "「ミッフィーマム」やブランコに乗ったミッフィーをあしらったお部屋をクリスマスムードに仕立てる毎年人気のリースとツリーが登場！2026年11月上旬よりミッフィーのお花屋さん「フラワーミッフィー」にて",
-    "sourceType": "official_social",
-    "createdAt": "2026-10-09",
-    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000002237.000022901.html",
-    "locationNameZh": "日本全國 Flower Miffy 實體店及快閃市集",
-    "titleZh": "Flower Miffy 2026 聖誕花禮",
-    "displaySourceHash": "1f34ad4eb84a52ceaaba"
   },
   {
     "brand": "miffy",
@@ -1509,33 +1454,6 @@
     "titleZh": "miffy style 新年門市活動｜生肖羊米飛兔玩偶與購物贈禮",
     "locationNameZh": "日本 miffy style 各門市",
     "displaySourceHash": "c75d2ead99361b3b42c0"
-  },
-  {
-    "brand": "pokemon",
-    "title": "ポケモン30周年の記念メニュー！ショートケーキサンドとチョコレートフラッペが新登場！",
-    "type": "cafe",
-    "country": "JP",
-    "city": "Tokyo",
-    "locationName": "ピカチュウスイーツ by ポケモンカフェ",
-    "startDate": "2026-11-05",
-    "endDate": "2026-12-31",
-    "needReservation": false,
-    "hasLimitedGoods": true,
-    "id": "po-479033",
-    "sourceType": "official_site",
-    "createdAt": "2026-12-23",
-    "sourceTitle": "ポケモン30周年の記念メニュー！ショートケーキサンドとチョコレートフラッペが新登場！",
-    "sourceUrl": "https://www.pokemon-cafe.jp/ja/pikachu_sweets/news/261023_3474.html",
-    "titleZh": "皮卡丘甜點｜寶可夢 30 週年限定甜點與飲品",
-    "locationNameZh": "Pikachu Sweets by Pokémon Cafe（東京池袋 Sunshine City Alpa 2 樓）",
-    "summaryZh": "推出皮卡丘草莓蛋糕三明治與伊布濃巧克力冰沙，兩款各 1,200 日圓（含稅）。蛋糕三明治搭配伊布冰沙或 Get Latte，可獲一張隨機紀念貼紙，送完為止。蛋糕三明治僅限店內享用，入店免預約。",
-    "tags": [
-      "寶可夢",
-      "限定餐飲",
-      "30 週年",
-      "限量贈品"
-    ],
-    "displaySourceHash": "59deb3ffdd2af303bf61"
   },
   {
     "brand": "pokemon",
