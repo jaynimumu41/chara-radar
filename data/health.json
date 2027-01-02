@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "status": "limited",
-  "generatedAt": "2027-01-01T16:03:04+08:00",
-  "dataDate": "2027-01-01",
+  "generatedAt": "2027-01-02T16:02:23+08:00",
+  "dataDate": "2027-01-02",
   "metrics": {
     "eventCount": 60,
     "todayNewCount": 0,
@@ -21,19 +21,19 @@
   },
   "brands": {
     "miffy": {
-      "articlesFound": 199,
-      "eligibleArticles": 9,
-      "processedArticles": 9,
+      "articlesFound": 197,
+      "eligibleArticles": 3,
+      "processedArticles": 3,
       "pendingArticles": 2,
       "retryableFailures": 2,
-      "addedRecords": 1,
+      "addedRecords": 0,
       "capReached": false,
       "skippedDueRateLimit": false
     },
     "pokemon": {
       "articlesFound": 208,
-      "eligibleArticles": 2,
-      "processedArticles": 2,
+      "eligibleArticles": 3,
+      "processedArticles": 3,
       "pendingArticles": 0,
       "retryableFailures": 0,
       "addedRecords": 0,
